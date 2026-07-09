@@ -1,0 +1,37 @@
+<ion-content [fullscreen]="true" class="scan-screen">
+  <main class="scan-page" aria-label="Scan">
+    <header class="scan-header">
+      <button type="button" aria-label="Go back">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <h1>Scan</h1>
+      <button type="button" aria-label="Flash">
+        <ion-icon name="flash-outline" aria-hidden="true"></ion-icon>
+      </button>
+    </header>
+
+    <section class="scanner-panel" aria-label="QR scanner">
+      <div class="scanner-frame">
+        <span class="corner top-left" aria-hidden="true"></span>
+        <span class="corner top-right" aria-hidden="true"></span>
+        <span class="corner bottom-left" aria-hidden="true"></span>
+        <span class="corner bottom-right" aria-hidden="true"></span>
+        <span class="scan-line" aria-hidden="true"></span>
+        <ion-icon name="qr-code-outline" aria-hidden="true"></ion-icon>
+      </div>
+      <h2>Scan QR Code</h2>
+      <p>Place the QR code inside the frame to collect points or redeem rewards.</p>
+    </section>
+
+    <section class="scan-actions" aria-label="Scan actions">
+      <button type="button">
+        <ion-icon name="image-outline" aria-hidden="true"></ion-icon>
+        <span>Upload QR</span>
+      </button>
+      <button type="button">
+        <ion-icon name="receipt-outline" aria-hidden="true"></ion-icon>
+        <span>Scan Receipt</span>
+      </button>
+    </section>
+  </main>
+</ion-content>

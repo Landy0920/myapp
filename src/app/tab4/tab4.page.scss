@@ -1,0 +1,245 @@
+:host {
+  --brand-red: #ae0a16;
+  --deep-red: #850710;
+  --ink: #1f1719;
+  --muted: #756b6d;
+  --line: #eee3e5;
+}
+
+.profile-screen {
+  --background: #fff;
+  color: var(--ink);
+  font-family: var(--ion-font-family);
+}
+
+.profile-page {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: linear-gradient(180deg, var(--brand-red) 0 111px, #fff 112px);
+}
+
+.profile-header {
+  min-height: 74px;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  padding: max(6px, env(safe-area-inset-top)) 8px 14px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 84% -38px, rgba(255, 255, 255, 0.13) 0 62px, transparent 63px),
+    linear-gradient(135deg, #c90c1a 0%, var(--brand-red) 58%, var(--deep-red) 100%);
+}
+
+.profile-header h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.back-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+}
+
+.back-button ion-icon {
+  font-size: 24px;
+}
+
+.profile-card {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: -1px;
+  padding: 20px 16px 14px;
+  border-radius: 16px 16px 0 0;
+  background: #fff;
+  box-shadow: 0 -10px 26px rgba(66, 12, 18, 0.08);
+}
+
+.member-summary {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 68px;
+  height: 68px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #d94e56;
+  box-shadow: inset 0 0 0 1px rgba(82, 10, 16, 0.04);
+}
+
+.avatar-hair {
+  position: absolute;
+  width: 43px;
+  height: 48px;
+  left: 15px;
+  top: 13px;
+  border-radius: 22px 22px 18px 18px;
+  background: #262323;
+}
+
+.avatar-face {
+  position: absolute;
+  width: 30px;
+  height: 34px;
+  left: 21px;
+  top: 20px;
+  border-radius: 42% 42% 48% 48%;
+  background:
+    radial-gradient(circle at 31% 45%, #372421 0 1.5px, transparent 2px),
+    radial-gradient(circle at 69% 45%, #372421 0 1.5px, transparent 2px),
+    radial-gradient(ellipse at 50% 74%, #c86a62 0 4px, transparent 4.5px),
+    #f3b3a6;
+}
+
+.avatar-face::before,
+.avatar-face::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 17px;
+  top: -1px;
+  border-radius: 0 0 10px 10px;
+  background: #262323;
+}
+
+.avatar-face::before {
+  left: -1px;
+  transform: rotate(-18deg);
+}
+
+.avatar-face::after {
+  right: -1px;
+  transform: rotate(18deg);
+}
+
+.avatar-body {
+  position: absolute;
+  width: 47px;
+  height: 28px;
+  left: 13px;
+  bottom: -5px;
+  border-radius: 20px 20px 8px 8px;
+  background: #242021;
+}
+
+.member-copy h2,
+.member-copy a {
+  display: block;
+  margin: 0;
+}
+
+.member-copy h2 {
+  margin-bottom: 7px;
+  color: #161113;
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.member-copy a {
+  width: fit-content;
+  color: #342c2e;
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 800;
+}
+
+.profile-menu {
+  flex: 1;
+  min-height: 0;
+  margin-top: 18px;
+  display: grid;
+  grid-template-rows: repeat(8, minmax(38px, 1fr));
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(83, 31, 36, 0.05);
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(58, 22, 26, 0.06);
+}
+
+.menu-row {
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) max-content 18px;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.menu-row:last-child {
+  border-bottom: 0;
+}
+
+.menu-row:active {
+  transform: translateY(1px);
+  background: #fff7f8;
+}
+
+.menu-icon {
+  width: 32px;
+  display: grid;
+  place-items: center;
+  color: #5f5a5b;
+}
+
+.menu-icon ion-icon {
+  font-size: 21px;
+}
+
+.menu-label {
+  min-width: 0;
+  color: #2d2527;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.menu-value {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.chevron {
+  color: #b2a9ab;
+  font-size: 17px;
+}
+
+@media (min-width: 520px) {
+  .profile-screen {
+    --background: #f6f0ee;
+  }
+
+  .profile-page {
+    width: 360px;
+    min-height: calc(100dvh - 48px);
+    margin: 24px auto;
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(57, 20, 24, 0.2);
+  }
+}

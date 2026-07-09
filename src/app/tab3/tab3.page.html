@@ -1,17 +1,89 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 3
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="rewards-screen">
+  <header class="reward-appbar">
+    <button type="button" aria-label="Go back">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+    </button>
+    <h1>My Rewards</h1>
+  </header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 3</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <main class="rewards-page" aria-label="Rewards">
+    <section class="member-summary" aria-label="Member summary">
+      <div class="member-card">
+        <div class="member-card-top">
+          <p>MY Member</p>
+          <span>Member ID: MY12345678</span>
+        </div>
 
-  <app-explore-container name="Tab 3 page"></app-explore-container>
+        <div class="tier-panel">
+          <div class="tier-copy">
+            <h2>Red Tier</h2>
+            <p>Spend <strong>RM 200 more</strong> to reach <strong>Gold Tier</strong></p>
+          </div>
+          <div class="tier-dish" aria-hidden="true">
+            <img src="/assets/dong-po-pork-belly.jpg" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <div class="metric-grid" aria-label="Member balances">
+        <article class="metric-card" *ngFor="let metric of memberMetrics">
+          <span>{{ metric.label }}</span>
+          <div class="metric-value">
+            <span class="coin-mark" *ngIf="metric.icon === 'coin'" aria-hidden="true">S</span>
+            <ion-icon *ngIf="metric.icon === 'star'" name="star" aria-hidden="true"></ion-icon>
+            <strong>{{ metric.value }}</strong>
+          </div>
+        </article>
+      </div>
+
+      <button class="inline-rewards-button" type="button">View Rewards</button>
+    </section>
+
+    <section class="transactions-section" aria-label="Recent transactions">
+      <div class="section-title">
+        <h2>Recent Transactions</h2>
+        <button type="button">See All</button>
+      </div>
+
+      <div class="transaction-list">
+        <article class="transaction-item" *ngFor="let transaction of transactions">
+          <div class="transaction-icon">
+            <ion-icon [name]="transaction.icon" aria-hidden="true"></ion-icon>
+          </div>
+          <div class="transaction-copy">
+            <h3>{{ transaction.title }}</h3>
+            <time>{{ transaction.date }}</time>
+          </div>
+          <strong [class.spend]="transaction.direction === 'spend'">{{ transaction.amount }}</strong>
+        </article>
+      </div>
+    </section>
+
+    <section class="reward-section">
+      <h2>Available Rewards</h2>
+
+      <div class="reward-grid">
+        <article class="reward-card" *ngFor="let reward of visibleRewards">
+          <div class="reward-visual" [class.voucher-visual]="reward.kind === 'voucher'">
+            <ng-container *ngIf="reward.kind === 'voucher'; else imageReward">
+              <strong>{{ reward.value }}</strong>
+              <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
+            </ng-container>
+            <ng-template #imageReward>
+              <img [src]="reward.image" [alt]="reward.title" />
+            </ng-template>
+          </div>
+
+          <div class="reward-copy">
+            <h3>{{ reward.title }}</h3>
+            <p>{{ reward.pointsLabel }}</p>
+          </div>
+        </article>
+      </div>
+
+      <button class="view-rewards-button" type="button" (click)="toggleRewards()">
+        {{ showAllRewards ? 'Show Less Rewards' : 'View All Rewards' }}
+      </button>
+    </section>
+  </main>
 </ion-content>

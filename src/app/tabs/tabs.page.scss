@@ -1,1 +1,83 @@
+.member-tabs {
+  --background: #fff;
+  --border: 1px solid rgba(80, 22, 28, 0.14);
+  height: 78px;
+  padding: 8px 8px max(7px, env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 26px rgba(54, 19, 23, 0.09);
+  overflow: visible;
+  contain: none;
+}
 
+.member-tabs ion-tab-button {
+  --color: #5d5557;
+  --color-selected: #ae0a16;
+  --ripple-color: rgba(174, 10, 22, 0.08);
+  min-width: 0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.member-tabs ion-icon {
+  font-size: 21px;
+  margin-bottom: 1px;
+}
+
+.scan-tab {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  overflow: visible;
+  contain: none;
+}
+
+.scan-tab::part(native) {
+  overflow: visible;
+}
+
+.scan-tab ion-label {
+  margin-top: 4px;
+  color: #ae0a16;
+  font-size: 8.5px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.scan-button {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin-top: -24px;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.24), transparent 34%),
+    linear-gradient(180deg, #c90c1a 0%, #ae0a16 48%, #8a0710 100%);
+  color: #fff;
+  box-shadow:
+    0 9px 18px rgba(174, 10, 22, 0.24),
+    0 2px 5px rgba(71, 10, 16, 0.12);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.scan-button ion-icon {
+  margin: 0;
+  font-size: 30px;
+  transform: translateY(-1px);
+}
+
+.scan-tab:hover .scan-button,
+.scan-tab:focus-visible .scan-button {
+  filter: brightness(1.04);
+  box-shadow:
+    0 11px 22px rgba(174, 10, 22, 0.28),
+    0 2px 5px rgba(71, 10, 16, 0.12);
+  transform: translateY(-1px);
+}
+
+.scan-tab:active .scan-button {
+  transform: translateY(1px) scale(0.98);
+}

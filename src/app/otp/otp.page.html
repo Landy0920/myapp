@@ -1,0 +1,44 @@
+<ion-content [fullscreen]="true" class="otp-screen">
+  <main class="otp-page" aria-label="One-time password verification">
+    <div class="top-wave" aria-hidden="true"></div>
+    <div class="top-cloud" aria-hidden="true"></div>
+    <div class="lantern" aria-hidden="true"></div>
+    <div class="branch-art" aria-hidden="true"></div>
+
+    <section class="otp-card">
+      <button class="back-button" type="button" (click)="backToLogin()" aria-label="Back to login">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+
+      <img class="mini-logo" src="assets/my-logo.svg" alt="MY" />
+      <h1>Enter OTP</h1>
+      <p>We sent a 6 digit code to {{ maskedPhoneNumber }}</p>
+
+      <form (ngSubmit)="verifyOtp()" #otpForm="ngForm">
+        <label for="otpCode">Verification Code</label>
+        <div class="otp-box">
+          <input
+            id="otpCode"
+            name="otpCode"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            pattern="[0-9]*"
+            maxlength="6"
+            placeholder="000000"
+            required
+            [ngModel]="code"
+            (ngModelChange)="updateCode($event)"
+          />
+        </div>
+
+        <button class="verify-button" type="button" (click)="verifyOtp()">Verify OTP</button>
+      </form>
+
+      <p class="resend-text">Didn't receive it? <button type="button">Resend Code</button></p>
+      <p class="mock-success" *ngIf="verified">OTP screen ready. Backend verification can be connected later.</p>
+    </section>
+
+    <div class="pagoda-art" aria-hidden="true"></div>
+    <div class="bottom-art" aria-hidden="true"></div>
+  </main>
+</ion-content>

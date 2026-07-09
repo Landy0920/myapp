@@ -1,0 +1,63 @@
+<ion-content [fullscreen]="true" class="login-screen">
+  <main class="login-page" aria-label="Login form">
+    <div class="top-wave" aria-hidden="true"></div>
+    <div class="top-cloud" aria-hidden="true"></div>
+    <div class="lantern" aria-hidden="true"></div>
+    <div class="branch-art" aria-hidden="true"></div>
+
+    <section class="login-card" aria-labelledby="loginTitle">
+      <img class="mini-logo" src="assets/my-logo.svg" alt="MY" />
+      <h1 id="loginTitle">Welcome Back!</h1>
+      <p>Log in to continue</p>
+
+      <form (ngSubmit)="signIn()" #loginForm="ngForm">
+        <label for="phoneNumber">Phone Number</label>
+        <div class="field-row phone-row">
+          <button class="country-code" type="button" aria-label="Country code">
+            +60
+            <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+          </button>
+          <input
+            id="phoneNumber"
+            name="phoneNumber"
+            inputmode="tel"
+            placeholder="Enter your phone number"
+            required
+            [(ngModel)]="phoneNumber"
+          />
+        </div>
+
+        <label for="password">Password</label>
+        <div class="field-row">
+          <ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>
+          <input
+            id="password"
+            name="password"
+            [type]="passwordVisible ? 'text' : 'password'"
+            placeholder="Enter your password"
+            required
+            [(ngModel)]="password"
+          />
+          <button
+            class="icon-button"
+            type="button"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="passwordVisible ? 'Hide password' : 'Show password'"
+          >
+            <ion-icon [name]="passwordVisible ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </button>
+        </div>
+
+        <button class="forgot-link" type="button">Forgot Password?</button>
+        <button class="login-button" type="submit" [disabled]="loginForm.invalid">
+          Log In
+        </button>
+      </form>
+
+      <p class="signup-text">Don't have an account? <button type="button">Sign Up</button></p>
+    </section>
+
+    <div class="pagoda-art" aria-hidden="true"></div>
+    <div class="bottom-art" aria-hidden="true"></div>
+  </main>
+</ion-content>

@@ -1,0 +1,163 @@
+:host {
+  --brand-red: #ae0a16;
+  --deep-red: #850710;
+  --ink: #1f1719;
+  --muted: #766b6e;
+}
+
+.my-qr-screen {
+  --background: #fff;
+  color: var(--ink);
+  font-family: var(--ion-font-family);
+}
+
+.my-qr-page {
+  min-height: 100%;
+  padding-bottom: 96px;
+  background: linear-gradient(180deg, var(--brand-red) 0 238px, #fff 239px);
+}
+
+.my-qr-header {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  padding: max(8px, env(safe-area-inset-top)) 8px 14px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 84% -40px, rgba(255, 255, 255, 0.15) 0 66px, transparent 67px),
+    linear-gradient(135deg, #c90c1a 0%, var(--brand-red) 58%, var(--deep-red) 100%);
+}
+
+.my-qr-header h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.my-qr-header button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+}
+
+.my-qr-header ion-icon {
+  font-size: 23px;
+}
+
+.qr-profile {
+  margin: 18px 16px 0;
+  padding: 24px 18px 26px;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 14px 32px rgba(69, 14, 20, 0.18);
+}
+
+.member-mark {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: #fff2f3;
+  color: var(--brand-red);
+}
+
+.member-mark ion-icon {
+  font-size: 42px;
+}
+
+.qr-profile p,
+.qr-profile h2 {
+  margin: 0;
+}
+
+.qr-profile p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.qr-profile h2 {
+  margin-top: 5px;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.qr-card {
+  width: min(250px, 74vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin: 24px auto 18px;
+  border: 9px solid #fff2f3;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(174, 10, 22, 0.12);
+}
+
+.qr-grid {
+  width: 82%;
+  height: 82%;
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+}
+
+.qr-grid span {
+  border-radius: 2px;
+  background: #f2d5d8;
+}
+
+.qr-grid .dark {
+  background: var(--brand-red);
+}
+
+.member-label,
+.member-code {
+  display: block;
+}
+
+.member-label {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.member-code {
+  margin-top: 8px;
+  color: var(--brand-red);
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+@media (min-width: 520px) {
+  .my-qr-screen {
+    --background: #f6f0ee;
+  }
+
+  .my-qr-page {
+    width: 360px;
+    min-height: calc(100dvh - 48px);
+    margin: 24px auto;
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(57, 20, 24, 0.2);
+  }
+}

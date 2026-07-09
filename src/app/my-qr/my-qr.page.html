@@ -1,0 +1,28 @@
+<ion-content [fullscreen]="true" class="my-qr-screen">
+  <main class="my-qr-page" aria-label="My QR">
+    <header class="my-qr-header">
+      <button type="button" aria-label="Go back" routerLink="/tabs/tab1">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <h1>My QR</h1>
+      <span aria-hidden="true"></span>
+    </header>
+
+    <section class="qr-profile" aria-label="Member QR code">
+      <div class="member-mark">
+        <ion-icon name="person-circle-outline" aria-hidden="true"></ion-icon>
+      </div>
+      <p>Hello,</p>
+      <h2>MY Member</h2>
+
+      <div class="qr-card">
+        <div class="qr-grid" aria-hidden="true">
+          <span *ngFor="let isDark of qrCells" [class.dark]="isDark"></span>
+        </div>
+      </div>
+
+      <span class="member-label">Member Code</span>
+      <strong class="member-code">{{ memberCode }}</strong>
+    </section>
+  </main>
+</ion-content>

@@ -1,17 +1,113 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="home-screen">
+  <main class="home-page" aria-label="Member home">
+    <header class="member-header">
+      <div>
+        <p>Hello,</p>
+        <h1>MY Member</h1>
+      </div>
+      <div class="header-actions">
+        <button type="button" aria-label="Notifications">
+          <ion-icon name="notifications-outline" aria-hidden="true"></ion-icon>
+        </button>
+        <button type="button" class="qr-mini" aria-label="My QR" routerLink="/tabs/my-qr">
+          <ion-icon name="qr-code-outline" aria-hidden="true"></ion-icon>
+          <span>My QR</span>
+        </button>
+      </div>
+    </header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <section class="balance-row" aria-label="Member balances">
+      <article class="balance-card">
+        <span>MY Coins</span>
+        <div class="balance-value">
+          <span class="coin-mark" aria-hidden="true">S</span>
+          <strong class="balance-amount">250</strong>
+        </div>
+      </article>
+      <article class="balance-card">
+        <span>MY Points</span>
+        <div class="balance-value">
+          <ion-icon name="star" aria-hidden="true"></ion-icon>
+          <strong class="balance-amount">1,680</strong>
+        </div>
+      </article>
+    </section>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+    <section class="content-section outlets-section">
+      <div class="section-title">
+        <h2>Our Outlets</h2>
+        <button type="button">See All</button>
+      </div>
+      <div
+        class="outlet-carousel"
+        aria-live="polite"
+        (pointerdown)="onOutletDragStart($event)"
+        (pointermove)="onOutletDragMove($event)"
+        (pointerup)="onOutletDragEnd()"
+        (pointercancel)="onOutletDragEnd()"
+        (pointerleave)="onOutletDragEnd()"
+      >
+        <div
+          class="outlet-track"
+          [class.dragging]="isDraggingOutletSlider"
+          [style.transform]="outletTrackTransform"
+        >
+          <div class="outlet-row" *ngFor="let slide of outletSlides">
+            <article class="outlet-card" *ngFor="let outlet of slide">
+              <div class="outlet-image" [style.background-image]="outlet.image"></div>
+              <h3>{{ outlet.name }}</h3>
+              <p>{{ outlet.location }}</p>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="pager" aria-label="Outlet slides">
+        <button
+          type="button"
+          *ngFor="let slide of outletSlides; let index = index"
+          [class.active]="index === activeOutletSlide"
+          [attr.aria-label]="'Show outlet slide ' + (index + 1)"
+          [attr.aria-current]="index === activeOutletSlide ? 'true' : null"
+          (click)="setOutletSlide(index)"
+        ></button>
+      </div>
+    </section>
+
+    <section class="content-section news-section">
+      <div class="section-title">
+        <h2>Latest News</h2>
+        <button type="button">See All</button>
+      </div>
+      <article class="news-card">
+        <div class="news-banner">
+          <span>MY RICE HOUSE</span>
+          <strong>NEW OUTLET</strong>
+          <small>WE'RE OPENING</small>
+        </div>
+        <div class="news-copy">
+          <h3>MY Rice House Setia City Mall</h3>
+          <p>Now Open!</p>
+          <time datetime="2025-05-02">2 May 2025</time>
+        </div>
+      </article>
+    </section>
+
+    <section class="content-section dishes-section">
+      <div class="section-title">
+        <h2>New Dishes</h2>
+        <button type="button">See All</button>
+      </div>
+      <article class="dish-card">
+        <div class="dish-copy">
+          <span class="dish-badge">NEW</span>
+          <h3>Dong Po Pork Rice</h3>
+          <p>Traditional braised pork belly with steamed rice</p>
+          <strong>RM 12.90</strong>
+        </div>
+        <div class="dish-plate" aria-hidden="true">
+          <img src="/assets/dong-po-pork-belly.jpg" alt="" />
+        </div>
+      </article>
+    </section>
+  </main>
 </ion-content>

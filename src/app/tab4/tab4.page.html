@@ -1,0 +1,37 @@
+<ion-content [fullscreen]="true" class="profile-screen">
+  <main class="profile-page" aria-label="My profile">
+    <header class="profile-header">
+      <button type="button" class="back-button" aria-label="Go back">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <h1>My Profile</h1>
+    </header>
+
+    <section class="profile-card" aria-label="Member details">
+      <div class="member-summary">
+        <div class="avatar" aria-hidden="true">
+          <div class="avatar-hair"></div>
+          <div class="avatar-face"></div>
+          <div class="avatar-body"></div>
+        </div>
+
+        <div class="member-copy">
+          <h2>MY Member</h2>
+          <a href="tel:+60123456789">+60 12-345 6789</a>
+          <a href="mailto:member@email.com">member@email.com</a>
+        </div>
+      </div>
+
+      <nav class="profile-menu" aria-label="Profile settings">
+        <button type="button" class="menu-row" *ngFor="let item of profileMenu">
+          <span class="menu-icon" aria-hidden="true">
+            <ion-icon [name]="item.icon"></ion-icon>
+          </span>
+          <span class="menu-label">{{ item.label }}</span>
+          <span class="menu-value" *ngIf="item.value">{{ item.value }}</span>
+          <ion-icon name="chevron-forward-outline" class="chevron" aria-hidden="true"></ion-icon>
+        </button>
+      </nav>
+    </section>
+  </main>
+</ion-content>

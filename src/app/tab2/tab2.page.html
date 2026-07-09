@@ -1,17 +1,93 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="outlets-screen">
+  <main class="outlets-page" aria-label="Outlets">
+    <header class="outlets-header">
+      <div>
+        <h1>Outlets</h1>
+        <p>Find your nearest MY dining spot.</p>
+      </div>
+      <button type="button" aria-label="Use current location">
+        <ion-icon name="locate-outline" aria-hidden="true"></ion-icon>
+      </button>
+    </header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <section class="search-panel" aria-label="Search outlets">
+      <label class="search-box">
+        <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+        <input
+          type="search"
+          name="outletSearch"
+          [(ngModel)]="searchTerm"
+          placeholder="Search outlet or area"
+          aria-label="Search outlet or area"
+        />
+      </label>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+      <div class="area-tabs" aria-label="Filter by area">
+        <button
+          type="button"
+          *ngFor="let area of areas"
+          [class.active]="selectedArea === area"
+          (click)="selectArea(area)"
+        >
+          {{ area }}
+        </button>
+      </div>
+    </section>
+
+    <section class="featured-outlet" aria-label="Featured outlet">
+      <div class="featured-copy">
+        <span>Nearest outlet</span>
+        <h2>MY Kitchen SS2</h2>
+        <p>Lunch sets, rice bowls, and member deals ready near you.</p>
+      </div>
+      <button type="button">Order pickup</button>
+    </section>
+
+    <section class="outlet-list" aria-label="Outlet list">
+      <div class="section-title">
+        <h2>{{ filteredOutlets.length }} outlets found</h2>
+        <button type="button">Map view</button>
+      </div>
+
+      <article class="outlet-card" *ngFor="let outlet of filteredOutlets">
+        <div class="outlet-image" [style.background-image]="outlet.image"></div>
+        <div class="outlet-details">
+          <div class="outlet-heading">
+            <div>
+              <h3>{{ outlet.name }}</h3>
+              <p>{{ outlet.address }}</p>
+            </div>
+            <span>{{ outlet.distance }}</span>
+          </div>
+
+          <div class="outlet-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            <strong>{{ outlet.status }}</strong>
+            <span>{{ outlet.hours }}</span>
+          </div>
+
+          <div class="facility-row" aria-label="Facilities">
+            <span *ngFor="let facility of outlet.facilities">{{ facility }}</span>
+          </div>
+
+          <div class="action-row">
+            <a [href]="'tel:' + outlet.phone" aria-label="Call outlet">
+              <ion-icon name="call-outline" aria-hidden="true"></ion-icon>
+              Call
+            </a>
+            <button type="button">
+              <ion-icon name="navigate-outline" aria-hidden="true"></ion-icon>
+              Directions
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <div class="empty-state" *ngIf="filteredOutlets.length === 0">
+        <ion-icon name="storefront-outline" aria-hidden="true"></ion-icon>
+        <h3>No outlets found</h3>
+        <p>Try another area or search term.</p>
+      </div>
+    </section>
+  </main>
 </ion-content>
