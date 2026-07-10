@@ -3,7 +3,7 @@
     <button type="button" aria-label="Go back">
       <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
     </button>
-    <h1>My Rewards</h1>
+    <h1>My Membership</h1>
   </header>
 
   <main class="rewards-page" aria-label="Rewards">
@@ -23,26 +23,28 @@
             <img src="/assets/dong-po-pork-belly.jpg" alt="" />
           </div>
         </div>
-      </div>
 
-      <div class="metric-grid" aria-label="Member balances">
-        <article class="metric-card" *ngFor="let metric of memberMetrics">
-          <span>{{ metric.label }}</span>
-          <div class="metric-value">
-            <span class="coin-mark" *ngIf="metric.icon === 'coin'" aria-hidden="true">S</span>
-            <ion-icon *ngIf="metric.icon === 'star'" name="star" aria-hidden="true"></ion-icon>
-            <strong>{{ metric.value }}</strong>
-          </div>
-        </article>
-      </div>
+        <div class="metric-grid" aria-label="Member balances">
+          <article class="metric-card" *ngFor="let metric of memberMetrics">
+            <span>{{ metric.label }}</span>
+            <div class="metric-value">
+              <span class="coin-mark" *ngIf="metric.icon === 'coin'" aria-hidden="true">S</span>
+              <span class="star-mark" *ngIf="metric.icon === 'star'" aria-hidden="true">
+                <ion-icon name="star"></ion-icon>
+              </span>
+              <strong>{{ metric.value }}</strong>
+            </div>
+          </article>
+        </div>
 
-      <button class="inline-rewards-button" type="button">View Rewards</button>
+        <button class="inline-rewards-button" type="button">View Rewards</button>
+      </div>
     </section>
 
     <section class="transactions-section" aria-label="Recent transactions">
       <div class="section-title">
         <h2>Recent Transactions</h2>
-        <button type="button">See All</button>
+        <button type="button" routerLink="/tabs/tab3/transactions">See All</button>
       </div>
 
       <div class="transaction-list">

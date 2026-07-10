@@ -1,0 +1,150 @@
+<ion-content [fullscreen]="true" class="account-screen">
+  <main class="account-page" [class.help-support-page]="section === 'help-support'" [attr.aria-label]="copy.title">
+    <header class="account-header">
+      <button type="button" class="back-button" [attr.aria-label]="'common.back' | t" (click)="goBack()">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <h1>{{ copy.title }}</h1>
+    </header>
+
+    <section class="summary-panel">
+      <span class="summary-icon" aria-hidden="true">
+        <ion-icon [name]="copy.icon"></ion-icon>
+      </span>
+      <div>
+        <small>{{ copy.eyebrow }}</small>
+        <strong>{{ copy.title }}</strong>
+      </div>
+    </section>
+
+    <section class="detail-panel" [ngSwitch]="section">
+      <div *ngSwitchCase="'top-up'" class="stack">
+        <label class="field-label" for="topUpAmount">Amount</label>
+        <div class="amount-input">
+          <span>RM</span>
+          <input id="topUpAmount" type="number" min="10" step="10" [(ngModel)]="topUpAmount" />
+        </div>
+        <div class="quick-grid">
+          <button type="button" *ngFor="let amount of topUpOptions" (click)="addTopUpAmount(amount)">
+            RM{{ amount }}
+          </button>
+        </div>
+        <label class="field-label" for="paymentMethod">Payment method</label>
+        <select id="paymentMethod" [(ngModel)]="selectedPayment">
+          <option>Visa ending 4242</option>
+          <option>Mastercard ending 1888</option>
+          <option>Online Banking</option>
+        </select>
+        <button type="button" class="primary-action">Top Up RM{{ topUpAmount || 0 }}</button>
+      </div>
+
+      <div *ngSwitchCase="'points'" class="stack">
+        <div class="balance-card">
+          <span>Available points</span>
+          <strong>1,250 Pts</strong>
+        </div>
+        <button type="button" class="list-button">Redeem voucher <ion-icon name="chevron-forward-outline"></ion-icon></button>
+        <button type="button" class="list-button">View point history <ion-icon name="chevron-forward-outline"></ion-icon></button>
+      </div>
+
+      <div *ngSwitchCase="'coins'" class="stack">
+        <div class="balance-card">
+          <span>Coin balance</span>
+          <strong>320 Coins</strong>
+        </div>
+        <button type="button" class="list-button">Convert coins <ion-icon name="chevron-forward-outline"></ion-icon></button>
+        <button type="button" class="list-button">Coin activity <ion-icon name="chevron-forward-outline"></ion-icon></button>
+      </div>
+
+      <div *ngSwitchCase="'personal-information'" class="stack">
+        <label class="field-label" for="memberName">Name</label>
+        <input id="memberName" type="text" value="MY Member" />
+        <label class="field-label" for="memberPhone">Phone</label>
+        <input id="memberPhone" type="tel" value="+60 12-345 6789" />
+        <label class="field-label" for="memberEmail">Email</label>
+        <input id="memberEmail" type="email" value="member@email.com" />
+        <button type="button" class="primary-action">Save Changes</button>
+      </div>
+
+      <div *ngSwitchCase="'membership'" class="stack">
+        <div class="balance-card">
+          <span>Premium member</span>
+          <strong>MYM12345</strong>
+        </div>
+        <button type="button" class="list-button">View membership QR <ion-icon name="qr-code-outline"></ion-icon></button>
+        <button type="button" class="list-button">Benefits <ion-icon name="chevron-forward-outline"></ion-icon></button>
+      </div>
+
+      <div *ngSwitchCase="'payment-methods'" class="stack">
+        <button type="button" class="list-button">Visa ending 4242 <ion-icon name="checkmark-circle"></ion-icon></button>
+        <button type="button" class="list-button">Mastercard ending 1888 <ion-icon name="card-outline"></ion-icon></button>
+        <button type="button" class="primary-action">Add Payment Method</button>
+      </div>
+
+      <div *ngSwitchCase="'address-book'" class="stack">
+        <button type="button" class="list-button">Home address <ion-icon name="create-outline"></ion-icon></button>
+        <button type="button" class="list-button">Office address <ion-icon name="create-outline"></ion-icon></button>
+        <button type="button" class="primary-action">Add Address</button>
+      </div>
+
+      <div *ngSwitchCase="'notification-settings'" class="stack">
+        <label class="toggle-row">
+          <span>Push notifications</span>
+          <ion-toggle [(ngModel)]="pushNotifications"></ion-toggle>
+        </label>
+        <label class="toggle-row">
+          <span>Order updates</span>
+          <ion-toggle [(ngModel)]="orderNotifications"></ion-toggle>
+        </label>
+        <label class="toggle-row">
+          <span>Promotions</span>
+          <ion-toggle [(ngModel)]="promoNotifications"></ion-toggle>
+        </label>
+      </div>
+
+      <div *ngSwitchCase="'help-support'" class="stack">
+        <div class="support-card">
+          <span>Support hours</span>
+          <strong>10:00 AM - 9:00 PM</strong>
+          <p>Our team can help with orders, payments, rewards, and account questions.</p>
+        </div>
+
+        <a class="list-button support-action" href="tel:+60312345678">
+          <span class="action-icon"><ion-icon name="call-outline" aria-hidden="true"></ion-icon></span>
+          <span>
+            <strong>Call support</strong>
+            <small>Speak with our care team</small>
+          </span>
+          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+        </a>
+
+        <a class="list-button support-action" href="mailto:support@example.com">
+          <span class="action-icon"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon></span>
+          <span>
+            <strong>Email support</strong>
+            <small>Send details and screenshots</small>
+          </span>
+          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+        </a>
+
+        <button type="button" class="list-button support-action">
+          <span class="action-icon"><ion-icon name="help-buoy-outline" aria-hidden="true"></ion-icon></span>
+          <span>
+            <strong>FAQ</strong>
+            <small>Answers to common questions</small>
+          </span>
+          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
+
+      <div *ngSwitchCase="'about-us'" class="stack">
+        <div class="balance-card">
+          <span>MY Member</span>
+          <strong>Version 1.0.0</strong>
+        </div>
+        <button type="button" class="list-button">Terms of Service <ion-icon name="document-text-outline"></ion-icon></button>
+        <button type="button" class="list-button">Privacy Policy <ion-icon name="shield-checkmark-outline"></ion-icon></button>
+      </div>
+    </section>
+  </main>
+</ion-content>

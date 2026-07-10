@@ -1,0 +1,187 @@
+:host {
+  --brand-red: #c50015;
+  --deep-red: #a40013;
+  --gold: #ffb11a;
+  --green: #169c65;
+  --ink: #1f1719;
+  --muted: #756b6d;
+  --line: #eee5e6;
+  --panel: #fffafa;
+}
+
+.transactions-screen {
+  --background: var(--brand-red);
+  color: var(--ink);
+  font-family: var(--ion-font-family);
+}
+
+.transactions-appbar {
+  min-height: calc(48px + env(safe-area-inset-top));
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: end;
+  padding: env(safe-area-inset-top) 8px 11px;
+  color: #fff;
+  background: linear-gradient(180deg, #d00017 0%, var(--brand-red) 100%);
+}
+
+.transactions-appbar button {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+}
+
+.transactions-appbar ion-icon {
+  font-size: 22px;
+}
+
+.transactions-appbar h1 {
+  margin: 0;
+  align-self: center;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.transactions-page {
+  min-height: calc(100dvh - 48px - env(safe-area-inset-top));
+  padding: 20px 12px 96px;
+  border-radius: 14px 14px 0 0;
+  background: var(--panel);
+}
+
+.transactions-summary,
+.transactions-section {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.transactions-summary {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 16px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 5px 14px rgba(57, 20, 24, 0.1);
+}
+
+.transactions-summary p,
+.transaction-copy h2,
+.transaction-copy time {
+  margin: 0;
+}
+
+.transactions-summary p {
+  color: var(--brand-red);
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.transactions-summary strong {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.transactions-section {
+  margin-top: 16px;
+}
+
+.transaction-list {
+  overflow: hidden;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 13px rgba(57, 20, 24, 0.1);
+}
+
+.transaction-item {
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: 36px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+}
+
+.transaction-item + .transaction-item {
+  border-top: 1px solid var(--line);
+}
+
+.transaction-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+}
+
+.transaction-icon ion-icon {
+  font-size: 20px;
+}
+
+.transaction-copy h2 {
+  color: #22191b;
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.transaction-copy time {
+  display: block;
+  margin-top: 4px;
+  color: #7d7274;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.transaction-item > strong {
+  color: var(--green);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.transaction-item > strong.spend {
+  color: var(--brand-red);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+@media (min-width: 520px) {
+  .transactions-screen {
+    --background: #efe5e6;
+  }
+
+  .transactions-appbar,
+  .transactions-page {
+    width: 360px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .transactions-appbar {
+    margin-top: 24px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .transactions-page {
+    min-height: calc(100dvh - 96px);
+    margin-bottom: 24px;
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(57, 20, 24, 0.2);
+  }
+}

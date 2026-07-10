@@ -1,0 +1,58 @@
+<ion-content [fullscreen]="true" class="food-detail-screen">
+  <main class="food-detail-page" aria-label="Food details">
+    <section class="food-hero">
+      <img [src]="item.image" [alt]="item.name" />
+      <div class="food-hero-shade" aria-hidden="true"></div>
+      <button type="button" class="hero-button back-button" aria-label="Back" (click)="goBack()">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <button type="button" class="hero-button favorite-button" aria-label="Save item">
+        <ion-icon name="heart-outline" aria-hidden="true"></ion-icon>
+      </button>
+    </section>
+
+    <section class="food-panel">
+      <p class="food-label">Signature</p>
+      <div class="food-heading">
+        <div>
+          <h1>{{ item.name }}</h1>
+          <p>{{ item.chineseName }}</p>
+        </div>
+        <strong>{{ item.price }}</strong>
+      </div>
+
+      <p class="food-description">
+        Slow-braised pork belly with our signature sauce, served with rice and vegetables.
+      </p>
+
+      <div class="addon-title">
+        <h2>Add-ons</h2>
+        <span aria-hidden="true"></span>
+      </div>
+
+      <div class="addon-list">
+        <label class="addon-row" *ngFor="let addOn of addOns">
+          <span>
+            <input type="checkbox" [(ngModel)]="addOn.selected" />
+            <span class="checkbox-box" aria-hidden="true"></span>
+            <span>{{ addOn.name }}</span>
+          </span>
+          <strong>{{ addOn.price }}</strong>
+        </label>
+      </div>
+    </section>
+
+    <footer class="order-bar">
+      <div class="quantity-stepper" aria-label="Quantity">
+        <button type="button" aria-label="Decrease quantity" (click)="decreaseQuantity()">
+          <ion-icon name="remove-outline" aria-hidden="true"></ion-icon>
+        </button>
+        <strong>{{ quantity }}</strong>
+        <button type="button" aria-label="Increase quantity" (click)="increaseQuantity()">
+          <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
+      <button type="button" class="add-order">Add to Order</button>
+    </footer>
+  </main>
+</ion-content>

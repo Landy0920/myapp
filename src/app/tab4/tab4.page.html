@@ -1,37 +1,83 @@
 <ion-content [fullscreen]="true" class="profile-screen">
-  <main class="profile-page" aria-label="My profile">
+  <main class="profile-page" [attr.aria-label]="'profile.title' | t">
     <header class="profile-header">
-      <button type="button" class="back-button" aria-label="Go back">
+      <button type="button" class="back-button" [attr.aria-label]="'common.back' | t">
         <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
       </button>
-      <h1>My Profile</h1>
+      <h1>{{ 'profile.title' | t }}</h1>
     </header>
 
-    <section class="profile-card" aria-label="Member details">
-      <div class="member-summary">
-        <div class="avatar" aria-hidden="true">
-          <div class="avatar-hair"></div>
-          <div class="avatar-face"></div>
-          <div class="avatar-body"></div>
+    <section class="member-hero" [attr.aria-label]="'profile.memberDetails' | t">
+      <div class="member-card">
+        <div class="premium-badge" aria-label="Premium member">
+          <ion-icon name="diamond" aria-hidden="true"></ion-icon>
+          <span>Premium</span>
         </div>
 
-        <div class="member-copy">
-          <h2>MY Member</h2>
-          <a href="tel:+60123456789">+60 12-345 6789</a>
-          <a href="mailto:member@email.com">member@email.com</a>
+        <div class="card-chip" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </div>
+
+        <div class="card-number" aria-label="Member card number">4321 9876 5012 9900</div>
+
+        <div class="card-details">
+          <div class="card-holder">
+            <span>Member Name</span>
+            <strong>{{ 'profile.memberName' | t }}</strong>
+            <a href="tel:+60123456789">+60 12-345 6789</a>
+            <a href="mailto:member@email.com">member@email.com</a>
+          </div>
+          <div>
+            <span>Member ID</span>
+            <strong>MYM12345</strong>
+          </div>
+          <div>
+            <span>Valid Thru</span>
+            <strong>10/25</strong>
+          </div>
         </div>
       </div>
 
-      <nav class="profile-menu" aria-label="Profile settings">
-        <button type="button" class="menu-row" *ngFor="let item of profileMenu">
+      <div class="member-actions" aria-label="Member wallet shortcuts">
+        <button type="button" class="member-action" (click)="openShortcut('top-up')">
+          <span class="action-icon" aria-hidden="true">
+            <ion-icon name="wallet-outline"></ion-icon>
+          </span>
+          <strong>Top Up</strong>
+          <small>Add balance</small>
+        </button>
+        <button type="button" class="member-action" (click)="openShortcut('points')">
+          <span class="action-icon point-mark" aria-hidden="true">P</span>
+          <strong>My Point</strong>
+          <small>1,250 Pts</small>
+        </button>
+        <button type="button" class="member-action" (click)="openShortcut('coins')">
+          <span class="action-icon" aria-hidden="true">
+            <ion-icon name="server-outline"></ion-icon>
+          </span>
+          <strong>My Coin</strong>
+          <small>320 Coins</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="profile-card">
+      <nav class="profile-menu" [attr.aria-label]="'profile.settings' | t">
+        <button type="button" class="menu-row" *ngFor="let item of profileMenu" (click)="handleMenuItem(item)">
           <span class="menu-icon" aria-hidden="true">
             <ion-icon [name]="item.icon"></ion-icon>
           </span>
-          <span class="menu-label">{{ item.label }}</span>
-          <span class="menu-value" *ngIf="item.value">{{ item.value }}</span>
+          <span class="menu-label">{{ item.labelKey | t }}</span>
+          <span class="menu-value" *ngIf="item.route === 'language'">{{ currentLanguageLabel }}</span>
           <ion-icon name="chevron-forward-outline" class="chevron" aria-hidden="true"></ion-icon>
         </button>
       </nav>
+
+      <button type="button" class="sign-out-button" (click)="signOut()">
+        <ion-icon name="log-out-outline" aria-hidden="true"></ion-icon>
+        <span>Sign Out</span>
+      </button>
     </section>
   </main>
 </ion-content>

@@ -140,11 +140,13 @@
   margin: 58px auto 0;
 }
 
-.mini-logo {
-  width: 92px;
-  height: auto;
-  margin: 0 auto 2px;
+.login-logo {
   display: block;
+  width: min(228px, 76%);
+  height: 96px;
+  margin: 0 auto 14px;
+  object-fit: cover;
+  object-position: center;
 }
 
 h1,
@@ -153,7 +155,7 @@ p {
 }
 
 h1 {
-  margin-top: 15px;
+  margin-top: 0;
   color: #1f1718;
   font-size: 20px;
   font-weight: 900;
@@ -178,7 +180,7 @@ label {
   display: block;
   margin: 16px 0 8px;
   color: #281f20;
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 900;
   line-height: 1;
 }
@@ -217,7 +219,7 @@ input {
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 700;
 }
 
@@ -243,7 +245,7 @@ input::placeholder {
   padding: 0 9px 0 0;
   border-right: 1px solid var(--field-border);
   color: #231a1b;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 800;
 }
 
@@ -281,7 +283,7 @@ input::placeholder {
   margin: 10px 0 20px auto;
   padding: 2px 0;
   color: var(--brand-red);
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 900;
   transition: color 180ms ease;
 }
@@ -296,7 +298,7 @@ input::placeholder {
     linear-gradient(180deg, #e4071e, var(--brand-red-dark));
   color: #fff;
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   box-shadow:
     0 12px 24px rgba(175, 0, 18, 0.2),
@@ -320,7 +322,7 @@ input::placeholder {
 .signup-text {
   margin-top: 20px;
   color: #281f20;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   line-height: 1.3;
   text-align: center;

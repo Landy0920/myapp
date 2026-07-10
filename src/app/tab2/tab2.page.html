@@ -1,12 +1,17 @@
 <ion-content [fullscreen]="true" class="outlets-screen">
-  <main class="outlets-page" aria-label="Outlets">
+  <main class="outlets-page" aria-label="Outlets" *ngIf="!selectedOutlet">
     <header class="outlets-header">
       <div>
         <h1>Outlets</h1>
-        <p>Find your nearest MY dining spot.</p>
+        <p>{{ locationMessage }}</p>
       </div>
-      <button type="button" aria-label="Use current location">
-        <ion-icon name="locate-outline" aria-hidden="true"></ion-icon>
+      <button
+        type="button"
+        aria-label="Use current location"
+        [disabled]="isLocating"
+        (click)="useCurrentLocation()"
+      >
+        <ion-icon [name]="isLocating ? 'sync-outline' : 'locate-outline'" aria-hidden="true"></ion-icon>
       </button>
     </header>
 
@@ -36,20 +41,125 @@
 
     <section class="featured-outlet" aria-label="Featured outlet">
       <div class="featured-copy">
-        <span>Nearest outlet</span>
-        <h2>MY Kitchen SS2</h2>
-        <p>Lunch sets, rice bowls, and member deals ready near you.</p>
+        <span class="featured-badge">
+          <ion-icon name="star" aria-hidden="true"></ion-icon>
+          Nearest outlet
+        </span>
+        <h2>My Mixed Rice IOI Boulevard</h2>
+        <p class="featured-rating">
+          <ion-icon name="star" aria-hidden="true"></ion-icon>
+          <strong>4.8</strong>
+          <span>(128 reviews)</span>
+        </p>
+        <p class="featured-distance">
+          <ion-icon name="location" aria-hidden="true"></ion-icon>
+          <strong>1.8 km</strong>
+          <span>away</span>
+        </p>
+        <div class="featured-tags" aria-label="Outlet highlights">
+          <span>
+            <ion-icon name="restaurant-outline" aria-hidden="true"></ion-icon>
+            Healthy Rice Bowls
+          </span>
+          <span>
+            <ion-icon name="briefcase-outline" aria-hidden="true"></ion-icon>
+            Lunch Sets
+          </span>
+          <span>
+            <ion-icon name="ribbon" aria-hidden="true"></ion-icon>
+            Member Exclusive
+          </span>
+        </div>
       </div>
-      <button type="button">Order pickup</button>
+      <button type="button">
+        <span>Order Pickup</span>
+        <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+      </button>
     </section>
 
     <section class="outlet-list" aria-label="Outlet list">
       <div class="section-title">
-        <h2>{{ filteredOutlets.length }} outlets found</h2>
-        <button type="button">Map view</button>
+        <h2>{{ filteredOutlets.length + ' outlets found' }}</h2>
+        <button type="button" (click)="showMapView()">
+          Map view
+        </button>
       </div>
 
-      <article class="outlet-card" *ngFor="let outlet of filteredOutlets">
+      <ng-template #mapPanelContent>
+        <section class="outlet-map-panel" aria-label="All outlet locations">
+          <div class="outlet-map" aria-label="Google Map showing every outlet pin">
+            <iframe
+              class="google-map-frame"
+              title="Google Map of outlets"
+              [src]="googleMapEmbedUrl"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <button
+              type="button"
+              class="outlet-pin"
+              [class.active]="isActiveMapOutlet(outlet)"
+              *ngFor="let outlet of mapOutlets; let index = index"
+              [ngStyle]="getOutletPinStyle(outlet)"
+              [attr.aria-label]="'Show ' + outlet.name + ' on map'"
+              (click)="selectMapOutlet(outlet)"
+            >
+              <span>{{ index + 1 }}</span>
+            </button>
+
+            <article class="map-selected-card" *ngIf="activeMapOutlet">
+              <div class="map-selected-photo" [style.background-image]="activeMapOutlet.image"></div>
+              <div>
+                <h3>{{ activeMapOutlet.name }}</h3>
+                <p>{{ activeMapOutlet.address }}</p>
+                <span>{{ activeMapOutlet.distance }} · {{ activeMapOutlet.status }}</span>
+              </div>
+              <button type="button" (click)="openOutlet(activeMapOutlet)">
+                View
+              </button>
+            </article>
+          </div>
+
+          <div class="map-outlet-list" aria-label="Outlet locations on map">
+            <article
+              class="map-outlet-item"
+              [class.active]="isActiveMapOutlet(outlet)"
+              *ngFor="let outlet of mapOutlets; let index = index"
+              tabindex="0"
+              role="button"
+              [attr.aria-label]="'Show ' + outlet.name + ' on map'"
+              (click)="selectMapOutlet(outlet)"
+              (keyup.enter)="selectMapOutlet(outlet)"
+              (keyup.space)="selectMapOutlet(outlet)"
+            >
+              <span>{{ index + 1 }}</span>
+              <div>
+                <h3>{{ outlet.name }}</h3>
+                <p>{{ outlet.address }}</p>
+              </div>
+              <a
+                [href]="getDirectionsUrl(outlet)"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="'Get directions to ' + outlet.name"
+                (click)="$event.stopPropagation()"
+              >
+                <ion-icon name="navigate-outline" aria-hidden="true"></ion-icon>
+              </a>
+            </article>
+          </div>
+        </section>
+      </ng-template>
+
+      <article
+        class="outlet-card"
+        *ngFor="let outlet of filteredOutlets"
+        tabindex="0"
+        role="button"
+        (click)="openOutlet(outlet)"
+        (keyup.enter)="openOutlet(outlet)"
+        (keyup.space)="openOutlet(outlet)"
+      >
         <div class="outlet-image" [style.background-image]="outlet.image"></div>
         <div class="outlet-details">
           <div class="outlet-heading">
@@ -71,14 +181,20 @@
           </div>
 
           <div class="action-row">
-            <a [href]="'tel:' + outlet.phone" aria-label="Call outlet">
+            <a [href]="'tel:' + outlet.phone" aria-label="Call outlet" (click)="$event.stopPropagation()">
               <ion-icon name="call-outline" aria-hidden="true"></ion-icon>
               Call
             </a>
-            <button type="button">
+            <a
+              [href]="getDirectionsUrl(outlet)"
+              target="_blank"
+              rel="noopener noreferrer"
+              [attr.aria-label]="'Get directions to ' + outlet.name"
+              (click)="$event.stopPropagation()"
+            >
               <ion-icon name="navigate-outline" aria-hidden="true"></ion-icon>
               Directions
-            </button>
+            </a>
           </div>
         </div>
       </article>
@@ -89,5 +205,204 @@
         <p>Try another area or search term.</p>
       </div>
     </section>
+
+    <div
+      class="map-popup-backdrop"
+      *ngIf="isMapPopupOpen"
+      role="presentation"
+      (click)="closeMapPopup()"
+    >
+      <section
+        class="map-popup"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mapPopupTitle"
+        tabindex="-1"
+        (click)="$event.stopPropagation()"
+        (keyup.escape)="closeMapPopup()"
+      >
+        <header class="map-popup-header">
+          <div>
+            <h2 id="mapPopupTitle">All outlets map</h2>
+            <p>{{ mapOutlets.length }} outlets near Klang Valley</p>
+          </div>
+          <button type="button" aria-label="Close map view" (click)="closeMapPopup()">
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </header>
+        <ng-container *ngTemplateOutlet="mapPanelContent"></ng-container>
+      </section>
+    </div>
+  </main>
+
+  <main class="outlet-detail-page" aria-label="Outlet details" *ngIf="selectedOutlet">
+    <section class="detail-hero">
+      <div class="detail-toolbar">
+        <button type="button" aria-label="Back to outlets" (click)="closeOutlet()">
+          <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+        </button>
+        <div class="detail-title">
+          <h1>{{ selectedOutlet.name }}</h1>
+          <p>{{ selectedOutlet.address }}</p>
+          <strong>Open 10:00 AM - 10:00 PM</strong>
+        </div>
+        <button type="button" aria-label="Save outlet">
+          <ion-icon name="heart-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
+      <div class="hero-photo" [style.background-image]="selectedOutlet.image"></div>
+    </section>
+
+    <nav class="detail-tabs" aria-label="Outlet sections">
+      <button type="button" [class.active]="activeOutletSection === 'info'" (click)="selectOutletSection('info')">
+        <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+        <span>Info</span>
+      </button>
+      <button type="button" [class.active]="activeOutletSection === 'menu'" (click)="selectOutletSection('menu')">
+        <ion-icon name="restaurant-outline" aria-hidden="true"></ion-icon>
+        <span>Menu</span>
+      </button>
+      <button type="button" [class.active]="activeOutletSection === 'promotion'" (click)="selectOutletSection('promotion')">
+        <ion-icon name="pricetag-outline" aria-hidden="true"></ion-icon>
+        <span>Promotion</span>
+      </button>
+      <button type="button" [class.active]="activeOutletSection === 'reviews'" (click)="selectOutletSection('reviews')">
+        <ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon>
+        <span>Reviews</span>
+      </button>
+    </nav>
+
+    <ng-container *ngIf="activeOutletSection === 'info'">
+    <section class="ranking-section" aria-label="Ranking Economy Rice">
+      <div class="ranking-title">
+        <h2>Ranking (Economy Rice)</h2>
+        <button type="button">See All</button>
+      </div>
+
+      <article class="ranking-item" *ngFor="let item of rankingItems">
+        <span class="rank-badge" [class.rank-muted]="item.rank > 1">{{ item.rank }}</span>
+        <div class="dish-photo" [style.background-image]="item.image"></div>
+        <div class="dish-copy">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.chineseName }}</p>
+        </div>
+        <div class="likes">
+          <ion-icon name="thumbs-up" aria-hidden="true"></ion-icon>
+          <strong>{{ item.likes }}</strong>
+        </div>
+      </article>
+    </section>
+
+    <section class="recommended-section" aria-label="Recommended dishes">
+      <div class="ranking-title">
+        <h2>Recommended</h2>
+        <button type="button">See All</button>
+      </div>
+
+      <div class="recommended-row">
+        <div class="recommended-track">
+          <article
+            class="recommended-card"
+            *ngFor="let item of recommendedSliderItems; let index = index"
+            [attr.aria-hidden]="index >= recommendedItems.length ? 'true' : null"
+          >
+            <div class="recommended-photo" [style.background-image]="item.image"></div>
+            <div class="recommended-copy">
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.chineseName }}</p>
+              <div>
+                <span>{{ item.price }}</span>
+                <strong>
+                  <ion-icon name="heart-outline" aria-hidden="true"></ion-icon>
+                  {{ item.likes }}
+                </strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="arrival-section" aria-label="New arrivals">
+      <div class="ranking-title">
+        <h2>New Arrivals</h2>
+        <button type="button">See All</button>
+      </div>
+
+      <article class="arrival-card">
+        <div class="arrival-copy">
+          <span>{{ newArrival.badge }}</span>
+          <h3>{{ newArrival.name }}</h3>
+          <p>{{ newArrival.description }}</p>
+          <strong>{{ newArrival.price }}</strong>
+        </div>
+        <div class="arrival-photo" [style.background-image]="newArrival.image"></div>
+      </article>
+    </section>
+    </ng-container>
+
+    <section class="menu-page" aria-label="Outlet menu" *ngIf="activeOutletSection === 'menu'">
+      <nav class="menu-categories" aria-label="Menu categories">
+        <button
+          type="button"
+          *ngFor="let category of menuCategories"
+          [class.active]="selectedMenuCategory === category"
+          (click)="selectMenuCategory(category)"
+        >
+          {{ category }}
+        </button>
+      </nav>
+
+      <div class="menu-list">
+        <article class="menu-item" *ngFor="let item of filteredMenuItems">
+          <div class="menu-photo">
+            <img [src]="item.image" [alt]="item.name" />
+          </div>
+          <div class="menu-copy">
+            <h2>{{ item.name }}</h2>
+            <p>{{ item.chineseName }}</p>
+            <span>{{ item.price }}</span>
+          </div>
+          <button type="button" class="menu-add" [attr.aria-label]="'Add ' + item.name" (click)="openMenuItem(item)">
+            <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="promotion-page" aria-label="Outlet promotions" *ngIf="activeOutletSection === 'promotion'">
+      <div class="promotion-title">
+        <h2>Promotions</h2>
+        <button type="button">See All</button>
+      </div>
+
+      <article class="promo-card" *ngFor="let promotion of promotions">
+        <div class="promo-copy">
+          <span class="promo-badge">
+            {{ promotion.badge }}
+          </span>
+          <h3>{{ promotion.title }}</h3>
+          <p>{{ promotion.description }}</p>
+
+          <div class="promo-meta">
+            <span class="promo-meta-lead">
+              <ion-icon [name]="promotion.metaIcon" aria-hidden="true"></ion-icon>
+              <strong>{{ promotion.price }}</strong>
+            </span>
+            <span class="promo-divider" aria-hidden="true"></span>
+            <span>{{ promotion.metaLabel }}</span>
+          </div>
+        </div>
+
+        <div class="promo-visual">
+          <span class="sparkle sparkle-one" aria-hidden="true"></span>
+          <span class="sparkle sparkle-two" aria-hidden="true"></span>
+          <img [src]="promotion.image" [alt]="promotion.title" />
+          <strong class="discount-burst" *ngIf="promotion.discount">{{ promotion.discount }}</strong>
+        </div>
+      </article>
+    </section>
+
+    <app-outlet-reviews *ngIf="activeOutletSection === 'reviews'"></app-outlet-reviews>
   </main>
 </ion-content>

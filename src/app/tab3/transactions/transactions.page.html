@@ -1,0 +1,30 @@
+<ion-content [fullscreen]="true" class="transactions-screen">
+  <header class="transactions-appbar">
+    <button type="button" aria-label="Go back" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+    </button>
+    <h1>All Transactions</h1>
+  </header>
+
+  <main class="transactions-page" aria-label="All transactions">
+    <section class="transactions-summary">
+      <p>MY Points Activity</p>
+      <strong>{{ transactions.length }} records</strong>
+    </section>
+
+    <section class="transactions-section" aria-label="Transaction records">
+      <div class="transaction-list">
+        <article class="transaction-item" *ngFor="let transaction of transactions">
+          <div class="transaction-icon">
+            <ion-icon [name]="transaction.icon" aria-hidden="true"></ion-icon>
+          </div>
+          <div class="transaction-copy">
+            <h2>{{ transaction.title }}</h2>
+            <time>{{ transaction.date }}</time>
+          </div>
+          <strong [class.spend]="transaction.direction === 'spend'">{{ transaction.amount }}</strong>
+        </article>
+      </div>
+    </section>
+  </main>
+</ion-content>

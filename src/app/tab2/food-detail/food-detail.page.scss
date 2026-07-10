@@ -1,0 +1,296 @@
+:host {
+  --brand-red: #c70618;
+  --dark-red: #9c0713;
+  --ink: #21191b;
+  --muted: #756b6d;
+  --line: #eee2e4;
+}
+
+.food-detail-screen {
+  --background: #fff;
+  color: var(--ink);
+}
+
+.food-detail-page {
+  min-height: 100%;
+  position: relative;
+  padding-bottom: 94px;
+  background: #fff;
+}
+
+.food-hero {
+  height: 170px;
+  position: relative;
+  overflow: hidden;
+  background: #c70618;
+}
+
+.food-hero img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.food-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(199, 6, 24, 0.72) 0%, rgba(199, 6, 24, 0.2) 42%, rgba(199, 6, 24, 0) 100%);
+  pointer-events: none;
+}
+
+.hero-button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.back-button {
+  left: 8px;
+  color: rgba(255, 255, 255, 0.92);
+  background: transparent;
+}
+
+.favorite-button {
+  right: 12px;
+  color: var(--brand-red);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 18px rgba(82, 13, 18, 0.18);
+}
+
+.hero-button ion-icon {
+  font-size: 25px;
+}
+
+.food-panel {
+  position: relative;
+  z-index: 1;
+  margin-top: -6px;
+  padding: 21px 28px 0;
+  border-radius: 0;
+  background: #fff;
+}
+
+.food-label,
+.food-heading h1,
+.food-heading p,
+.food-description,
+.addon-title h2 {
+  margin: 0;
+}
+
+.food-label {
+  color: var(--brand-red);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.food-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: start;
+  gap: 16px;
+  margin-top: 9px;
+}
+
+.food-heading h1 {
+  color: #21191b;
+  font-size: 21px;
+  line-height: 1.1;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.food-heading p {
+  margin-top: 13px;
+  color: #2d2426;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.food-heading strong {
+  color: var(--brand-red);
+  font-size: 16px;
+  line-height: 1.25;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.food-description {
+  max-width: 255px;
+  margin-top: 27px;
+  color: #6d6365;
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 700;
+}
+
+.addon-title {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  margin-top: 38px;
+}
+
+.addon-title h2 {
+  color: #251d1f;
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.addon-title span {
+  height: 1px;
+  background: var(--line);
+}
+
+.addon-list {
+  margin-top: 16px;
+}
+
+.addon-row {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: 12px;
+  color: #3a3032;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.addon-row > span {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+}
+
+.addon-row input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkbox-box {
+  width: 15px;
+  height: 15px;
+  display: inline-block;
+  border: 2px solid #d6cfd1;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.addon-row input:checked + .checkbox-box {
+  border-color: var(--brand-red);
+  background: var(--brand-red);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.addon-row strong {
+  color: #6f6567;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.order-bar {
+  display: grid;
+  grid-template-columns: 123px minmax(0, 1fr);
+  align-items: center;
+  gap: 25px;
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 16px 28px max(16px, env(safe-area-inset-bottom));
+  background: #fff;
+  box-shadow: 0 -10px 22px rgba(73, 26, 31, 0.06);
+}
+
+.quantity-stepper {
+  height: 39px;
+  display: grid;
+  grid-template-columns: 39px minmax(0, 1fr) 39px;
+  align-items: center;
+  overflow: hidden;
+  border: 2px solid #e85b64;
+  border-radius: 8px;
+  background: #fff;
+  color: #251d1f;
+}
+
+.quantity-stepper button,
+.add-order {
+  border: 0;
+  font: inherit;
+  font-weight: 900;
+}
+
+.quantity-stepper button {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #e24855;
+  background: transparent;
+}
+
+.quantity-stepper ion-icon {
+  font-size: 19px;
+}
+
+.quantity-stepper strong {
+  text-align: center;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.add-order {
+  min-width: 0;
+  height: 40px;
+  border-radius: 7px;
+  color: #fff;
+  background: linear-gradient(180deg, var(--brand-red), var(--dark-red));
+  box-shadow: 0 10px 20px rgba(172, 7, 19, 0.24);
+  font-size: 14px;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+@media (min-width: 520px) {
+  .food-detail-screen {
+    --background: #f6f0ee;
+  }
+
+  .food-detail-page {
+    width: 360px;
+    min-height: calc(100dvh - 48px);
+    margin: 24px auto;
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(57, 20, 24, 0.2);
+  }
+
+  .order-bar {
+    right: auto;
+    left: 50%;
+    width: 360px;
+    bottom: 24px;
+    transform: translateX(-50%);
+  }
+
+  .order-bar button:active {
+    transform: translateY(1px);
+  }
+}

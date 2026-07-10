@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RewardTransaction, rewardTransactions } from './transactions.data';
 
 interface RewardItem {
   title: string;
@@ -13,14 +14,6 @@ interface RewardMetric {
   label: string;
   value: string;
   icon: 'coin' | 'star';
-}
-
-interface RewardTransaction {
-  title: string;
-  date: string;
-  amount: string;
-  direction: 'earn' | 'spend';
-  icon: string;
 }
 
 @Component({
@@ -45,29 +38,7 @@ export class Tab3Page {
     },
   ];
 
-  readonly transactions: RewardTransaction[] = [
-    {
-      title: 'Earned Points',
-      date: '06 May 2025',
-      amount: '+120',
-      direction: 'earn',
-      icon: 'star',
-    },
-    {
-      title: 'Spent Points',
-      date: '20 Apr 2025',
-      amount: '-200',
-      direction: 'spend',
-      icon: 'star',
-    },
-    {
-      title: 'Earned Points',
-      date: '10 Apr 2025',
-      amount: '+80',
-      direction: 'earn',
-      icon: 'receipt-outline',
-    },
-  ];
+  readonly transactions: RewardTransaction[] = rewardTransactions.slice(0, 3);
 
   readonly rewards: RewardItem[] = [
     {

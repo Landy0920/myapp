@@ -32,6 +32,14 @@ const routes: Routes = [
         loadChildren: () => import('../tab4/tab4.module').then(m => m.Tab4PageModule)
       },
       {
+        path: 'language',
+        loadChildren: () => import('../language/language.module').then(m => m.LanguagePageModule)
+      },
+      {
+        path: 'account/:section',
+        loadChildren: () => import('../account-detail/account-detail.module').then(m => m.AccountDetailPageModule)
+      },
+      {
         path: '',
         redirectTo: '/tabs/tab1',
         pathMatch: 'full'

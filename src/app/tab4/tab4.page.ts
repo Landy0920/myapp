@@ -1,9 +1,12 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { I18nService } from '../i18n/i18n.service';
 
 interface ProfileMenuItem {
-  label: string;
+  labelKey: string;
   icon: string;
-  value?: string;
+  valueKey?: string;
+  route: string;
 }
 
 @Component({
@@ -14,16 +17,40 @@ interface ProfileMenuItem {
 })
 export class Tab4Page {
   readonly profileMenu: ProfileMenuItem[] = [
-    { label: 'Personal Information', icon: 'person-outline' },
-    { label: 'My Membership', icon: 'grid-outline' },
-    { label: 'Payment Methods', icon: 'card-outline' },
-    { label: 'Address Book', icon: 'location-outline' },
-    { label: 'Notification Settings', icon: 'notifications-outline' },
-    { label: 'Language', icon: 'language-outline', value: 'English' },
-    { label: 'Help & Support', icon: 'help-circle-outline' },
-    { label: 'About Us', icon: 'information-circle-outline' },
+    { labelKey: 'profile.personalInformation', icon: 'person-outline', route: 'personal-information' },
+    { labelKey: 'profile.myMembership', icon: 'grid-outline', route: 'membership' },
+    { labelKey: 'profile.paymentMethods', icon: 'card-outline', route: 'payment-methods' },
+    { labelKey: 'profile.addressBook', icon: 'location-outline', route: 'address-book' },
+    { labelKey: 'profile.notificationSettings', icon: 'notifications-outline', route: 'notification-settings' },
+    { labelKey: 'common.language', icon: 'language-outline', route: 'language' },
+    { labelKey: 'profile.helpSupport', icon: 'help-circle-outline', route: 'help-support' },
+    { labelKey: 'profile.aboutUs', icon: 'information-circle-outline', route: 'about-us' },
   ];
 
-  constructor() {}
+  constructor(
+    readonly i18n: I18nService,
+    private readonly router: Router,
+  ) {}
+
+  get currentLanguageLabel(): string {
+    return this.i18n.currentLanguageLabel;
+  }
+
+  async handleMenuItem(item: ProfileMenuItem): Promise<void> {
+    if (item.route === 'language') {
+      await this.router.navigate(['/tabs/language']);
+      return;
+    }
+
+    await this.router.navigate(['/tabs/account', item.route]);
+  }
+
+  async openShortcut(route: 'top-up' | 'points' | 'coins'): Promise<void> {
+    await this.router.navigate(['/tabs/account', route]);
+  }
+
+  async signOut(): Promise<void> {
+    await this.router.navigate(['/login']);
+  }
 
 }

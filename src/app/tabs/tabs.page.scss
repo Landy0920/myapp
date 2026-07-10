@@ -19,6 +19,10 @@
   transition: color 180ms ease, opacity 180ms ease;
 }
 
+.member-tabs ion-tab-button::part(native) {
+  transform: translateY(4px);
+}
+
 .member-tabs ion-icon {
   font-size: 21px;
   margin-bottom: 1px;
@@ -50,7 +54,7 @@
   height: 56px;
   display: grid;
   place-items: center;
-  margin-top: -24px;
+  margin-top: -20px;
   border: 5px solid #fff;
   border-radius: 50%;
   background:

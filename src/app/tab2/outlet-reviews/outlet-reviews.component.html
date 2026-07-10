@@ -1,0 +1,134 @@
+<section class="reviews-page" aria-label="Outlet reviews">
+  <div class="reviews-heading">
+    <div>
+      <h2>Reviews</h2>
+      <p>128 diners rated this outlet</p>
+    </div>
+    <button type="button" (click)="openReviewForm()">
+      <span>Write Review</span>
+      <ion-icon name="create-outline" aria-hidden="true"></ion-icon>
+    </button>
+  </div>
+
+  <section class="review-summary-card" aria-label="Rating summary">
+    <div class="score-block">
+      <strong>4.8</strong>
+      <div aria-label="Average rating 4.8 out of 5">
+        <ion-icon *ngFor="let star of reviewStars" name="star" aria-hidden="true"></ion-icon>
+      </div>
+      <span>Excellent overall</span>
+    </div>
+
+    <div class="rating-breakdown">
+      <div class="rating-row" *ngFor="let rating of ratingBreakdown">
+        <span>{{ rating.stars }}</span>
+        <ion-icon name="star" aria-hidden="true"></ion-icon>
+        <div class="rating-track">
+          <span [style.width.%]="rating.percent"></span>
+        </div>
+        <strong>{{ rating.percent }}%</strong>
+      </div>
+    </div>
+  </section>
+
+  <div class="review-filter-row" aria-label="Review filters">
+    <button type="button" class="active">All</button>
+    <button type="button">Food</button>
+    <button type="button">Service</button>
+    <button type="button">Pickup</button>
+  </div>
+
+  <section class="review-list" aria-label="Customer review list">
+    <article class="review-card featured-review">
+      <div class="review-card-head">
+        <span>
+          <ion-icon name="star" aria-hidden="true"></ion-icon>
+          Excellent
+        </span>
+        <strong>4.8</strong>
+      </div>
+      <p>Friendly service, fresh dishes, and quick pickup during lunch hour.</p>
+      <div class="review-stars" aria-label="5 out of 5 stars">
+        <ion-icon *ngFor="let star of reviewStars" name="star" aria-hidden="true"></ion-icon>
+        <span>12 May 2024</span>
+      </div>
+      <div class="review-author-row">
+        <div class="review-avatar">JW</div>
+        <div>
+          <h3>Jane Wong</h3>
+          <span>12 Reviews</span>
+        </div>
+        <button type="button" aria-label="More actions">
+          <ion-icon name="ellipsis-vertical" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
+    </article>
+
+    <article class="review-card" *ngFor="let review of outletReviews">
+      <div class="review-card-head">
+        <span>{{ review.badge }}</span>
+        <strong>{{ review.score }}</strong>
+      </div>
+      <p>{{ review.text }}</p>
+      <div class="review-stars" [attr.aria-label]="review.score + ' out of 5 stars'">
+        <ion-icon *ngFor="let star of reviewStars" name="star" aria-hidden="true"></ion-icon>
+        <span>{{ review.date }}</span>
+      </div>
+      <div class="review-author-row">
+        <div class="review-avatar">{{ review.initials }}</div>
+        <div>
+          <h3>{{ review.name }}</h3>
+          <span>{{ review.count }} Reviews</span>
+        </div>
+        <button type="button" aria-label="More actions">
+          <ion-icon name="ellipsis-vertical" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <div class="review-modal-backdrop" *ngIf="isReviewFormOpen" (click)="closeReviewForm()" aria-hidden="true"></div>
+
+  <section class="review-modal" *ngIf="isReviewFormOpen" role="dialog" aria-modal="true" aria-labelledby="reviewFormTitle">
+    <header>
+      <div>
+        <h3 id="reviewFormTitle">Write Review</h3>
+        <p>Share your latest outlet experience</p>
+      </div>
+      <button type="button" aria-label="Close review form" (click)="closeReviewForm()">
+        <ion-icon name="close" aria-hidden="true"></ion-icon>
+      </button>
+    </header>
+
+    <form (ngSubmit)="submitReview()">
+      <label>
+        <span>Rating</span>
+        <div class="review-rating-picker" aria-label="Select rating">
+          <button
+            type="button"
+            *ngFor="let star of reviewStars"
+            [class.active]="star <= newReview.rating"
+            [attr.aria-label]="star + ' star rating'"
+            (click)="setRating(star)">
+            <ion-icon name="star" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+      </label>
+
+      <label>
+        <span>Review</span>
+        <textarea
+          name="reviewText"
+          [(ngModel)]="newReview.text"
+          placeholder="Tell us what stood out"
+          rows="4"
+          required></textarea>
+      </label>
+
+      <div class="review-form-actions">
+        <button type="button" (click)="closeReviewForm()">Cancel</button>
+        <button type="submit" [disabled]="!newReview.text.trim()">Submit</button>
+      </div>
+    </form>
+  </section>
+</section>

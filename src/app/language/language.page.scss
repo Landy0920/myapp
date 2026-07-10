@@ -1,0 +1,121 @@
+:host {
+  --brand-red: #ae0a16;
+  --deep-red: #850710;
+  --ink: #1f1719;
+  --muted: #756b6d;
+  --line: #eee3e5;
+}
+
+.language-screen {
+  --background: #fff;
+  color: var(--ink);
+  font-family: var(--ion-font-family);
+}
+
+.language-page {
+  min-height: 100%;
+  background: #fff;
+}
+
+.language-header {
+  min-height: 74px;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  padding: max(6px, env(safe-area-inset-top)) 8px 14px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 84% -38px, rgba(255, 255, 255, 0.13) 0 62px, transparent 63px),
+    linear-gradient(135deg, #c90c1a 0%, var(--brand-red) 58%, var(--deep-red) 100%);
+}
+
+.language-header h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.back-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+}
+
+.back-button ion-icon {
+  font-size: 24px;
+}
+
+.language-list {
+  padding: 14px 0;
+  background: #fff;
+}
+
+.language-row {
+  width: 100%;
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 18px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+}
+
+.language-row span {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.language-row strong {
+  font-size: 14px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.language-row small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.language-row ion-icon {
+  color: #b2a9ab;
+  font-size: 22px;
+}
+
+.language-row.active {
+  background: #fff7f8;
+}
+
+.language-row.active ion-icon {
+  color: var(--brand-red);
+}
+
+@media (min-width: 520px) {
+  .language-screen {
+    --background: #f6f0ee;
+  }
+
+  .language-page {
+    width: 360px;
+    min-height: calc(100dvh - 48px);
+    margin: 24px auto;
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(57, 20, 24, 0.2);
+  }
+}

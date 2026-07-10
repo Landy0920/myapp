@@ -20,8 +20,8 @@ export class OtpPage {
       return '+60 phone number';
     }
 
-    const visibleDigits = phoneNumber.replace(/\D/g, '').slice(-4);
-    return visibleDigits ? `+60 ••• •${visibleDigits}` : '+60 phone number';
+    const visibleDigits = phoneNumber.replace(/\D/g, '').slice(-3);
+    return visibleDigits ? `+60 ... •${visibleDigits}` : '+60 phone number';
   }
 
   updateCode(value: string): void {
