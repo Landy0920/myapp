@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { latestNews } from '../latest-news/latest-news.data';
 
 @Component({
   selector: 'app-tab1',
@@ -9,6 +11,7 @@ import { Component } from '@angular/core';
 export class Tab1Page {
   private outletDragStartX = 0;
   private outletDragCurrentX = 0;
+  private outletDragMoved = false;
 
   outlets = [
     {
@@ -16,7 +19,8 @@ export class Tab1Page {
       location: 'IOI Boulevard, Puchong',
       distance: '0.1 m',
       distanceValue: 0.0001,
-      image: 'linear-gradient(rgba(17, 7, 7, 0.18), rgba(17, 7, 7, 0.34)), url("https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=420&q=80")',
+      image: 'url("/assets/mixedricelogo.jpeg")',
+      isLogoImage: true,
     },
     {
       name: 'MY Rice House',
@@ -77,6 +81,8 @@ export class Tab1Page {
   ];
 
   activeOutletSlide = 0;
+  activeNewsSlide = 0;
+  newsItems = latestNews.slice(0, 2);
   outletDragOffset = 0;
   isDraggingOutletSlider = false;
 
@@ -95,8 +101,27 @@ export class Tab1Page {
     this.activeOutletSlide = index;
   }
 
+  constructor(private router: Router) {}
+
+  openOutlet(outlet: { name: string }) {
+    if (this.outletDragMoved) {
+      return;
+    }
+
+    this.router.navigate(['/tabs/tab2'], {
+      queryParams: { outlet: outlet.name },
+    });
+  }
+
+  openNewDish() {
+    this.router.navigate(['/tabs/tab2'], {
+      queryParams: { section: 'menu' },
+    });
+  }
+
   onOutletDragStart(event: PointerEvent) {
     this.isDraggingOutletSlider = true;
+    this.outletDragMoved = false;
     this.outletDragStartX = event.clientX;
     this.outletDragCurrentX = event.clientX;
   }
@@ -108,6 +133,7 @@ export class Tab1Page {
 
     this.outletDragCurrentX = event.clientX;
     this.outletDragOffset = this.outletDragCurrentX - this.outletDragStartX;
+    this.outletDragMoved = Math.abs(this.outletDragOffset) > 8;
   }
 
   onOutletDragEnd() {
@@ -129,9 +155,31 @@ export class Tab1Page {
 
     this.isDraggingOutletSlider = false;
     this.outletDragOffset = 0;
+
+    window.setTimeout(() => {
+      this.outletDragMoved = false;
+    }, 0);
   }
 
   get outletTrackTransform() {
     return `translateX(calc(-${this.activeOutletSlide * 100}% + ${this.outletDragOffset}px))`;
+  }
+
+  onNewsScroll(scroller: HTMLElement) {
+    const slideWidth = scroller.clientWidth;
+
+    if (slideWidth === 0) {
+      return;
+    }
+
+    this.activeNewsSlide = Math.round(scroller.scrollLeft / slideWidth);
+  }
+
+  setNewsSlide(index: number, scroller: HTMLElement) {
+    this.activeNewsSlide = index;
+    scroller.scrollTo({
+      left: scroller.clientWidth * index,
+      behavior: 'smooth',
+    });
   }
 }

@@ -1,0 +1,70 @@
+<ion-content [fullscreen]="true" class="news-detail-screen" *ngIf="item as news">
+  <main class="news-detail-page" aria-label="News outlet information">
+    <header class="detail-header">
+      <button type="button" aria-label="Back to latest news" (click)="goBack()">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <h1>Outlet Information</h1>
+      <span aria-hidden="true"></span>
+    </header>
+
+    <section class="detail-hero">
+      <div class="hero-copy">
+        <span>{{ news.eyebrow }}</span>
+        <strong>{{ news.headline }}</strong>
+        <small>{{ news.label }}</small>
+      </div>
+    </section>
+
+    <section class="outlet-summary">
+      <p class="status">{{ news.status }}</p>
+      <h2>{{ news.title }}</h2>
+      <time [attr.datetime]="news.datetime">{{ news.date }}</time>
+      <p class="description">{{ news.description }}</p>
+    </section>
+
+    <section class="info-list" aria-label="Outlet details">
+      <article class="info-row">
+        <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <span>Address</span>
+          <p>{{ news.address }}</p>
+        </div>
+      </article>
+
+      <article class="info-row">
+        <ion-icon name="storefront-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <span>Outlet Spot</span>
+          <p>{{ news.mallLevel }}</p>
+        </div>
+      </article>
+
+      <article class="info-row">
+        <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <span>Opening Hours</span>
+          <p>{{ news.hours }}</p>
+        </div>
+      </article>
+
+      <article class="info-row">
+        <ion-icon name="call-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <span>Contact</span>
+          <p>{{ news.phone }}</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="highlight-panel" aria-label="Highlights">
+      <h2>Highlights</h2>
+      <ul>
+        <li *ngFor="let highlight of news.highlights">
+          <ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
+          <span>{{ highlight }}</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+</ion-content>

@@ -1,0 +1,40 @@
+<ion-content [fullscreen]="true" class="latest-news-screen">
+  <main class="latest-news-page" aria-label="All latest news">
+    <header class="news-header">
+      <button type="button" aria-label="Back to home" routerLink="/tabs/tab1">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <h1>Latest News</h1>
+      <span aria-hidden="true"></span>
+    </header>
+
+    <section class="news-list">
+      <article
+        class="news-card"
+        *ngFor="let item of newsItems"
+        [routerLink]="['/tabs/latest-news', item.id]"
+        tabindex="0"
+      >
+        <div
+          class="news-banner"
+          [ngClass]="item.id"
+          [style.--news-image]="'url(' + item.thumbnailImage + ')'"
+        >
+          <div class="news-banner-copy">
+            <span>{{ item.eyebrow }}</span>
+            <strong>{{ item.headline }}</strong>
+          </div>
+          <small>{{ item.label }}</small>
+        </div>
+        <div class="news-copy">
+          <div>
+            <h2>{{ item.title }}</h2>
+            <p>{{ item.status }}</p>
+            <time [attr.datetime]="item.datetime">{{ item.date }}</time>
+          </div>
+          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+        </div>
+      </article>
+    </section>
+  </main>
+</ion-content>

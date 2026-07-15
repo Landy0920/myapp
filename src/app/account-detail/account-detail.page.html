@@ -7,7 +7,10 @@
       <h1>{{ copy.title }}</h1>
     </header>
 
-    <section class="summary-panel">
+    <section
+      class="summary-panel"
+      *ngIf="section !== 'personal-information' && section !== 'help-support' && section !== 'points' && section !== 'coins' && section !== 'payment-methods' && section !== 'notification-settings'"
+    >
       <span class="summary-icon" aria-hidden="true">
         <ion-icon [name]="copy.icon"></ion-icon>
       </span>
@@ -39,46 +42,285 @@
       </div>
 
       <div *ngSwitchCase="'points'" class="stack">
-        <div class="balance-card">
-          <span>Available points</span>
-          <strong>1,250 Pts</strong>
+        <div class="points-hero" aria-label="Available points">
+          <div class="points-hero-copy">
+            <span>Available points</span>
+            <strong>1,250 Pts</strong>
+            <p>180 more points unlocks your next RM20 voucher.</p>
+          </div>
+          <div class="points-medal" aria-hidden="true">
+            <ion-icon name="cash-outline"></ion-icon>
+          </div>
         </div>
-        <button type="button" class="list-button">Redeem voucher <ion-icon name="chevron-forward-outline"></ion-icon></button>
-        <button type="button" class="list-button">View point history <ion-icon name="chevron-forward-outline"></ion-icon></button>
+
+        <div class="points-progress" aria-label="Next voucher progress">
+          <div>
+            <span>Next reward</span>
+            <strong>RM20 voucher</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span></span>
+          </div>
+          <small>87% ready</small>
+        </div>
+
+        <div class="point-action-list" aria-label="Point actions">
+          <button type="button" class="point-action" *ngFor="let action of pointActions" [routerLink]="action.route">
+            <span class="point-action-icon" aria-hidden="true">
+              <ion-icon [name]="action.icon"></ion-icon>
+            </span>
+            <span>
+              <strong>{{ action.title }}</strong>
+              <small>{{ action.description }}</small>
+            </span>
+            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+
+        <section class="points-history-card" aria-label="Recent point activity">
+          <div class="points-section-title">
+            <h2>Recent activity</h2>
+            <button type="button" routerLink="/tabs/tab3/transactions">See all</button>
+          </div>
+
+          <article class="point-history-row" *ngFor="let item of pointHistoryPreview">
+            <span [class.redeem]="item.type === 'redeem'">{{ item.amount }}</span>
+            <div>
+              <strong>{{ item.title }}</strong>
+              <small>{{ item.date }}</small>
+            </div>
+          </article>
+        </section>
+
+        <div class="points-note">
+          <ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>
+          <p>Scan your member QR before payment to collect points automatically.</p>
+        </div>
       </div>
 
       <div *ngSwitchCase="'coins'" class="stack">
-        <div class="balance-card">
-          <span>Coin balance</span>
-          <strong>320 Coins</strong>
+        <section class="coin-wallet-card" aria-label="Coin wallet balance">
+          <div class="coin-wallet-copy">
+            <span>Available balance</span>
+            <strong>320</strong>
+            <small>MY Coins</small>
+          </div>
+          <div class="coin-wallet-mark" aria-hidden="true">
+            <ion-icon name="server-outline"></ion-icon>
+          </div>
+        </section>
+
+        <section class="coin-top-up-panel" aria-label="Top up coins">
+          <div class="coin-section-title">
+            <div>
+              <span>Top up coins</span>
+              <h2>Choose a package</h2>
+            </div>
+            <small>1 coin = RM0.10</small>
+          </div>
+
+          <div class="coin-package-grid">
+            <button
+              type="button"
+              class="coin-package"
+              *ngFor="let option of coinTopUpOptions"
+              [class.selected]="selectedCoinTopUp === option"
+              (click)="selectCoinTopUp(option)"
+            >
+              <span>{{ option.note }}</span>
+              <strong>{{ option.coins }}</strong>
+              <small>RM{{ option.price }}</small>
+            </button>
+          </div>
+
+          <label class="field-label" for="coinPaymentMethod">Payment method</label>
+          <select id="coinPaymentMethod" [(ngModel)]="selectedPayment">
+            <option>Visa ending 4242</option>
+            <option>Mastercard ending 1888</option>
+            <option>Online Banking</option>
+          </select>
+
+          <button type="button" class="primary-action coin-buy-button">
+            <span>Top up {{ selectedCoinTopUp.coins }} coins</span>
+            <strong>RM{{ selectedCoinTopUp.price }}</strong>
+          </button>
+        </section>
+
+        <div class="coin-quick-actions" aria-label="Coin actions">
+          <button type="button" class="coin-action">
+            <span class="coin-action-icon" aria-hidden="true">
+              <ion-icon name="swap-horizontal-outline"></ion-icon>
+            </span>
+            <span>
+              <strong>Convert coins</strong>
+              <small>Turn coins into vouchers</small>
+            </span>
+            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+          </button>
+          <button type="button" class="coin-action">
+            <span class="coin-action-icon" aria-hidden="true">
+              <ion-icon name="receipt-outline"></ion-icon>
+            </span>
+            <span>
+              <strong>Coin activity</strong>
+              <small>Review top ups and spending</small>
+            </span>
+            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+          </button>
         </div>
-        <button type="button" class="list-button">Convert coins <ion-icon name="chevron-forward-outline"></ion-icon></button>
-        <button type="button" class="list-button">Coin activity <ion-icon name="chevron-forward-outline"></ion-icon></button>
       </div>
 
-      <div *ngSwitchCase="'personal-information'" class="stack">
+      <div *ngSwitchCase="'personal-information'" class="stack personal-info-form">
         <label class="field-label" for="memberName">Name</label>
-        <input id="memberName" type="text" value="MY Member" />
-        <label class="field-label" for="memberPhone">Phone</label>
-        <input id="memberPhone" type="tel" value="+60 12-345 6789" />
+        <input id="memberName" name="memberName" type="text" [(ngModel)]="memberName" />
         <label class="field-label" for="memberEmail">Email</label>
-        <input id="memberEmail" type="email" value="member@email.com" />
-        <button type="button" class="primary-action">Save Changes</button>
+        <input id="memberEmail" name="memberEmail" type="email" [(ngModel)]="memberEmail" />
+        <label class="field-label" for="memberPhone">Phone</label>
+        <input id="memberPhone" name="memberPhone" type="tel" [value]="memberPhone" readonly aria-readonly="true" />
+        <label class="field-label" for="memberUserId">User ID</label>
+        <input id="memberUserId" name="memberUserId" type="text" [value]="memberUserId" readonly aria-readonly="true" />
+        <label class="field-label" for="memberDob">Date of Birth</label>
+        <input id="memberDob" name="memberDob" type="date" [value]="memberDob" readonly aria-readonly="true" />
+        <button type="button" class="primary-action" (click)="savePersonalInformation()">Save Changes</button>
       </div>
 
       <div *ngSwitchCase="'membership'" class="stack">
-        <div class="balance-card">
-          <span>Premium member</span>
-          <strong>MYM12345</strong>
+        <section class="membership-pass" aria-label="Membership pass">
+          <div class="membership-pass-top">
+            <span>Premium member</span>
+            <strong>Active</strong>
+          </div>
+          <div class="membership-identity">
+            <span>Member ID</span>
+            <strong>MYM12345</strong>
+          </div>
+          <div class="membership-pass-meta">
+            <span>
+              <small>Since</small>
+              <strong>Jun 2024</strong>
+            </span>
+            <span>
+              <small>Valid until</small>
+              <strong>31 Dec 2026</strong>
+            </span>
+          </div>
+        </section>
+
+        <section class="membership-progress-card" aria-label="Tier progress">
+          <div class="membership-section-title">
+            <span>Tier progress</span>
+            <strong>Gold in 3 visits</strong>
+          </div>
+          <div class="membership-progress-track" aria-hidden="true">
+            <span></span>
+          </div>
+          <div class="membership-milestones">
+            <span>Premium</span>
+            <span>Gold</span>
+          </div>
+        </section>
+
+        <div class="membership-benefit-grid" aria-label="Membership benefits">
+          <article>
+            <span class="membership-benefit-icon" aria-hidden="true">
+              <ion-icon name="gift-outline"></ion-icon>
+            </span>
+            <strong>Birthday reward</strong>
+            <small>One RM15 voucher every birthday month.</small>
+          </article>
+          <article>
+            <span class="membership-benefit-icon" aria-hidden="true">
+              <ion-icon name="restaurant-outline"></ion-icon>
+            </span>
+            <strong>Meal upgrades</strong>
+            <small>Member-only add-ons on selected lunch sets.</small>
+          </article>
         </div>
-        <button type="button" class="list-button">View membership QR <ion-icon name="qr-code-outline"></ion-icon></button>
-        <button type="button" class="list-button">Benefits <ion-icon name="chevron-forward-outline"></ion-icon></button>
+
+        <div class="membership-action-list" aria-label="Membership actions">
+          <button type="button" class="membership-action" routerLink="/tabs/my-qr">
+            <span class="membership-action-icon" aria-hidden="true">
+              <ion-icon name="qr-code-outline"></ion-icon>
+            </span>
+            <span>
+              <strong>View membership QR</strong>
+              <small>Scan before payment to collect points.</small>
+            </span>
+            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+          </button>
+          <button type="button" class="membership-action">
+            <span class="membership-action-icon" aria-hidden="true">
+              <ion-icon name="sparkles-outline"></ion-icon>
+            </span>
+            <span>
+              <strong>Benefits</strong>
+              <small>See current perks and redemption rules.</small>
+            </span>
+            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
       </div>
 
       <div *ngSwitchCase="'payment-methods'" class="stack">
-        <button type="button" class="list-button">Visa ending 4242 <ion-icon name="checkmark-circle"></ion-icon></button>
-        <button type="button" class="list-button">Mastercard ending 1888 <ion-icon name="card-outline"></ion-icon></button>
-        <button type="button" class="primary-action">Add Payment Method</button>
+        <div class="payment-method-row" *ngFor="let method of paymentMethods; let methodIndex = index">
+          <span>{{ method.label }}</span>
+          <ion-icon [name]="method.icon" aria-hidden="true"></ion-icon>
+          <button
+            type="button"
+            class="delete-payment-button"
+            [attr.aria-label]="'Delete ' + method.label"
+            (click)="deletePaymentMethod(methodIndex)"
+          >
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
+
+        <p class="payment-empty-state" *ngIf="!paymentMethods.length">
+          No saved payment methods.
+        </p>
+
+        <form *ngIf="showPaymentForm" class="payment-form" (ngSubmit)="addPaymentMethod()">
+          <label class="field-label" for="cardNumber">Card number</label>
+          <input
+            id="cardNumber"
+            name="cardNumber"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="cc-number"
+            placeholder="1234 5678 9012 3456"
+            [(ngModel)]="newCardNumber"
+          />
+
+          <label class="field-label" for="cardName">Name on card</label>
+          <input
+            id="cardName"
+            name="cardName"
+            type="text"
+            autocomplete="cc-name"
+            placeholder="MY Member"
+            [(ngModel)]="newCardName"
+          />
+
+          <label class="field-label" for="cardExpiry">Expiry</label>
+          <input
+            id="cardExpiry"
+            name="cardExpiry"
+            type="text"
+            inputmode="numeric"
+            autocomplete="cc-exp"
+            placeholder="MM/YY"
+            [(ngModel)]="newCardExpiry"
+          />
+
+          <div class="form-actions">
+            <button type="button" class="secondary-action" (click)="cancelPaymentForm()">Cancel</button>
+            <button type="submit" class="primary-action">Save Method</button>
+          </div>
+        </form>
+
+        <button type="button" class="primary-action" *ngIf="!showPaymentForm" (click)="openPaymentForm()">
+          Add Payment Method
+        </button>
       </div>
 
       <div *ngSwitchCase="'address-book'" class="stack">
@@ -87,51 +329,114 @@
         <button type="button" class="primary-action">Add Address</button>
       </div>
 
-      <div *ngSwitchCase="'notification-settings'" class="stack">
-        <label class="toggle-row">
-          <span>Push notifications</span>
-          <ion-toggle [(ngModel)]="pushNotifications"></ion-toggle>
+      <div *ngSwitchCase="'notifications'" class="stack notification-list">
+        <article
+          class="notification-item"
+          *ngFor="let notification of notifications; let notificationIndex = index"
+          [class.unread]="notification.unread"
+          [class.expanded]="expandedNotificationIndex === notificationIndex"
+          role="button"
+          tabindex="0"
+          [attr.aria-expanded]="expandedNotificationIndex === notificationIndex"
+          (click)="toggleNotification(notificationIndex)"
+          (keyup.enter)="toggleNotification(notificationIndex)"
+          (keyup.space)="toggleNotification(notificationIndex)"
+        >
+          <span class="notification-icon" aria-hidden="true">
+            <ion-icon [name]="notification.icon"></ion-icon>
+          </span>
+          <div>
+            <div class="notification-title">
+              <strong>{{ notification.title }}</strong>
+              <time>{{ notification.time }}</time>
+            </div>
+            <p class="notification-preview">{{ notification.message }}</p>
+            <div class="notification-expanded-content" *ngIf="expandedNotificationIndex === notificationIndex">
+              <p>{{ notification.message }}</p>
+            </div>
+          </div>
+          <ion-icon class="notification-chevron" name="chevron-down-outline" aria-hidden="true"></ion-icon>
+        </article>
+      </div>
+
+      <div *ngSwitchCase="'notification-settings'" class="stack notification-settings-list">
+        <label class="toggle-row notification-setting-card">
+          <span class="setting-icon" aria-hidden="true">
+            <ion-icon name="phone-portrait-outline"></ion-icon>
+          </span>
+          <span class="setting-copy">
+            <strong>Push notifications</strong>
+            <small>Receive important account alerts on this device.</small>
+          </span>
+          <ion-toggle [(ngModel)]="pushNotifications" aria-label="Push notifications"></ion-toggle>
         </label>
-        <label class="toggle-row">
-          <span>Order updates</span>
-          <ion-toggle [(ngModel)]="orderNotifications"></ion-toggle>
+        <label class="toggle-row notification-setting-card">
+          <span class="setting-icon" aria-hidden="true">
+            <ion-icon name="receipt-outline"></ion-icon>
+          </span>
+          <span class="setting-copy">
+            <strong>Order updates</strong>
+            <small>Status changes, payment confirmations, and pickup reminders.</small>
+          </span>
+          <ion-toggle [(ngModel)]="orderNotifications" aria-label="Order updates"></ion-toggle>
         </label>
-        <label class="toggle-row">
-          <span>Promotions</span>
-          <ion-toggle [(ngModel)]="promoNotifications"></ion-toggle>
+        <label class="toggle-row notification-setting-card">
+          <span class="setting-icon" aria-hidden="true">
+            <ion-icon name="pricetag-outline"></ion-icon>
+          </span>
+          <span class="setting-copy">
+            <strong>Promotions</strong>
+            <small>Deals, vouchers, and limited-time member rewards.</small>
+          </span>
+          <ion-toggle [(ngModel)]="promoNotifications" aria-label="Promotions"></ion-toggle>
         </label>
       </div>
 
-      <div *ngSwitchCase="'help-support'" class="stack">
+      <div *ngSwitchCase="'help-support'" class="stack support-stack">
         <div class="support-card">
-          <span>Support hours</span>
+          <div class="support-card-top">
+            <span>Support hours</span>
+            <small>Open now</small>
+          </div>
           <strong>10:00 AM - 9:00 PM</strong>
-          <p>Our team can help with orders, payments, rewards, and account questions.</p>
+          <p>For order updates, payments, rewards, and account help.</p>
+          <div class="support-meta" aria-label="Typical response time">
+            <span>
+              <ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon>
+              Replies within 15 min
+            </span>
+            <span>
+              <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+              Daily support
+            </span>
+          </div>
         </div>
 
-        <a class="list-button support-action" href="tel:+60312345678">
-          <span class="action-icon"><ion-icon name="call-outline" aria-hidden="true"></ion-icon></span>
-          <span>
-            <strong>Call support</strong>
-            <small>Speak with our care team</small>
-          </span>
-          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
-        </a>
+        <div class="support-contact-grid" aria-label="Contact support">
+          <a class="support-action" href="tel:+60312345678">
+            <span class="action-icon"><ion-icon name="call-outline" aria-hidden="true"></ion-icon></span>
+            <span>
+              <strong>Call</strong>
+              <small>Talk to our care team</small>
+            </span>
+            <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+          </a>
 
-        <a class="list-button support-action" href="mailto:support@example.com">
-          <span class="action-icon"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon></span>
-          <span>
-            <strong>Email support</strong>
-            <small>Send details and screenshots</small>
-          </span>
-          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
-        </a>
+          <a class="support-action" href="mailto:support@example.com">
+            <span class="action-icon"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon></span>
+            <span>
+              <strong>Email</strong>
+              <small>Send screenshots or details</small>
+            </span>
+            <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
+          </a>
+        </div>
 
-        <button type="button" class="list-button support-action">
+        <button type="button" class="support-faq-action">
           <span class="action-icon"><ion-icon name="help-buoy-outline" aria-hidden="true"></ion-icon></span>
           <span>
             <strong>FAQ</strong>
-            <small>Answers to common questions</small>
+            <small>Find answers before contacting us</small>
           </span>
           <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
         </button>
@@ -142,8 +447,38 @@
           <span>MY Member</span>
           <strong>Version 1.0.0</strong>
         </div>
-        <button type="button" class="list-button">Terms of Service <ion-icon name="document-text-outline"></ion-icon></button>
+        <button type="button" class="list-button" routerLink="/tabs/account/terms-conditions">Terms & Conditions <ion-icon name="document-text-outline"></ion-icon></button>
         <button type="button" class="list-button">Privacy Policy <ion-icon name="shield-checkmark-outline"></ion-icon></button>
+      </div>
+
+      <div *ngSwitchCase="'terms-conditions'" class="stack terms-stack">
+        <section class="terms-card">
+          <span>Last updated</span>
+          <strong>14 July 2026</strong>
+          <p>
+            By using the MY Member app, you agree to follow the membership, rewards, payment, and account rules shown here.
+          </p>
+        </section>
+
+        <article class="terms-item">
+          <strong>Membership account</strong>
+          <p>Your account is for personal use only. Keep your login details secure and make sure your profile information is accurate.</p>
+        </article>
+
+        <article class="terms-item">
+          <strong>Points, coins, and rewards</strong>
+          <p>Rewards may vary by outlet, campaign, and availability. MY Member may update reward values or redemption rules when needed.</p>
+        </article>
+
+        <article class="terms-item">
+          <strong>Payments and refunds</strong>
+          <p>Saved payment methods should belong to you. Refunds, reversals, and failed payments are handled according to outlet policy.</p>
+        </article>
+
+        <article class="terms-item">
+          <strong>App updates</strong>
+          <p>Features, promotions, and terms can change over time. Continued use of the app means you accept the latest version.</p>
+        </article>
       </div>
     </section>
   </main>

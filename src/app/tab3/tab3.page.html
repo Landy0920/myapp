@@ -10,22 +10,27 @@
     <section class="member-summary" aria-label="Member summary">
       <div class="member-card">
         <div class="member-card-top">
-          <p>MY Member</p>
-          <span>Member ID: MY12345678</span>
-        </div>
-
-        <div class="tier-panel">
-          <div class="tier-copy">
-            <h2>Red Tier</h2>
-            <p>Spend <strong>RM 200 more</strong> to reach <strong>Gold Tier</strong></p>
-          </div>
-          <div class="tier-dish" aria-hidden="true">
-            <img src="/assets/dong-po-pork-belly.jpg" alt="" />
+          <span class="member-tier-badge" aria-hidden="true">
+            <ion-icon name="diamond"></ion-icon>
+          </span>
+          <div class="member-tier-copy">
+            <p>MY Member</p>
+            <span class="member-id-pill">Member ID: MY12345678</span>
+            <span class="member-store-row">
+              <ion-icon name="fast-food" aria-hidden="true"></ion-icon>
+              Member Since May 2024
+            </span>
           </div>
         </div>
 
         <div class="metric-grid" aria-label="Member balances">
-          <article class="metric-card" *ngFor="let metric of memberMetrics">
+          <button
+            class="metric-card"
+            type="button"
+            *ngFor="let metric of memberMetrics"
+            [routerLink]="metric.route"
+            [attr.aria-label]="'Open ' + metric.label"
+          >
             <span>{{ metric.label }}</span>
             <div class="metric-value">
               <span class="coin-mark" *ngIf="metric.icon === 'coin'" aria-hidden="true">S</span>
@@ -34,30 +39,71 @@
               </span>
               <strong>{{ metric.value }}</strong>
             </div>
-          </article>
+          </button>
         </div>
 
-        <button class="inline-rewards-button" type="button">View Rewards</button>
+        <div class="member-action-row" aria-label="Member actions">
+          <button class="inline-rewards-button" type="button" routerLink="/tabs/tab3/my-rewards">
+            <ion-icon name="gift-outline" aria-hidden="true"></ion-icon>
+            <span>View Rewards</span>
+            <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+          </button>
+          <button class="inline-rewards-button" type="button" routerLink="/tabs/tab3/transactions">
+            <ion-icon name="receipt-outline" aria-hidden="true"></ion-icon>
+            <span>Recent Transactions</span>
+            <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
       </div>
     </section>
 
-    <section class="transactions-section" aria-label="Recent transactions">
-      <div class="section-title">
-        <h2>Recent Transactions</h2>
-        <button type="button" routerLink="/tabs/tab3/transactions">See All</button>
+    <section
+      class="check-in-card"
+      [class.is-celebrating]="showCheckInSuccess"
+      aria-label="Daily check in"
+    >
+      <div class="check-in-copy">
+        <span class="check-in-kicker">
+          <ion-icon name="gift-outline" aria-hidden="true"></ion-icon>
+          Daily Check In
+        </span>
+        <strong>Earn coins every day</strong>
+        <small>{{ hasCheckedIn ? 'Checked in today' : 'Tap to claim today reward' }}</small>
       </div>
 
-      <div class="transaction-list">
-        <article class="transaction-item" *ngFor="let transaction of transactions">
-          <div class="transaction-icon">
-            <ion-icon [name]="transaction.icon" aria-hidden="true"></ion-icon>
-          </div>
-          <div class="transaction-copy">
-            <h3>{{ transaction.title }}</h3>
-            <time>{{ transaction.date }}</time>
-          </div>
-          <strong [class.spend]="transaction.direction === 'spend'">{{ transaction.amount }}</strong>
-        </article>
+      <button
+        type="button"
+        class="check-in-button"
+        [class.is-checked]="hasCheckedIn"
+        (click)="checkIn()"
+      >
+        <ion-icon [name]="hasCheckedIn ? 'checkmark-circle' : 'calendar-clear-outline'" aria-hidden="true"></ion-icon>
+        <span>{{ hasCheckedIn ? 'Done' : 'Check In' }}</span>
+      </button>
+
+      <div class="check-in-success" *ngIf="showCheckInSuccess" role="status" aria-live="polite">
+        <span class="success-icon" aria-hidden="true">
+          <ion-icon name="checkmark"></ion-icon>
+        </span>
+        <span class="success-copy">
+          <strong>Check in successfully</strong>
+          <small>+8 coins claimed</small>
+        </span>
+      </div>
+
+      <div class="check-in-streak" aria-label="Weekly check in progress">
+        <span
+          class="streak-day"
+          *ngFor="let day of checkInDays"
+          [class.is-active]="day.checked"
+          [class.is-today]="day.today"
+        >
+          <small>{{ day.label }}</small>
+          <span class="streak-reward">{{ day.reward }}</span>
+          <span class="streak-status" aria-hidden="true">
+            <ion-icon [name]="day.checked ? 'checkmark' : day.today ? 'ellipse' : 'lock-closed'"></ion-icon>
+          </span>
+        </span>
       </div>
     </section>
 
@@ -65,11 +111,17 @@
       <h2>Available Rewards</h2>
 
       <div class="reward-grid">
-        <article class="reward-card" *ngFor="let reward of visibleRewards">
+        <button
+          class="reward-card"
+          type="button"
+          *ngFor="let reward of visibleRewards"
+          [routerLink]="['/tabs/tab3/claim', reward.id]"
+          [attr.aria-label]="'Claim ' + reward.title"
+        >
           <div class="reward-visual" [class.voucher-visual]="reward.kind === 'voucher'">
             <ng-container *ngIf="reward.kind === 'voucher'; else imageReward">
               <strong>{{ reward.value }}</strong>
-              <ion-icon name="ribbon-outline" aria-hidden="true"></ion-icon>
+              <ion-icon name="cash-outline" aria-hidden="true"></ion-icon>
             </ng-container>
             <ng-template #imageReward>
               <img [src]="reward.image" [alt]="reward.title" />
@@ -80,7 +132,7 @@
             <h3>{{ reward.title }}</h3>
             <p>{{ reward.pointsLabel }}</p>
           </div>
-        </article>
+        </button>
       </div>
 
       <button class="view-rewards-button" type="button" (click)="toggleRewards()">

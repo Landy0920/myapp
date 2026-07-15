@@ -1,6 +1,6 @@
 :host {
-  --brand-red: #c50015;
-  --deep-red: #a40013;
+  --brand-red: #ae0a16;
+  --deep-red: #820710;
   --gold: #ffb11a;
   --green: #169c65;
   --ink: #1f1719;
@@ -22,7 +22,7 @@
   align-items: end;
   padding: env(safe-area-inset-top) 8px 11px;
   color: #fff;
-  background: linear-gradient(180deg, #d00017 0%, var(--brand-red) 100%);
+  background: linear-gradient(180deg, #c90c1a 0%, var(--brand-red) 100%);
 }
 
 .transactions-appbar button {
@@ -44,10 +44,11 @@
   margin: 0;
   align-self: center;
   text-align: center;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   font-weight: 800;
   letter-spacing: 0;
+  transform: translateY(3px);
 }
 
 .transactions-page {

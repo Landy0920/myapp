@@ -1,0 +1,136 @@
+<ion-content [fullscreen]="true" class="auth-screen">
+  <main class="auth-page" aria-label="Sign up form">
+    <section class="auth-card" aria-labelledby="signupTitle">
+      <button class="back-button" type="button" aria-label="Back to login" (click)="backToLogin()">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+
+      <img class="auth-logo" src="/assets/myapplogo.png" alt="MY" />
+      <h1 id="signupTitle">{{ signupSuccess ? 'Sign Up Successfully' : 'Create Account' }}</h1>
+      <p>{{ signupSuccess ? 'Your account is ready to use' : 'Join MY Rewards today' }}</p>
+
+      <form (ngSubmit)="createAccount()" #signupForm="ngForm" *ngIf="!signupSuccess">
+        <label for="fullName">Full Name</label>
+        <div class="field-row">
+          <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
+          <input
+            id="fullName"
+            name="fullName"
+            placeholder="Enter your full name"
+            required
+            [(ngModel)]="fullName"
+          />
+        </div>
+
+        <label for="phoneNumber">Phone Number</label>
+        <div class="field-row phone-row">
+          <button class="country-code" type="button" aria-label="Country code">
+            +60
+            <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+          </button>
+          <input
+            id="phoneNumber"
+            name="phoneNumber"
+            inputmode="tel"
+            placeholder="Enter your phone number"
+            required
+            [(ngModel)]="phoneNumber"
+          />
+        </div>
+
+        <label for="bod">BOD</label>
+        <div class="field-row date-row" (click)="openDatePicker(bodInput)">
+          <ion-icon name="calendar-clear-outline" aria-hidden="true"></ion-icon>
+          <input
+            #bodInput
+            id="bod"
+            name="bod"
+            type="date"
+            required
+            [(ngModel)]="bod"
+          />
+        </div>
+
+        <label for="password">Password</label>
+        <div class="field-row">
+          <ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>
+          <input
+            id="password"
+            name="password"
+            [type]="passwordVisible ? 'text' : 'password'"
+            placeholder="Create your password"
+            required
+            [(ngModel)]="password"
+          />
+          <button
+            class="icon-button"
+            type="button"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="passwordVisible ? 'Hide password' : 'Show password'"
+          >
+            <ion-icon [name]="passwordVisible ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </button>
+        </div>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="field-row">
+          <ion-icon name="lock-closed-outline" aria-hidden="true"></ion-icon>
+          <input
+            id="confirmPassword"
+            name="confirmPassword"
+            [type]="confirmPasswordVisible ? 'text' : 'password'"
+            placeholder="Confirm your password"
+            required
+            [(ngModel)]="confirmPassword"
+          />
+          <button
+            class="icon-button"
+            type="button"
+            (click)="toggleConfirmPasswordVisibility()"
+            [attr.aria-label]="confirmPasswordVisible ? 'Hide confirm password' : 'Show confirm password'"
+          >
+            <ion-icon [name]="confirmPasswordVisible ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </button>
+        </div>
+        <p class="field-message" *ngIf="confirmPassword && !passwordsMatch">Passwords do not match.</p>
+
+        <div class="otp-heading">
+          <label for="otpCode">OTP</label>
+          <button class="send-otp-button" type="button" [disabled]="!phoneNumber" (click)="sendOtp()">
+            {{ otpSent ? 'Resend OTP' : 'Send OTP' }}
+          </button>
+        </div>
+        <div class="field-row">
+          <ion-icon name="shield-checkmark-outline" aria-hidden="true"></ion-icon>
+          <input
+            id="otpCode"
+            name="otpCode"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            pattern="[0-9]*"
+            maxlength="6"
+            placeholder="Enter 6-digit OTP"
+            required
+            [ngModel]="otpCode"
+            (ngModelChange)="updateOtpCode($event)"
+          />
+        </div>
+        <p class="otp-message" *ngIf="otpSent">OTP sent. Backend verification can be connected later.</p>
+
+        <button class="primary-button" type="submit" [disabled]="signupForm.invalid || !passwordsMatch || otpCode.length < 6">
+          Sign Up
+        </button>
+      </form>
+
+      <div class="success-panel" *ngIf="signupSuccess">
+        <div class="success-ring" aria-hidden="true">
+          <ion-icon name="checkmark-outline"></ion-icon>
+        </div>
+        <p>Welcome to MY Rewards. You can now log in and start using your account.</p>
+        <button class="primary-button" type="button" (click)="backToLogin()">Back to Login</button>
+      </div>
+
+      <p class="switch-text" *ngIf="!signupSuccess">Already have an account? <button type="button" (click)="backToLogin()">Log In</button></p>
+    </section>
+  </main>
+</ion-content>

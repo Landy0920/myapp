@@ -24,6 +24,10 @@ const routes: Routes = [
         loadChildren: () => import('../my-qr/my-qr.module').then(m => m.MyQrPageModule)
       },
       {
+        path: 'latest-news',
+        loadChildren: () => import('../latest-news/latest-news.module').then(m => m.LatestNewsPageModule)
+      },
+      {
         path: 'tab3',
         loadChildren: () => import('../tab3/tab3.module').then(m => m.Tab3PageModule)
       },

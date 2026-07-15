@@ -1,37 +1,38 @@
 <ion-content [fullscreen]="true" class="scan-screen">
-  <main class="scan-page" aria-label="Scan">
-    <header class="scan-header">
+  <main class="scan-page" aria-label="My QR">
+    <header class="qr-header">
       <button type="button" aria-label="Go back" routerLink="/tabs/tab1">
         <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
       </button>
-      <h1>Scan</h1>
-      <button type="button" aria-label="Flash">
-        <ion-icon name="flash-outline" aria-hidden="true"></ion-icon>
-      </button>
+      <h1>My QR</h1>
+      <span aria-hidden="true"></span>
     </header>
 
-    <section class="scanner-panel" aria-label="QR scanner">
-      <div class="scanner-frame">
-        <span class="corner top-left" aria-hidden="true"></span>
-        <span class="corner top-right" aria-hidden="true"></span>
-        <span class="corner bottom-left" aria-hidden="true"></span>
-        <span class="corner bottom-right" aria-hidden="true"></span>
-        <span class="scan-line" aria-hidden="true"></span>
-        <ion-icon name="qr-code-outline" aria-hidden="true"></ion-icon>
+    <section class="my-qr-card" aria-label="Member QR code">
+      <div class="member-avatar" aria-hidden="true">
+        <ion-icon name="person-circle"></ion-icon>
       </div>
-      <h2>Scan QR Code</h2>
-      <p>Place the QR code inside the frame to collect points or redeem rewards.</p>
-    </section>
 
-    <section class="scan-actions" aria-label="Scan actions">
-      <button type="button">
-        <ion-icon name="image-outline" aria-hidden="true"></ion-icon>
-        <span>Upload QR</span>
-      </button>
-      <button type="button">
-        <ion-icon name="receipt-outline" aria-hidden="true"></ion-icon>
-        <span>Scan Receipt</span>
-      </button>
+      <p>Hello,</p>
+      <h2>MY Member</h2>
+
+      <div class="qr-shell">
+        <div class="qr-mosaic" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <span class="member-code-label">Member Code</span>
+      <strong class="member-code">MY-1680-0250</strong>
     </section>
   </main>
 </ion-content>

@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
-import { RewardTransaction, rewardTransactions } from './transactions.data';
+import { Component, OnDestroy } from '@angular/core';
 
 interface RewardItem {
+  id: string;
   title: string;
   pointsLabel: string;
   kind: 'voucher' | 'food' | 'drink' | 'set';
@@ -14,6 +14,14 @@ interface RewardMetric {
   label: string;
   value: string;
   icon: 'coin' | 'star';
+  route: string;
+}
+
+interface CheckInDay {
+  label: string;
+  reward: string;
+  checked: boolean;
+  today: boolean;
 }
 
 @Component({
@@ -22,26 +30,40 @@ interface RewardMetric {
   styleUrls: ['tab3.page.scss'],
   standalone: false,
 })
-export class Tab3Page {
+export class Tab3Page implements OnDestroy {
   showAllRewards = false;
+  hasCheckedIn = false;
+  showCheckInSuccess = false;
+  private checkInSuccessTimer?: ReturnType<typeof setTimeout>;
 
   readonly memberMetrics: RewardMetric[] = [
     {
       label: 'MY Coins',
       value: '250',
       icon: 'coin',
+      route: '/tabs/tab3/my-rewards',
     },
     {
       label: 'MY Points',
       value: '1,680',
       icon: 'star',
+      route: '/tabs/tab3/my-rewards',
     },
   ];
 
-  readonly transactions: RewardTransaction[] = rewardTransactions.slice(0, 3);
+  readonly checkInDays: CheckInDay[] = [
+    { label: 'D1', reward: '+5', checked: true, today: false },
+    { label: 'D2', reward: '+5', checked: true, today: false },
+    { label: 'D3', reward: '+8', checked: false, today: true },
+    { label: 'D4', reward: '+8', checked: false, today: false },
+    { label: 'D5', reward: '+10', checked: false, today: false },
+    { label: 'D6', reward: '+10', checked: false, today: false },
+    { label: 'D7', reward: '+20', checked: false, today: false },
+  ];
 
   readonly rewards: RewardItem[] = [
     {
+      id: 'voucher-10',
       title: 'RM10 Cash Voucher',
       pointsLabel: '1,000 Points',
       kind: 'voucher',
@@ -49,6 +71,7 @@ export class Tab3Page {
       points: 1000,
     },
     {
+      id: 'side-dish',
       title: 'Free Side Dish',
       pointsLabel: '500 Points',
       kind: 'food',
@@ -56,6 +79,7 @@ export class Tab3Page {
       points: 500,
     },
     {
+      id: 'voucher-20',
       title: 'RM20 Cash Voucher',
       pointsLabel: '2,000 Points',
       kind: 'voucher',
@@ -63,6 +87,7 @@ export class Tab3Page {
       points: 2000,
     },
     {
+      id: 'drink',
       title: 'Free Drink',
       pointsLabel: '600 Points',
       kind: 'drink',
@@ -70,6 +95,7 @@ export class Tab3Page {
       points: 600,
     },
     {
+      id: 'voucher-30',
       title: 'RM30 Cash Voucher',
       pointsLabel: '3,000 Points',
       kind: 'voucher',
@@ -77,13 +103,15 @@ export class Tab3Page {
       points: 3000,
     },
     {
-      title: 'Free Pork Belly',
+      id: 'lunch-set',
+      title: 'Free Lunch Set',
       pointsLabel: '1,200 Points',
-      kind: 'food',
-      image: 'assets/dong-po-pork-belly.jpg',
+      kind: 'set',
+      image: 'assets/rice-house-banner-bg.jpg',
       points: 1200,
     },
     {
+      id: 'voucher-50',
       title: 'RM50 Cash Voucher',
       pointsLabel: '5,000 Points',
       kind: 'voucher',
@@ -91,6 +119,7 @@ export class Tab3Page {
       points: 5000,
     },
     {
+      id: 'lunch-upgrade',
       title: 'Lunch Set Upgrade',
       pointsLabel: '800 Points',
       kind: 'set',
@@ -107,6 +136,34 @@ export class Tab3Page {
     this.showAllRewards = !this.showAllRewards;
   }
 
+  checkIn(): void {
+    if (this.hasCheckedIn) {
+      return;
+    }
+
+    this.hasCheckedIn = true;
+    this.showCheckInSuccess = true;
+    const today = this.checkInDays.find((day) => day.today);
+    if (today) {
+      today.checked = true;
+    }
+
+    if (this.checkInSuccessTimer) {
+      clearTimeout(this.checkInSuccessTimer);
+    }
+
+    this.checkInSuccessTimer = setTimeout(() => {
+      this.showCheckInSuccess = false;
+      this.checkInSuccessTimer = undefined;
+    }, 2200);
+  }
+
   constructor() {}
+
+  ngOnDestroy(): void {
+    if (this.checkInSuccessTimer) {
+      clearTimeout(this.checkInSuccessTimer);
+    }
+  }
 
 }

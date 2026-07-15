@@ -6,12 +6,11 @@
         <h1>MY Member</h1>
       </div>
       <div class="header-actions">
-        <button type="button" aria-label="Notifications" routerLink="/tabs/account/notification-settings">
+        <button type="button" aria-label="Notifications" routerLink="/tabs/account/notifications">
           <ion-icon name="notifications-outline" aria-hidden="true"></ion-icon>
         </button>
         <button type="button" class="qr-mini" aria-label="My QR" routerLink="/tabs/my-qr">
           <ion-icon name="qr-code-outline" aria-hidden="true"></ion-icon>
-          <span>My QR</span>
         </button>
       </div>
     </header>
@@ -58,10 +57,16 @@
               *ngFor="let outlet of slide"
               tabindex="0"
               role="button"
-              [routerLink]="['/tabs/tab2']"
-              [queryParams]="{ outlet: outlet.name }"
+              [attr.aria-label]="'View outlet details for ' + outlet.name"
+              (click)="openOutlet(outlet)"
+              (keyup.enter)="openOutlet(outlet)"
+              (keyup.space)="openOutlet(outlet)"
             >
-              <div class="outlet-image" [style.background-image]="outlet.image"></div>
+              <div
+                class="outlet-image"
+                [class.logo-image]="outlet.isLogoImage"
+                [style.background-image]="outlet.image"
+              ></div>
               <h3>{{ outlet.name }}</h3>
               <p>{{ outlet.location }}</p>
               <span class="outlet-distance">{{ outlet.distance }}</span>
@@ -84,20 +89,39 @@
     <section class="content-section news-section">
       <div class="section-title">
         <h2>Latest News</h2>
-        <button type="button" routerLink="/tabs/tab2" [queryParams]="{ section: 'outlets' }">See All</button>
+        <button type="button" routerLink="/tabs/latest-news">See All</button>
       </div>
-      <article class="news-card">
-        <div class="news-banner">
-          <span>MY RICE HOUSE</span>
-          <strong>NEW OUTLET</strong>
-          <small>WE'RE OPENING</small>
+      <div
+        #newsCarousel
+        class="news-carousel"
+        aria-label="Latest news"
+        (scroll)="onNewsScroll(newsCarousel)"
+      >
+        <div class="news-track">
+          <article class="news-card" *ngFor="let item of newsItems">
+            <div class="news-banner">
+              <span>{{ item.eyebrow }}</span>
+              <strong>{{ item.headline }}</strong>
+              <small>{{ item.label }}</small>
+            </div>
+            <div class="news-copy">
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.status }}</p>
+              <time [attr.datetime]="item.datetime">{{ item.date }}</time>
+            </div>
+          </article>
         </div>
-        <div class="news-copy">
-          <h3>MY Rice House Setia City Mall</h3>
-          <p>Now Open!</p>
-          <time datetime="2025-05-02">2 May 2025</time>
-        </div>
-      </article>
+      </div>
+      <div class="pager news-pager" aria-label="News slides">
+        <button
+          type="button"
+          *ngFor="let item of newsItems; let index = index"
+          [class.active]="index === activeNewsSlide"
+          [attr.aria-label]="'Show news slide ' + (index + 1)"
+          [attr.aria-current]="index === activeNewsSlide ? 'true' : null"
+          (click)="setNewsSlide(index, newsCarousel)"
+        ></button>
+      </div>
     </section>
 
     <section class="content-section dishes-section">
@@ -105,7 +129,15 @@
         <h2>New Dishes</h2>
         <button type="button" routerLink="/tabs/tab2" [queryParams]="{ section: 'menu' }">See All</button>
       </div>
-      <article class="dish-card">
+      <article
+        class="dish-card"
+        tabindex="0"
+        role="button"
+        aria-label="View Dong Po Pork Rice menu item"
+        (click)="openNewDish()"
+        (keyup.enter)="openNewDish()"
+        (keyup.space)="openNewDish()"
+      >
         <div class="dish-copy">
           <span class="dish-badge">NEW</span>
           <span class="dish-restaurant">MY Rice House</span>

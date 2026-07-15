@@ -156,7 +156,12 @@
 }
 
 .header-actions button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
   border: 0;
+  border-radius: 8px;
   color: #fff;
   background: transparent;
 }
@@ -166,25 +171,15 @@
 }
 
 .qr-mini {
-  width: 42px;
-  min-height: 47px;
-  display: grid;
-  place-items: center;
-  gap: 1px;
-  border-radius: 8px;
-  background: #fff !important;
-  color: var(--brand-red) !important;
-  box-shadow: 0 8px 16px rgba(93, 7, 17, 0.16);
+  width: 40px;
+  height: 40px;
+  background: transparent !important;
+  color: #fff !important;
+  box-shadow: none;
 }
 
 .qr-mini ion-icon {
-  font-size: 21px;
-}
-
-.qr-mini span {
-  font-size: 8px;
-  line-height: 1;
-  font-weight: 900;
+  font-size: 26px;
 }
 
 .balance-row {
@@ -306,10 +301,16 @@
   width: 100%;
   aspect-ratio: 1.32;
   border-radius: 9px;
-  background-color: #261517;
+  background-color: #fff;
   background-position: center;
   background-size: cover;
+  background-repeat: no-repeat;
   box-shadow: 0 4px 9px rgba(47, 18, 19, 0.18);
+}
+
+.outlet-image.logo-image {
+  background-color: #fff;
+  background-size: 82%;
 }
 
 .outlet-card h3 {
@@ -361,11 +362,37 @@
   margin-top: 16px;
 }
 
+.news-carousel {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.news-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.news-track {
+  display: flex;
+  gap: 0;
+}
+
 .news-card {
+  flex: 0 0 100%;
+  min-width: 100%;
   overflow: hidden;
   border-radius: 7px;
   background: #fff;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   box-shadow: 0 5px 14px rgba(57, 20, 24, 0.14);
+}
+
+.news-pager {
+  margin-top: 9px;
 }
 
 .news-banner {

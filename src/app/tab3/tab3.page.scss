@@ -1,6 +1,6 @@
 :host {
-  --brand-red: #c50015;
-  --deep-red: #a40013;
+  --brand-red: #ae0a16;
+  --deep-red: #820710;
   --gold: #ffb11a;
   --green: #169c65;
   --ink: #1f1719;
@@ -10,60 +10,54 @@
 }
 
 .rewards-screen {
-  --background: var(--brand-red);
+  --background: var(--panel);
   color: var(--ink);
   font-family: var(--ion-font-family);
 }
 
 .reward-appbar {
-  min-height: calc(48px + env(safe-area-inset-top));
+  min-height: 54px;
   display: grid;
-  grid-template-columns: 40px 1fr 40px;
-  align-items: end;
-  padding: env(safe-area-inset-top) 8px 11px;
-  color: #fff;
-  background: linear-gradient(180deg, #d00017 0%, var(--brand-red) 100%);
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  padding: max(6px, env(safe-area-inset-top)) 8px 8px;
+  color: #26191b;
+  background: transparent;
 }
 
 .reward-appbar button {
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   color: inherit;
   background: transparent;
 }
 
 .reward-appbar ion-icon {
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .reward-appbar h1 {
   margin: 0;
-  align-self: center;
   text-align: center;
-  font-size: 15px;
+  font-size: 17px;
   line-height: 1;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 0;
 }
 
 .rewards-page {
-  min-height: calc(100dvh - 48px - env(safe-area-inset-top));
-  padding: 16px 12px 96px;
-  border-radius: 14px 14px 0 0;
+  min-height: calc(100dvh - 54px);
+  padding: 8px 12px 96px;
+  border-radius: 0;
   background: var(--panel);
 }
 
-.reward-section {
-  max-width: 420px;
-  margin: 0 auto;
-}
-
 .member-summary,
-.transactions-section {
+.reward-section {
   max-width: 420px;
   margin: 0 auto;
 }
@@ -77,106 +71,110 @@
 }
 
 .member-card-top {
-  min-height: 104px;
+  min-height: 94px;
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 22px 20px;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 14px 14px;
   color: #fff;
   background:
-    radial-gradient(circle at 89% 24%, rgba(255, 255, 255, 0.12) 0 36px, transparent 37px),
-    radial-gradient(circle at 95% 38%, transparent 0 14px, rgba(255, 255, 255, 0.08) 15px 16px, transparent 17px),
-    linear-gradient(135deg, #d00618 0%, var(--brand-red) 58%, var(--deep-red) 100%);
+    radial-gradient(circle at 94% 54%, rgba(255, 255, 255, 0.09) 0 7px, transparent 8px),
+    radial-gradient(circle at 4% 8%, rgba(255, 224, 154, 0.34) 0 2px, transparent 3px),
+    radial-gradient(circle at 11% 90%, rgba(255, 224, 154, 0.32) 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.16) 0 2px, transparent 3px),
+    linear-gradient(135deg, #e20d1e 0%, #c70418 50%, #9b0611 100%);
 }
 
 .member-card-top p,
-.member-card-top span,
-.tier-copy h2,
-.tier-copy p,
-.section-title h2,
-.transaction-copy h3,
-.transaction-copy time {
+.section-title h2 {
   margin: 0;
 }
 
+.member-tier-badge {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 24%, rgba(255, 255, 255, 0.9) 0 8%, transparent 9%),
+    linear-gradient(145deg, #ffe28a 0%, #f4af24 56%, #d87b00 100%);
+  border: 2px solid rgba(255, 245, 198, 0.96);
+  box-shadow:
+    inset 0 0 0 1px rgba(122, 66, 0, 0.14),
+    inset 0 -4px 0 rgba(139, 65, 0, 0.16),
+    0 7px 14px rgba(87, 0, 10, 0.22);
+}
+
+.member-tier-badge::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 248, 211, 0.56);
+}
+
+.member-tier-badge ion-icon {
+  position: relative;
+  z-index: 1;
+  color: #fff7cc;
+  font-size: 25px;
+  filter: drop-shadow(0 2px 1px rgba(111, 57, 0, 0.28));
+}
+
+.member-tier-copy {
+  min-width: 0;
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+}
+
 .member-card-top p {
-  font-size: 21px;
+  font-size: 19px;
   line-height: 1;
   font-weight: 900;
   letter-spacing: 0;
 }
 
-.member-card-top span {
-  display: block;
-  margin-top: 12px;
-  font-size: 12px;
-  line-height: 1;
-  font-weight: 800;
-}
-
-.tier-panel {
-  min-height: 86px;
-  display: grid;
-  grid-template-columns: 1fr 126px;
-  align-items: stretch;
+.member-id-pill,
+.member-store-row {
+  max-width: 100%;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
   overflow: hidden;
-  background:
-    linear-gradient(90deg, #fff 0%, #fff 52%, rgba(255, 244, 232, 0.82) 100%);
-}
-
-.tier-copy {
-  align-self: center;
-  padding: 16px 0 16px 20px;
-}
-
-.tier-copy h2 {
-  color: var(--brand-red);
-  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   line-height: 1;
   font-weight: 900;
 }
 
-.tier-copy p {
-  max-width: 132px;
-  margin-top: 12px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.45;
-  font-weight: 700;
+.member-id-pill {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(135, 0, 12, 0.28);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+  font-size: 10px;
 }
 
-.tier-copy strong {
-  color: var(--brand-red);
-  font-weight: 900;
+.member-store-row {
+  gap: 4px;
+  padding-left: 2px;
+  color: rgba(255, 246, 229, 0.95);
+  font-size: 9px;
 }
 
-.tier-dish {
-  position: relative;
-  min-height: 86px;
-}
-
-.tier-dish::before {
-  content: "";
-  position: absolute;
-  right: -18px;
-  top: 11px;
-  width: 122px;
-  height: 70px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: -6px 6px 16px rgba(109, 45, 20, 0.13);
-}
-
-.tier-dish img {
-  position: absolute;
-  z-index: 1;
-  right: -8px;
-  top: 18px;
-  width: 112px;
-  height: 55px;
-  border-radius: 46%;
-  object-fit: cover;
-  box-shadow: 0 7px 13px rgba(67, 23, 10, 0.13);
+.member-store-row ion-icon {
+  flex: 0 0 auto;
+  color: #ffe08a;
+  font-size: 10px;
 }
 
 .metric-grid {
@@ -198,13 +196,20 @@
   justify-items: center;
   row-gap: 8px;
   overflow: hidden;
+  border: 0;
   border-radius: 0;
+  color: inherit;
   background: #fff;
   box-shadow: none;
+  font: inherit;
 }
 
 .metric-card + .metric-card {
   border-left: 1px solid var(--line);
+}
+
+.metric-card:active {
+  transform: translateY(1px);
 }
 
 .metric-card > span {
@@ -284,22 +289,425 @@
     drop-shadow(0 0 3px rgba(255, 255, 255, 0.38));
 }
 
-.inline-rewards-button {
+.member-action-row {
   width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid rgba(83, 31, 36, 0.08);
+}
+
+.inline-rewards-button {
+  min-width: 0;
   min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   margin: 0;
+  padding: 0 8px;
   border: 0;
-  border-radius: 0 0 8px 8px;
+  border-radius: 0;
   color: var(--brand-red);
   background: #fff;
   font: inherit;
-  font-size: 11px;
+  font-size: 10px;
   line-height: 1;
   font-weight: 900;
   box-shadow: none;
 }
 
-.transactions-section,
+.inline-rewards-button ion-icon {
+  flex: 0 0 auto;
+  font-size: 13px;
+}
+
+.inline-rewards-button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inline-rewards-button + .inline-rewards-button {
+  border-left: 1px solid rgba(83, 31, 36, 0.08);
+}
+
+.inline-rewards-button:first-child {
+  border-radius: 0 0 0 8px;
+}
+
+.inline-rewards-button:last-child {
+  border-radius: 0 0 8px 0;
+}
+
+.check-in-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 12px;
+  margin: 14px auto 0;
+  overflow: hidden;
+  padding: 16px;
+  border: 1px solid rgba(255, 214, 218, 0.8);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 88% -18%, rgba(174, 10, 22, 0.16) 0 72px, transparent 74px),
+    radial-gradient(circle at 0 108%, rgba(255, 217, 173, 0.5) 0 78px, transparent 80px),
+    linear-gradient(142deg, #fff8f5 0%, #fff 48%, #fff3f4 100%);
+  box-shadow:
+    0 16px 34px rgba(83, 31, 36, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+}
+
+.check-in-card.is-celebrating {
+  animation: checkInCardGlow 760ms ease both;
+}
+
+.check-in-card::before {
+  content: "";
+  position: absolute;
+  width: 116px;
+  height: 116px;
+  right: -48px;
+  top: -54px;
+  border-radius: 999px;
+  border: 24px solid rgba(174, 10, 22, 0.05);
+  pointer-events: none;
+}
+
+.check-in-card::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+}
+
+.check-in-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: grid;
+  align-content: center;
+  gap: 5px;
+}
+
+.check-in-kicker {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(255, 237, 239, 0.86);
+  color: var(--brand-red);
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.check-in-kicker ion-icon {
+  flex: 0 0 auto;
+  font-size: 11px;
+}
+
+.check-in-copy strong,
+.check-in-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.check-in-copy strong {
+  color: #271d1f;
+  font-size: 16px;
+  line-height: 1.1;
+  font-weight: 900;
+}
+
+.check-in-copy small {
+  color: #897c7e;
+  font-size: 11px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.check-in-button {
+  position: relative;
+  z-index: 1;
+  min-width: 96px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  align-self: center;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c90c1a, var(--deep-red));
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 900;
+  box-shadow: 0 10px 22px rgba(174, 10, 22, 0.25);
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+}
+
+.check-in-button:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 12px 24px rgba(174, 10, 22, 0.29);
+}
+
+.check-in-button ion-icon {
+  font-size: 17px;
+}
+
+.check-in-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 4px 12px rgba(174, 10, 22, 0.16);
+}
+
+.check-in-button.is-checked {
+  background: #ac2731;
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(172, 39, 49, 0.22);
+}
+
+.check-in-card.is-celebrating .check-in-button {
+  animation: checkInButtonPop 520ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.check-in-success {
+  position: absolute;
+  z-index: 3;
+  top: 55px;
+  right: 16px;
+  min-width: 172px;
+  min-height: 48px;
+  display: inline-grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px 8px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(55, 171, 104, 0.18);
+  color: #1d6f41;
+  box-shadow: 0 14px 30px rgba(32, 114, 65, 0.18);
+  animation: checkInSuccessIn 2200ms ease both;
+  pointer-events: none;
+}
+
+.success-icon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #54c983, #229857);
+  color: #fff;
+}
+
+.success-icon ion-icon {
+  font-size: 19px;
+  animation: successCheckPop 520ms 110ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.success-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.success-copy strong,
+.success-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.success-copy strong {
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.success-copy small {
+  color: #2d9f5e;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.check-in-streak {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  padding-top: 4px;
+}
+
+.streak-day {
+  position: relative;
+  min-width: 0;
+  min-height: 58px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  grid-template-rows: 12px 27px 11px;
+  gap: 3px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #8d8082;
+  box-shadow: none;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.streak-day::before {
+  content: "";
+  position: absolute;
+  left: calc(50% + 9px);
+  right: calc(-50% + 9px);
+  bottom: 5px;
+  height: 1px;
+  background: #e8d7da;
+  pointer-events: none;
+}
+
+.streak-day:last-child::before {
+  display: none;
+}
+
+.streak-day small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.streak-day small {
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.streak-reward {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #eadadd;
+  color: #312426;
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.streak-status {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  min-width: 28px;
+  min-height: 11px;
+  color: #d7c6c9;
+  font-size: 8px;
+  line-height: 1;
+}
+
+.streak-status ion-icon {
+  font-size: 8px;
+}
+
+.streak-day.is-active {
+  color: var(--brand-red);
+}
+
+.streak-day.is-active::before {
+  background: var(--brand-red);
+}
+
+.streak-day.is-active .streak-reward {
+  border-color: rgba(174, 10, 22, 0.18);
+  background: #fff;
+  color: var(--brand-red);
+}
+
+.streak-day.is-active .streak-status {
+  color: var(--brand-red);
+}
+
+.streak-day.is-today {
+  color: var(--brand-red);
+}
+
+.streak-day.is-today::before {
+  display: none;
+}
+
+.streak-day.is-today .streak-status {
+  width: 38px;
+  color: var(--brand-red);
+  font-size: 8px;
+  font-weight: 900;
+  min-width: 38px;
+}
+
+.streak-day.is-today .streak-status ion-icon {
+  display: none;
+}
+
+.streak-day.is-today .streak-status::before {
+  content: "Today";
+  position: relative;
+  z-index: 2;
+  display: block;
+  padding: 0 4px;
+  background: var(--panel);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.streak-day.is-today .streak-status::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 23px;
+  height: 1px;
+  background: var(--brand-red);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.streak-day.is-active.is-today .streak-reward,
+.streak-day.is-today .streak-reward {
+  border-color: var(--brand-red);
+  background: var(--brand-red);
+  color: #fff;
+}
+
+.check-in-card.is-celebrating .streak-day.is-active.is-today .streak-reward {
+  animation: rewardCoinPop 900ms 120ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.streak-day:not(.is-active):not(.is-today) .streak-reward {
+  border-color: #f0e3e5;
+  background: #fff;
+  color: #2e2426;
+}
+
 .reward-section {
   margin-top: 22px;
 }
@@ -335,65 +743,6 @@
   font-weight: 900;
 }
 
-.transaction-list {
-  overflow: hidden;
-  border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 4px 13px rgba(57, 20, 24, 0.1);
-}
-
-.transaction-item {
-  min-height: 64px;
-  display: grid;
-  grid-template-columns: 36px 1fr auto;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 13px;
-}
-
-.transaction-item + .transaction-item {
-  border-top: 1px solid var(--line);
-}
-
-.transaction-icon {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  color: var(--gold);
-}
-
-.transaction-icon ion-icon {
-  font-size: 20px;
-}
-
-.transaction-copy h3 {
-  color: #22191b;
-  font-size: 12px;
-  line-height: 1.2;
-  font-weight: 900;
-}
-
-.transaction-copy time {
-  display: block;
-  margin-top: 4px;
-  color: #7d7274;
-  font-size: 10px;
-  line-height: 1;
-  font-weight: 700;
-}
-
-.transaction-item > strong {
-  color: var(--green);
-  font-size: 11px;
-  line-height: 1;
-  font-weight: 900;
-}
-
-.transaction-item > strong.spend {
-  color: var(--brand-red);
-}
-
 .reward-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -402,10 +751,20 @@
 
 .reward-card {
   min-width: 0;
+  display: block;
+  padding: 0;
   overflow: hidden;
+  border: 0;
   border-radius: 8px;
+  color: inherit;
   background: #fff;
   box-shadow: 0 3px 10px rgba(81, 40, 44, 0.13);
+  font: inherit;
+  text-align: left;
+}
+
+.reward-card:active {
+  transform: translateY(1px);
 }
 
 .reward-visual {
@@ -428,7 +787,7 @@
   justify-content: flex-start;
   padding: 0 18px;
   color: #fff;
-  background: linear-gradient(135deg, #ce071a 0%, var(--brand-red) 68%, var(--deep-red) 100%);
+  background: linear-gradient(135deg, #c90c1a 0%, var(--brand-red) 68%, var(--deep-red) 100%);
 }
 
 .voucher-visual strong {
@@ -477,7 +836,7 @@
   border: 0;
   border-radius: 7px;
   color: #fff;
-  background: linear-gradient(180deg, #d00017 0%, var(--brand-red) 100%);
+  background: linear-gradient(180deg, #c90c1a 0%, var(--brand-red) 100%);
   box-shadow: 0 6px 12px rgba(150, 0, 16, 0.2);
   font: inherit;
   font-size: 13px;
@@ -488,6 +847,91 @@
 
 .view-rewards-button:active {
   transform: translateY(1px);
+}
+
+@keyframes checkInCardGlow {
+  0% {
+    box-shadow:
+      0 16px 34px rgba(83, 31, 36, 0.11),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+  42% {
+    box-shadow:
+      0 18px 36px rgba(47, 157, 89, 0.18),
+      0 0 0 4px rgba(47, 157, 89, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+  100% {
+    box-shadow:
+      0 16px 34px rgba(83, 31, 36, 0.11),
+      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+}
+
+@keyframes checkInButtonPop {
+  0% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes checkInSuccessIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  12%,
+  78% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-7px) scale(0.98);
+  }
+}
+
+@keyframes successCheckPop {
+  0% {
+    transform: scale(0.45) rotate(-16deg);
+  }
+  60% {
+    transform: scale(1.15) rotate(0deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes rewardCoinPop {
+  0% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 rgba(174, 10, 22, 0);
+  }
+  38% {
+    transform: translateY(-4px) scale(1.18);
+    box-shadow: 0 10px 18px rgba(174, 10, 22, 0.22);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 rgba(174, 10, 22, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check-in-card.is-celebrating,
+  .check-in-card.is-celebrating .check-in-button,
+  .check-in-card.is-celebrating .streak-day.is-active.is-today strong,
+  .check-in-success,
+  .success-icon ion-icon {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+  }
 }
 
 @media (min-width: 520px) {

@@ -1,5 +1,42 @@
 <ion-content [fullscreen]="true" class="outlets-screen">
-  <main class="outlets-page" aria-label="Outlets" *ngIf="!selectedOutlet">
+  <main class="news-page" aria-label="News" *ngIf="!selectedOutlet && activePageSection === 'news'">
+    <header class="news-page-header">
+      <button type="button" aria-label="Back to home" routerLink="/tabs/tab1">
+        <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <div>
+        <h1>Latest News</h1>
+        <p>Updates from MY Rice House.</p>
+      </div>
+    </header>
+
+    <section class="news-list" aria-label="Latest news list">
+      <article
+        class="news-list-card"
+        *ngFor="let item of newsItems"
+        tabindex="0"
+        role="button"
+        [attr.aria-label]="'View outlet information for ' + item.title"
+        (click)="openNewsOutlet(item)"
+        (keyup.enter)="openNewsOutlet(item)"
+        (keyup.space)="openNewsOutlet(item)"
+      >
+        <div class="news-list-banner">
+          <span>{{ item.eyebrow }}</span>
+          <strong>{{ item.headline }}</strong>
+          <small>{{ item.kicker }}</small>
+        </div>
+        <div class="news-list-copy">
+          <h2>{{ item.title }}</h2>
+          <p>{{ item.summary }}</p>
+          <time [attr.datetime]="item.datetime">{{ item.date }}</time>
+          <span class="news-card-action">Tap for outlet info</span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <main class="outlets-page" aria-label="Outlets" *ngIf="!selectedOutlet && activePageSection === 'outlets'">
     <header class="outlets-header">
       <div>
         <h1>Outlets</h1>
@@ -16,18 +53,30 @@
     </header>
 
     <section class="search-panel" aria-label="Search outlets">
-      <label class="search-box">
-        <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
-        <input
-          type="search"
-          name="outletSearch"
-          [(ngModel)]="searchTerm"
-          placeholder="Search outlet or area"
-          aria-label="Search outlet or area"
-        />
-      </label>
+      <div class="search-row">
+        <label class="search-box">
+          <ion-icon name="search-outline" aria-hidden="true"></ion-icon>
+          <input
+            type="search"
+            name="outletSearch"
+            [(ngModel)]="searchTerm"
+            placeholder="Search outlet or area"
+            aria-label="Search outlet or area"
+          />
+        </label>
+        <button
+          type="button"
+          class="filter-toggle"
+          [class.active]="selectedArea !== 'All'"
+          [attr.aria-expanded]="isAreaFilterOpen"
+          aria-label="Filter by area"
+          (click)="toggleAreaFilter()"
+        >
+          <ion-icon name="funnel-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
 
-      <div class="area-tabs" aria-label="Filter by area">
+      <div class="area-menu" *ngIf="isAreaFilterOpen" aria-label="Filter by area">
         <button
           type="button"
           *ngFor="let area of areas"
@@ -37,44 +86,6 @@
           {{ area }}
         </button>
       </div>
-    </section>
-
-    <section class="featured-outlet" aria-label="Featured outlet">
-      <div class="featured-copy">
-        <span class="featured-badge">
-          <ion-icon name="star" aria-hidden="true"></ion-icon>
-          Nearest outlet
-        </span>
-        <h2>My Mixed Rice IOI Boulevard</h2>
-        <p class="featured-rating">
-          <ion-icon name="star" aria-hidden="true"></ion-icon>
-          <strong>4.8</strong>
-          <span>(128 reviews)</span>
-        </p>
-        <p class="featured-distance">
-          <ion-icon name="location" aria-hidden="true"></ion-icon>
-          <strong>1.8 km</strong>
-          <span>away</span>
-        </p>
-        <div class="featured-tags" aria-label="Outlet highlights">
-          <span>
-            <ion-icon name="restaurant-outline" aria-hidden="true"></ion-icon>
-            Healthy Rice Bowls
-          </span>
-          <span>
-            <ion-icon name="briefcase-outline" aria-hidden="true"></ion-icon>
-            Lunch Sets
-          </span>
-          <span>
-            <ion-icon name="ribbon" aria-hidden="true"></ion-icon>
-            Member Exclusive
-          </span>
-        </div>
-      </div>
-      <button type="button">
-        <span>Order Pickup</span>
-        <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
-      </button>
     </section>
 
     <section class="outlet-list" aria-label="Outlet list">
@@ -244,10 +255,15 @@
         <div class="detail-title">
           <h1>{{ selectedOutlet.name }}</h1>
           <p>{{ selectedOutlet.address }}</p>
-          <strong>Open 10:00 AM - 10:00 PM</strong>
+          <strong>{{ selectedOutlet.hours }}</strong>
         </div>
-        <button type="button" aria-label="Save outlet">
-          <ion-icon name="heart-outline" aria-hidden="true"></ion-icon>
+        <button
+          type="button"
+          style="background: transparent; box-shadow: none;"
+          [attr.aria-label]="isOutletSaved(selectedOutlet) ? 'Unsave outlet' : 'Save outlet'"
+          (click)="toggleSavedOutlet(selectedOutlet, $event)"
+        >
+          <ion-icon [name]="isOutletSaved(selectedOutlet) ? 'heart' : 'heart-outline'" aria-hidden="true"></ion-icon>
         </button>
       </div>
       <div class="hero-photo" [style.background-image]="selectedOutlet.image"></div>
@@ -273,30 +289,9 @@
     </nav>
 
     <ng-container *ngIf="activeOutletSection === 'info'">
-    <section class="ranking-section" aria-label="Ranking Economy Rice">
-      <div class="ranking-title">
-        <h2>Ranking (Economy Rice)</h2>
-        <button type="button">See All</button>
-      </div>
-
-      <article class="ranking-item" *ngFor="let item of rankingItems">
-        <span class="rank-badge" [class.rank-muted]="item.rank > 1">{{ item.rank }}</span>
-        <div class="dish-photo" [style.background-image]="item.image"></div>
-        <div class="dish-copy">
-          <h3>{{ item.name }}</h3>
-          <p>{{ item.chineseName }}</p>
-        </div>
-        <div class="likes">
-          <ion-icon name="thumbs-up" aria-hidden="true"></ion-icon>
-          <strong>{{ item.likes }}</strong>
-        </div>
-      </article>
-    </section>
-
-    <section class="recommended-section" aria-label="Recommended dishes">
+    <section class="recommended-section recommended-section-top" aria-label="Recommended dishes">
       <div class="ranking-title">
         <h2>Recommended</h2>
-        <button type="button">See All</button>
       </div>
 
       <div class="recommended-row">
@@ -323,10 +318,28 @@
       </div>
     </section>
 
+    <section class="ranking-section" aria-label="Ranking Economy Rice">
+      <div class="ranking-title">
+        <h2>Ranking (Economy Rice)</h2>
+      </div>
+
+      <article class="ranking-item" *ngFor="let item of rankingItems">
+        <span class="rank-badge" [class.rank-muted]="item.rank > 1">{{ item.rank }}</span>
+        <div class="dish-photo" [style.background-image]="item.image"></div>
+        <div class="dish-copy">
+          <h3>{{ item.name }}</h3>
+          <p>{{ item.chineseName }}</p>
+        </div>
+        <div class="likes">
+          <ion-icon name="thumbs-up" aria-hidden="true"></ion-icon>
+          <strong>{{ item.likes }}</strong>
+        </div>
+      </article>
+    </section>
+
     <section class="arrival-section" aria-label="New arrivals">
       <div class="ranking-title">
         <h2>New Arrivals</h2>
-        <button type="button">See All</button>
       </div>
 
       <article class="arrival-card">
@@ -363,9 +376,6 @@
             <p>{{ item.chineseName }}</p>
             <span>{{ item.price }}</span>
           </div>
-          <button type="button" class="menu-add" [attr.aria-label]="'Add ' + item.name" (click)="openMenuItem(item)">
-            <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
-          </button>
         </article>
       </div>
     </section>
@@ -373,7 +383,6 @@
     <section class="promotion-page" aria-label="Outlet promotions" *ngIf="activeOutletSection === 'promotion'">
       <div class="promotion-title">
         <h2>Promotions</h2>
-        <button type="button">See All</button>
       </div>
 
       <article class="promo-card" *ngFor="let promotion of promotions">

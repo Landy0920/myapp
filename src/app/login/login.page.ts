@@ -25,4 +25,12 @@ export class LoginPage {
       },
     });
   }
+
+  goToForgotPassword(): void {
+    this.router.navigate(['/forgot-password']);
+  }
+
+  goToSignup(): void {
+    this.router.navigate(['/signup']);
+  }
 }

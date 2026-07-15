@@ -1,0 +1,100 @@
+<ion-content [fullscreen]="true" class="my-rewards-screen">
+  <header class="my-rewards-appbar">
+    <button type="button" aria-label="Go back" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+    </button>
+    <h1>My Rewards</h1>
+  </header>
+
+  <main class="my-rewards-page" aria-label="My rewards">
+    <section class="points-card" aria-label="Points balance">
+      <div>
+        <p>Available Points</p>
+        <strong>{{ formattedPoints }}</strong>
+      </div>
+      <span>Tap a reward below to redeem</span>
+    </section>
+
+    <section class="claimed-panel" aria-label="Claimed and redeemed rewards" *ngIf="claimedRewards.length || redeemedRewards.length">
+      <div class="section-heading">
+        <h2>{{ rewardView }} Rewards</h2>
+        <span>{{ rewardViewCountLabel }}</span>
+      </div>
+
+      <div class="reward-status-switch" aria-label="Reward status filter">
+        <button
+          type="button"
+          [class.active]="rewardView === 'Claimed'"
+          (click)="rewardView = 'Claimed'"
+        >
+          Claimed
+        </button>
+        <button
+          type="button"
+          [class.active]="rewardView === 'Redeemed'"
+          (click)="rewardView = 'Redeemed'"
+        >
+          Redeemed
+        </button>
+      </div>
+
+      <article
+        class="reward-row claimed"
+        *ngFor="let reward of visibleClaimedRewards"
+        [class.redeemed]="reward.status === 'Redeemed'"
+      >
+        <div class="reward-visual" [class.voucher-visual]="reward.kind === 'voucher'">
+          <strong *ngIf="reward.kind === 'voucher'">{{ reward.value }}</strong>
+          <img *ngIf="reward.kind !== 'voucher'" [src]="reward.image" [alt]="reward.title" />
+        </div>
+
+        <div class="reward-copy">
+          <div class="reward-title">
+            <h2>{{ reward.title }}</h2>
+            <span>{{ reward.status }}</span>
+          </div>
+          <p>{{ reward.detail }}</p>
+          <div class="reward-meta" *ngIf="reward.code">
+            <em>{{ reward.code }}</em>
+          </div>
+        </div>
+      </article>
+
+      <div class="empty-rewards" *ngIf="!visibleClaimedRewards.length">
+        <strong>No {{ rewardView.toLowerCase() }} rewards</strong>
+        <span>{{ rewardView === 'Claimed' ? 'Redeem a reward to see it here.' : 'Used rewards will appear here.' }}</span>
+      </div>
+    </section>
+
+    <section class="rewards-list" aria-label="Redeemable rewards">
+      <div class="section-heading">
+        <h2>Available Rewards</h2>
+      </div>
+
+      <article class="reward-row" *ngFor="let reward of rewards" [class.locked]="reward.status === 'Locked'">
+        <div class="reward-visual" [class.voucher-visual]="reward.kind === 'voucher'">
+          <strong *ngIf="reward.kind === 'voucher'">{{ reward.value }}</strong>
+          <img *ngIf="reward.kind !== 'voucher'" [src]="reward.image" [alt]="reward.title" />
+        </div>
+
+        <div class="reward-copy">
+          <div class="reward-title">
+            <h2>{{ reward.title }}</h2>
+            <span>{{ reward.status }}</span>
+          </div>
+          <p>{{ reward.detail }}</p>
+          <div class="reward-action">
+            <strong>{{ reward.pointsLabel }}</strong>
+            <button
+              type="button"
+              [disabled]="!canRedeem(reward)"
+              (click)="redeemReward(reward)"
+            >
+              {{ rewardActionLabel(reward) }}
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</ion-content>

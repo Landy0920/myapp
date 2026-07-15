@@ -12,12 +12,15 @@ export class Tab2Page implements OnInit {
   searchTerm = '';
   selectedArea = 'All';
   selectedOutlet: any = null;
+  activePageSection: 'outlets' | 'news' = 'outlets';
   activeMapOutlet: any = null;
   activeOutletSection: 'info' | 'menu' | 'promotion' | 'reviews' = 'info';
   isMapView = false;
   isMapPopupOpen = false;
+  isAreaFilterOpen = false;
   isLocating = false;
   locationMessage = 'Find your nearest MY dining spot.';
+  savedOutletNames = new Set<string>();
 
   areas = ['All', 'Petaling Jaya', 'Shah Alam', 'Puchong', 'Kuala Lumpur'];
   menuCategories = ['All', 'Rice', 'Noodle', 'Side Dish', 'Drinks'];
@@ -53,11 +56,18 @@ export class Tab2Page implements OnInit {
       image: '/assets/dish-salted-egg-chicken-rice.jpg',
     },
     {
+      name: 'Dong Po Pork Rice',
+      chineseName: 'Traditional braised pork belly',
+      price: 'RM 12.90',
+      category: 'Rice',
+      image: '/assets/new-dishes-ad.jpg',
+    },
+    {
       name: 'Curry Chicken Rice',
       chineseName: '咖喱鸡饭',
       price: 'RM 11.90',
       category: 'Rice',
-      image: '/assets/food-photo-no-white-area.png',
+      image: '/assets/dish-salted-egg-chicken-rice.jpg',
     },
   ];
 
@@ -106,21 +116,21 @@ export class Tab2Page implements OnInit {
       chineseName: '招牌客家肉',
       price: 'RM 14.90',
       likes: '754',
-      image: 'linear-gradient(135deg, #fff6e8, #fff), url("/assets/new-dishes-ad.jpg")',
+      image: 'url("/assets/new-dishes-ad.jpg")',
     },
     {
       name: 'Curry Chicken Rice',
       chineseName: '咖喱鸡饭',
       price: 'RM 9.90',
       likes: '642',
-      image: 'url("/assets/food-photo-no-white-area.png")',
+      image: 'url("/assets/dish-salted-egg-chicken-rice.jpg")',
     },
     {
       name: 'Sambal Pork Rice',
       chineseName: '参巴猪肉饭',
       price: 'RM 9.90',
       likes: '348',
-      image: 'url("/assets/food-photo-no-white-area.png")',
+      image: 'url("/assets/dish-hakka-pork-rice.jpg")',
     },
     {
       name: 'Roasted Chicken Rice',
@@ -148,7 +158,7 @@ export class Tab2Page implements OnInit {
       chineseName: 'Braised pork belly',
       price: 'RM 12.90',
       likes: '703',
-      image: 'linear-gradient(135deg, #fff1e5, #fff), url("/assets/dong-po-pork-belly.jpg")',
+      image: 'url("/assets/dong-po-pork-belly.jpg")',
     },
   ];
 
@@ -158,10 +168,10 @@ export class Tab2Page implements OnInit {
 
   newArrival = {
     badge: 'NEW',
-    name: '干煸四季豆',
+    name: '东坡肉',
     description: 'Stir-fried Green Beans with Minced Pork',
     price: 'RM 7.90',
-    image: 'linear-gradient(135deg, rgba(193, 5, 21, 0.98), rgba(149, 7, 15, 0.92)), url("/assets/new-outlet-banner-bg.png")',
+    image: 'url("/assets/new-dishes-ad.jpg")',
   };
 
   promotions = [
@@ -198,6 +208,29 @@ export class Tab2Page implements OnInit {
     },
   ];
 
+  newsItems = [
+    {
+      eyebrow: 'MY RICE HOUSE',
+      headline: 'NEW OUTLET',
+      kicker: "WE'RE OPENING",
+      title: 'MY Rice House Setia City Mall',
+      summary: 'Now Open!',
+      date: '2 May 2025',
+      datetime: '2025-05-02',
+      outletName: 'MY Rice House',
+    },
+    {
+      eyebrow: 'MY RICE HOUSE',
+      headline: 'NEW OUTLET',
+      kicker: 'COMING SOON',
+      title: 'MY Rice House Mid Valley Megamall',
+      summary: 'Opening Soon!',
+      date: '15 Jun 2025',
+      datetime: '2025-06-15',
+      outletName: 'MY Wok',
+    },
+  ];
+
   outlets = [
     {
       name: 'My Mixed Rice',
@@ -208,7 +241,7 @@ export class Tab2Page implements OnInit {
       hours: 'Open until 10:00 PM',
       status: 'Open now',
       phone: '+60 3-7728 1888',
-      image: 'linear-gradient(rgba(24, 7, 9, 0.16), rgba(24, 7, 9, 0.38)), url("https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=720&q=80")',
+      image: 'url("/assets/mixedricelogo.jpeg")',
       facilities: ['Dine-in', 'Takeaway', 'Parking'],
     },
     {
@@ -222,6 +255,8 @@ export class Tab2Page implements OnInit {
       phone: '+60 3-3342 0911',
       image: 'linear-gradient(rgba(24, 7, 9, 0.12), rgba(24, 7, 9, 0.34)), url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=720&q=80")',
       facilities: ['Dine-in', 'Delivery', 'Family tables'],
+      openingDate: '2 May 2025',
+      announcement: 'Now open at Setia City Mall with fresh economy rice, quick lunch sets, and member rewards.',
     },
     {
       name: 'MY Bistro',
@@ -270,6 +305,8 @@ export class Tab2Page implements OnInit {
       phone: '+60 3-2282 1888',
       image: 'linear-gradient(rgba(24, 7, 9, 0.14), rgba(24, 7, 9, 0.34)), url("https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=720&q=80")',
       facilities: ['Dine-in', 'Takeaway', 'Cashless'],
+      openingDate: '15 Jun 2025',
+      announcement: 'Coming soon to Mid Valley Megamall with signature rice bowls and convenient mall pickup.',
     },
     {
       name: 'MY Noodle Bar',
@@ -357,6 +394,11 @@ export class Tab2Page implements OnInit {
 
   selectArea(area: string) {
     this.selectedArea = area;
+    this.isAreaFilterOpen = false;
+  }
+
+  toggleAreaFilter() {
+    this.isAreaFilterOpen = !this.isAreaFilterOpen;
   }
 
   showMapView() {
@@ -409,7 +451,25 @@ export class Tab2Page implements OnInit {
     this.isMapPopupOpen = false;
   }
 
+  openNewsOutlet(item: any) {
+    const matchingOutlet = this.outlets.find((outlet) => outlet.name === item.outletName);
+
+    if (matchingOutlet) {
+      this.router.navigate(['/tabs/tab2'], {
+        queryParams: {
+          section: 'outlets',
+          outlet: matchingOutlet.name,
+        },
+      });
+    }
+  }
+
   closeOutlet() {
+    if (this.route.snapshot.queryParamMap.has('outlet')) {
+      this.router.navigate(['/tabs/tab2'], { queryParams: { section: 'outlets' } });
+      return;
+    }
+
     this.selectedOutlet = null;
     this.activeOutletSection = 'info';
   }
@@ -420,6 +480,25 @@ export class Tab2Page implements OnInit {
 
   selectMenuCategory(category: string) {
     this.selectedMenuCategory = category;
+  }
+
+  isOutletSaved(outlet: any) {
+    return !!outlet && this.savedOutletNames.has(outlet.name);
+  }
+
+  toggleSavedOutlet(outlet: any, event?: Event) {
+    event?.stopPropagation();
+
+    if (!outlet) {
+      return;
+    }
+
+    if (this.savedOutletNames.has(outlet.name)) {
+      this.savedOutletNames.delete(outlet.name);
+      return;
+    }
+
+    this.savedOutletNames.add(outlet.name);
   }
 
   useCurrentLocation() {
@@ -492,10 +571,6 @@ export class Tab2Page implements OnInit {
     return degrees * (Math.PI / 180);
   }
 
-  openMenuItem(item: any) {
-    this.router.navigate(['/tabs/tab2/item'], { state: { item } });
-  }
-
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -506,6 +581,8 @@ export class Tab2Page implements OnInit {
     this.route.queryParamMap.subscribe((params) => {
       const section = params.get('section');
       const outletName = params.get('outlet');
+
+      this.activePageSection = 'outlets';
 
       if (outletName) {
         const matchingOutlet = this.outlets.find(
@@ -519,12 +596,14 @@ export class Tab2Page implements OnInit {
       }
 
       if (section === 'menu') {
+        this.activePageSection = 'outlets';
         this.selectedOutlet = this.outlets[0];
         this.activeOutletSection = 'menu';
         return;
       }
 
       if (section === 'promotion') {
+        this.activePageSection = 'outlets';
         this.selectedOutlet = this.outlets[0];
         this.activeOutletSection = 'promotion';
         return;

@@ -20,11 +20,11 @@ export class Tab4Page {
     { labelKey: 'profile.personalInformation', icon: 'person-outline', route: 'personal-information' },
     { labelKey: 'profile.myMembership', icon: 'grid-outline', route: 'membership' },
     { labelKey: 'profile.paymentMethods', icon: 'card-outline', route: 'payment-methods' },
-    { labelKey: 'profile.addressBook', icon: 'location-outline', route: 'address-book' },
     { labelKey: 'profile.notificationSettings', icon: 'notifications-outline', route: 'notification-settings' },
     { labelKey: 'common.language', icon: 'language-outline', route: 'language' },
     { labelKey: 'profile.helpSupport', icon: 'help-circle-outline', route: 'help-support' },
     { labelKey: 'profile.aboutUs', icon: 'information-circle-outline', route: 'about-us' },
+    { labelKey: 'profile.termsConditions', icon: 'document-text-outline', route: 'terms-conditions' },
   ];
 
   constructor(
@@ -52,5 +52,4 @@ export class Tab4Page {
   async signOut(): Promise<void> {
     await this.router.navigate(['/login']);
   }
-
 }

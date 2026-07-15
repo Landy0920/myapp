@@ -1,0 +1,60 @@
+<ion-content [fullscreen]="true" class="claim-screen">
+  <header class="claim-appbar">
+    <button type="button" aria-label="Go back" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+    </button>
+    <h1>Claim Reward</h1>
+  </header>
+
+  <main class="claim-page" aria-label="Claim reward">
+    <section class="claim-card">
+      <div class="reward-visual" [class.voucher-visual]="reward.kind === 'voucher'">
+        <ng-container *ngIf="reward.kind === 'voucher'; else imageReward">
+          <strong>{{ reward.value }}</strong>
+          <ion-icon name="cash-outline" aria-hidden="true"></ion-icon>
+        </ng-container>
+        <ng-template #imageReward>
+          <img [src]="reward.image" [alt]="reward.title" />
+        </ng-template>
+      </div>
+
+      <div class="claim-copy">
+        <span>{{ reward.pointsLabel }}</span>
+        <h2>{{ reward.title }}</h2>
+        <p>{{ reward.detail }}</p>
+        <div class="expiry-date" *ngIf="reward.expiryDate">
+          <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+          <span>Expiry Date: {{ reward.expiryDate }}</span>
+        </div>
+      </div>
+
+      <button class="claim-button" type="button" [disabled]="!canClaim" (click)="claimReward()">
+        {{ claimButtonLabel }}
+      </button>
+    </section>
+  </main>
+
+  <div class="claim-modal-backdrop" *ngIf="showConfirm" (click)="cancelClaim()">
+    <section class="claim-modal" role="dialog" aria-modal="true" aria-labelledby="claimConfirmTitle" (click)="$event.stopPropagation()">
+      <div class="claim-modal-icon" aria-hidden="true">
+        <ion-icon name="gift-outline"></ion-icon>
+      </div>
+      <h2 id="claimConfirmTitle">Confirm claim</h2>
+      <p>Are you sure want to use {{ reward.points }}point to claim this voucher?</p>
+      <div class="claim-modal-actions">
+        <button type="button" class="secondary" (click)="cancelClaim()">No</button>
+        <button type="button" (click)="confirmClaim()">Yes</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="success-popover" *ngIf="showSuccess" role="status" aria-live="polite">
+    <section class="success-card">
+      <div class="success-check" aria-hidden="true">
+        <ion-icon name="checkmark-outline"></ion-icon>
+      </div>
+      <strong>Claimed Successfully</strong>
+      <span>{{ reward.title }} added to My Rewards</span>
+    </section>
+  </div>
+</ion-content>

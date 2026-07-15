@@ -44,13 +44,13 @@
           </button>
         </div>
 
-        <button class="forgot-link" type="button">Forgot Password?</button>
+        <button class="forgot-link" type="button" (click)="goToForgotPassword()">Forgot Password?</button>
         <button class="login-button" type="submit" [disabled]="loginForm.invalid">
           Log In
         </button>
       </form>
 
-      <p class="signup-text">Don't have an account? <button type="button">Sign Up</button></p>
+      <p class="signup-text">Don't have an account? <button type="button" (click)="goToSignup()">Sign Up</button></p>
     </section>
 
   </main>
