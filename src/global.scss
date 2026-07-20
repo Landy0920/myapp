@@ -187,6 +187,89 @@ select {
   font-weight: 900;
 }
 
+.location-permission-alert {
+  --backdrop-opacity: 0.38;
+}
+
+.location-permission-alert .alert-wrapper {
+  width: min(92vw, 360px);
+  border-radius: 18px;
+  background: #fffdfd;
+  color: #1f1719;
+  box-shadow:
+    0 26px 70px rgba(69, 15, 20, 0.28),
+    inset 0 0 0 1px rgba(174, 10, 22, 0.06);
+  overflow: hidden;
+}
+
+.location-permission-alert .alert-head {
+  display: grid;
+  justify-items: center;
+  padding: 14px 14px 8px;
+}
+
+.location-permission-alert .alert-head::before {
+  content: none;
+}
+
+.location-permission-alert .alert-title {
+  width: 100%;
+  color: #231b1d;
+  font-size: 18px;
+  line-height: 1.15;
+  font-weight: 900;
+  text-align: center;
+  white-space: nowrap;
+  text-wrap: balance;
+}
+
+.location-permission-alert .alert-message {
+  max-width: 230px;
+  margin: 0 auto;
+  padding: 0 0 22px;
+  color: #6f6366;
+  font-size: 13px;
+  line-height: 1.48;
+  font-weight: 750;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.location-permission-alert .alert-button-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0 18px 18px;
+}
+
+.location-permission-alert .alert-button {
+  min-height: 44px;
+  margin: 0;
+  border-radius: 11px;
+  color: #6d6264;
+  background: #f7eff1;
+  font-size: 12px;
+  font-weight: 900;
+  transition:
+    transform 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.location-permission-alert .alert-button-role-confirm {
+  color: #fff;
+  background: linear-gradient(180deg, #d20c1b 0%, #ae0a16 100%);
+  box-shadow: 0 12px 22px rgba(174, 10, 22, 0.2);
+}
+
+.location-permission-alert .alert-button:hover {
+  transform: translateY(-1px);
+}
+
+.location-permission-alert .alert-button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
 /**
  * Ionic Dark Mode
  * -----------------------------------------------------
@@ -197,3 +280,234 @@ select {
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+/* Shared rewards progress card */
+.points-progress-card {
+  max-width: 420px;
+  margin: 14px auto 0;
+  padding: 9px 11px 8px;
+  border: 1px solid rgba(73, 23, 29, 0.09);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(67, 20, 25, 0.1);
+}
+
+.points-progress-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content 82px;
+  align-items: center;
+  gap: 7px;
+}
+
+.points-total {
+  display: grid;
+  gap: 3px;
+}
+
+.points-total span,
+.points-next-copy,
+.progress-labels {
+  font-weight: 900;
+}
+
+.points-total span { color: #2f2729; font-size: 13px; line-height: 1; }
+.points-total strong { color: #241b1d; font-size: 32px; line-height: 0.94; font-weight: 900; letter-spacing: 0; }
+.points-total small { color: #8b8082; font-size: 8.5px; line-height: 1.1; font-weight: 800; white-space: nowrap; }
+
+.points-next-copy {
+  min-width: 0;
+  display: inline-grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  justify-self: end;
+  gap: 7px;
+  color: #30282a;
+  font-size: 8px;
+  line-height: 1;
+  font-weight: 900;
+  text-align: left;
+}
+
+.points-next-copy strong { color: #201719; font-size: 13.5px; line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.points-next-copy span { display: block; white-space: nowrap; }
+
+.gift-badge {
+  width: 80px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.gift-badge img { width: 138px; height: 138px; object-fit: contain; transform: translateY(-38px); }
+
+.progress-meter {
+  height: 10px;
+  overflow: visible;
+  position: relative;
+  margin-top: 9px;
+  border-radius: 999px;
+  background: #e8e3e4;
+  box-shadow: inset 0 1px 2px rgba(57, 20, 24, 0.12);
+}
+
+.progress-meter span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  position: relative;
+  background: linear-gradient(90deg, #a90612 0%, #d70917 72%, #f63b22 100%);
+  box-shadow: 0 5px 10px rgba(174, 10, 22, 0.18);
+}
+
+.progress-meter span::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  box-sizing: border-box;
+  width: 21px;
+  height: 21px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #d70917;
+  box-shadow: 0 4px 10px rgba(174, 10, 22, 0.22);
+  transform: translate(50%, -50%);
+}
+
+.progress-gift-icon { position: absolute; top: 50%; right: 0; z-index: 1; width: 14px; height: 14px; color: #fff; transform: translate(50%, -50%); pointer-events: none; }
+
+.progress-labels {
+  min-height: 12px;
+  position: relative;
+  margin-top: 6px;
+  color: #958b8d;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.progress-labels span { position: absolute; top: 0; white-space: nowrap; }
+.progress-labels span:nth-child(1) { left: 0; }
+.progress-labels span:nth-child(2) { left: 60%; transform: translateX(-50%); }
+.progress-labels span:nth-child(3) { right: 0; }
+
+.reward-carousel-wrap {
+  position: relative;
+  margin-top: 8px;
+  padding-right: 22px;
+}
+
+.reward-carousel {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.reward-carousel::-webkit-scrollbar { display: none; }
+
+.next-reward-row {
+  width: auto;
+  flex: 0 0 calc(100% - 34px);
+  min-height: 47px;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 70px;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  padding: 6px 8px;
+  border: 1px solid #eadcde;
+  border-radius: 8px;
+  background: #fff;
+  color: #241b1d;
+  text-align: left;
+  box-shadow: 0 5px 12px rgba(57, 20, 24, 0.05);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.reward-nav-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 22px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #b6acad;
+  font-size: 17px;
+  transform: translateY(-50%);
+}
+
+.reward-nav-arrow-back { left: 3px; opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
+.reward-nav-arrow-back.visible { opacity: 1; pointer-events: auto; }
+.reward-nav-arrow-next { right: 0; }
+
+.reward-nav-arrow ion-icon {
+  width: 19px;
+  height: 19px;
+  display: block;
+  border: 1px solid rgba(234, 220, 222, 0.95);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 3px 8px rgba(57, 20, 24, 0.12);
+}
+
+.reward-ticket {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #d80817;
+  background: #fff1e5;
+}
+
+.reward-ticket ion-icon { font-size: 19px; transform: rotate(-18deg); }
+
+.next-reward-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.next-reward-copy small { color: #928588; font-size: 8.5px; line-height: 1; font-weight: 800; }
+
+.next-reward-copy strong {
+  overflow: hidden;
+  color: #241b1d;
+  font-size: 12px;
+  line-height: 1.05;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.claim-button-copy {
+  min-height: 31px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  padding: 4px 7px;
+  border-radius: 8px;
+  color: #fff;
+  background: #d70917;
+  box-shadow: 0 5px 10px rgba(174, 10, 22, 0.16);
+  justify-self: end;
+}
+
+.claim-button-copy strong,
+.claim-button-copy small { display: block; line-height: 1; white-space: nowrap; }
+.claim-button-copy strong { font-size: 10px; font-weight: 900; }
+.claim-button-copy small { color: rgba(255, 255, 255, 0.82); font-size: 7px; font-weight: 800; }
+
+

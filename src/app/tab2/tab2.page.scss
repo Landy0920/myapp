@@ -280,16 +280,29 @@
   font-size: 21px;
 }
 
-.area-menu {
+.area-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding: max(132px, calc(env(safe-area-inset-top) + 132px)) 16px 24px;
+  background: rgba(31, 23, 25, 0.22);
+}
+
+.area-popup {
+  width: min(100%, 360px);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 18px 44px rgba(57, 20, 24, 0.22);
 }
 
-.area-menu button,
+.area-popup button,
 .section-title button,
 .action-row a,
 .action-row button {
@@ -300,7 +313,7 @@
   white-space: nowrap;
 }
 
-.area-menu button {
+.area-popup button {
   min-height: 34px;
   padding: 0 12px;
   color: #6d6264;
@@ -308,7 +321,7 @@
   font-size: 12px;
 }
 
-.area-menu button.active {
+.area-popup button.active {
   color: #fff;
   background: var(--brand-red);
 }
@@ -787,6 +800,38 @@ button:active,
 
 .detail-tabs ion-icon {
   font-size: 23px;
+}
+
+.stamp-play-icon {
+  width: 24px;
+  height: 23px;
+  position: relative;
+  display: block;
+}
+
+.stamp-play-icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 10px;
+  height: 11px;
+  border-radius: 50% 50% 42% 42%;
+  background: currentColor;
+  transform: translateX(-50%);
+  box-shadow: 0 8px 0 -3px currentColor;
+}
+
+.stamp-play-icon::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  left: 3px;
+  height: 8px;
+  border-radius: 5px 5px 2px 2px;
+  background: currentColor;
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.32);
 }
 
 .ranking-section {
@@ -1338,227 +1383,412 @@ button:active,
 }
 
 .promotion-page {
-  min-height: calc(100dvh - 168px);
-  padding: 18px 12px 24px;
-  background: #fbf7f6;
-}
-
-.promotion-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 13px;
-}
-
-.promotion-title h2 {
-  margin: 0;
-  color: #231b1d;
-  font-size: 17px;
-  line-height: 1;
-  font-weight: 900;
-}
-
-.promotion-title button {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  border: 0;
-  color: var(--brand-red);
-  background: transparent;
-  font: inherit;
-  font-size: 11px;
-  font-weight: 900;
-}
-
-.promotion-title button::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-top: 2px solid currentColor;
-  border-right: 2px solid currentColor;
-  transform: rotate(45deg);
-}
-
-.promo-card {
-  min-height: 118px;
+  min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 118px;
-  align-items: stretch;
-  gap: 8px;
-  position: relative;
+  align-content: start;
+  gap: 12px;
+  padding: 6px 8px 24px;
+  background: linear-gradient(180deg, #fff8f7 0%, #fff 100%);
+}
+
+.stamp-rewards-card,
+.play-points-card {
   overflow: hidden;
+  border: 1px solid #f4e6e5;
   border-radius: 8px;
   background: #fff;
-  box-shadow: 0 8px 20px rgba(64, 24, 27, 0.12);
+  box-shadow: 0 8px 22px rgba(112, 31, 34, 0.1);
 }
 
-.promo-card + .promo-card {
-  margin-top: 13px;
+.stamp-rewards-card {
+  padding: 12px 14px 9px;
 }
 
-.promo-copy {
-  min-width: 0;
+.stamp-rewards-head,
+.play-points-head {
   display: flex;
-  flex-direction: column;
-  padding: 13px 0 11px 13px;
-  position: relative;
-  z-index: 1;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.promo-badge {
-  width: max-content;
-  min-width: 36px;
-  height: 18px;
-  display: inline-grid;
-  place-items: center;
-  padding: 0 8px;
-  border-radius: 5px;
-  color: #fff;
-  background: #f24d57;
-  font-size: 8px;
-  line-height: 1;
-  font-weight: 900;
+.stamp-rewards-head {
+  align-items: center;
 }
 
-.promo-copy h3,
-.promo-copy p {
+.play-points-head {
+  align-items: flex-start;
+}
+
+.stamp-rewards-head > div {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.stamp-rewards-head h2,
+.stamp-rewards-head p,
+.play-points-head h2,
+.play-points-head p,
+.stamp-reward-footer p {
   margin: 0;
 }
 
-.promo-copy h3 {
-  margin-top: 9px;
-  color: #221a1c;
-  font-size: 14px;
-  line-height: 1.12;
+.stamp-rewards-head h2,
+.play-points-head h2 {
+  color: #251b1d;
+  font-size: 12px;
+  line-height: 1.1;
   font-weight: 900;
 }
 
-.promo-copy p {
-  max-width: 158px;
-  margin-top: 6px;
-  color: #554b4d;
-  font-size: 9px;
-  line-height: 1.35;
+.stamp-rewards-head p,
+.play-points-head p {
+  margin-top: 4px;
+  color: #6d6062;
+  font-size: 8px;
+  line-height: 1.2;
   font-weight: 800;
 }
 
-.promo-meta {
-  display: flex;
+.stamp-rewards-head button,
+.play-points-head button {
+  flex: 0 0 auto;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 11px;
-  color: #9b9294;
+  justify-content: center;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(180deg, #e90b1a 0%, #bd0713 100%);
+  font: inherit;
+  font-weight: 900;
+  box-shadow: 0 8px 16px rgba(174, 10, 22, 0.22);
+}
+
+.stamp-rewards-head button {
+  min-height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  gap: 4px;
   font-size: 8px;
-  line-height: 1;
-  font-weight: 800;
   white-space: nowrap;
 }
 
-.promo-meta-lead {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: #25a848;
-}
-
-.promo-meta ion-icon {
+.stamp-rewards-head button ion-icon {
   font-size: 13px;
 }
 
-.promo-meta strong {
-  font-size: 9px;
-  font-weight: 900;
-}
-
-.promo-divider {
-  width: 1px;
-  height: 10px;
-  flex: 0 0 1px;
-  background: #e4dcde;
-}
-
-.promo-visual {
-  min-width: 0;
+.stamp-rewards-icon {
+  width: 22px;
+  height: 22px;
   position: relative;
+  display: block;
+  color: var(--brand-red);
 }
 
-.promo-visual::before {
+.stamp-rewards-icon::before {
   content: "";
   position: absolute;
-  right: 10px;
-  top: 13px;
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  background: #ffd9db;
-  z-index: -1;
+  top: 1px;
+  left: 50%;
+  width: 8px;
+  height: 9px;
+  border-radius: 50% 50% 42% 42%;
+  background: currentColor;
+  transform: translateX(-50%);
+  box-shadow: 0 7px 0 -3px currentColor;
 }
 
-.promo-visual img {
+.stamp-rewards-icon::after {
+  content: "";
   position: absolute;
-  right: 13px;
-  top: 28px;
-  width: 92px;
-  height: 66px;
-  display: block;
-  object-fit: cover;
-  border-radius: 50%;
-  filter: drop-shadow(0 10px 10px rgba(86, 39, 27, 0.18));
+  right: 3px;
+  bottom: 3px;
+  left: 3px;
+  height: 7px;
+  border-radius: 5px 5px 2px 2px;
+  background: currentColor;
+  box-shadow: inset 0 -2px 0 rgba(255, 255, 255, 0.32);
 }
 
-.discount-burst {
-  width: 44px;
-  height: 44px;
+.stamp-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.stamp-step {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+
+.stamp-circle {
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
-  position: absolute;
-  right: 12px;
-  top: 28px;
+  border: 1px dashed #b9b0b1;
   border-radius: 50%;
-  color: #fff;
-  background: #d92532;
-  font-size: 11px;
-  line-height: 0.92;
+  color: #9b9294;
+  background: #fff;
+}
+
+.stamp-step.collected .stamp-circle {
+  border-color: #ffb3b8;
+  color: var(--brand-red);
+  background: #fff6f7;
+}
+
+.stamp-circle .stamp-rewards-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.stamp-circle ion-icon {
+  font-size: 19px;
+}
+
+.stamp-step strong {
+  color: #8e8386;
+  font-size: 8px;
+  line-height: 1;
   font-weight: 900;
-  text-align: center;
 }
 
-.sparkle {
-  position: absolute;
-  width: 10px;
-  height: 10px;
+.stamp-step.collected strong {
+  color: var(--brand-red);
 }
 
-.sparkle::before,
-.sparkle::after {
+.stamp-progress {
+  height: 4px;
+  width: calc((100% - 60px) / 3);
+  margin: 9px 0 0 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #f1e9ea;
+}
+
+.stamp-progress span {
+  width: 68%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: var(--brand-red);
+}
+
+.stamp-reward-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 124px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.stamp-reward-footer p {
+  color: #5f5658;
+  font-size: 9px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.next-reward {
+  min-height: 38px;
+  display: grid;
+  grid-template-columns: 29px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 7px;
+  padding: 6px 9px 6px 8px;
+  border-radius: 8px;
+  background: #fff0f1;
+}
+
+.next-reward ion-icon {
+  grid-row: span 2;
+  color: #e20b19;
+  font-size: 22px;
+}
+
+.next-reward span {
+  color: #6f6264;
+  font-size: 8px;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.next-reward strong {
+  color: #d40a17;
+  font-size: 10px;
+  line-height: 1.05;
+  font-weight: 900;
+}
+
+.play-points-card {
+  padding: 12px 11px 11px;
+}
+
+.play-points-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.play-points-head h2 ion-icon {
+  color: var(--brand-red);
+  font-size: 16px;
+}
+
+.play-points-head button {
+  gap: 3px;
+  padding: 2px 0;
+  color: var(--brand-red);
+  background: transparent;
+  box-shadow: none;
+  font-size: 9px;
+}
+
+.play-points-head button ion-icon {
+  font-size: 13px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 11px;
+}
+
+.game-card {
+  min-width: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 58px auto auto;
+  padding: 0 0 7px;
+  border: 1px solid #f1e5e6;
+  border-radius: 7px;
+  color: #241b1d;
+  background: #fff;
+  box-shadow: 0 5px 12px rgba(72, 26, 29, 0.07);
+  text-align: left;
+}
+
+.game-art {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f97918 0%, #d50713 100%);
+}
+
+.game-card strong,
+.game-card em {
+  overflow: hidden;
+  padding: 0 7px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game-card strong {
+  margin-top: 6px;
+  font-size: 10px;
+  line-height: 1.05;
+  font-weight: 900;
+}
+
+.game-card em {
+  margin-top: 4px;
+  color: #e10b18;
+  font-size: 8px;
+  line-height: 1;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.lucky-spin .game-art span {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #ffcc73;
+  border-radius: 50%;
+  background: conic-gradient(#ffb126 0 45deg, #f25b17 45deg 90deg, #ffb126 90deg 135deg, #f25b17 135deg 180deg, #ffb126 180deg 225deg, #f25b17 225deg 270deg, #ffb126 270deg 315deg, #f25b17 315deg 360deg);
+  box-shadow: 0 7px 12px rgba(94, 25, 9, 0.24);
+}
+
+.lucky-spin .game-art span::after {
   content: "";
   position: absolute;
-  inset: 50% auto auto 50%;
-  background: #ff9aa2;
+  top: 50%;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff7cd;
   transform: translate(-50%, -50%);
 }
 
-.sparkle::before {
-  width: 2px;
-  height: 10px;
+.memory-match .game-art {
+  background: linear-gradient(135deg, #fff 0%, #f5eef0 100%);
 }
 
-.sparkle::after {
+.memory-match .game-art span {
+  width: 28px;
+  height: 38px;
+  position: absolute;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 9px 16px rgba(85, 20, 24, 0.18);
+}
+
+.memory-match .game-art span:first-child {
+  left: 19px;
+  top: 8px;
+  transform: rotate(-13deg);
+}
+
+.memory-match .game-art span:first-child::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 9px;
   width: 10px;
-  height: 2px;
+  height: 10px;
+  border-radius: 50% 50% 45% 45%;
+  background: #ef1522;
+  transform: rotate(45deg);
 }
 
-.sparkle-one {
-  left: 4px;
-  top: 27px;
+.memory-match .game-art span:nth-child(2) {
+  right: 18px;
+  top: 13px;
+  background: linear-gradient(135deg, #f44d2f 0%, #bd0713 100%);
+  transform: rotate(14deg);
 }
 
-.sparkle-two {
-  right: 12px;
-  bottom: 16px;
-  transform: scale(0.62);
+.quick-tap .game-art {
+  background: radial-gradient(circle at 22% 18%, rgba(255, 211, 92, 0.45) 0 3px, transparent 4px), linear-gradient(135deg, #f97015 0%, #d20412 100%);
+}
+
+.quick-tap .game-art ion-icon {
+  width: 37px;
+  height: 37px;
+  padding: 5px;
+  border: 3px solid #ffb93f;
+  border-radius: 50%;
+  color: #fff;
+  filter: drop-shadow(0 7px 10px rgba(71, 14, 17, 0.28));
+}
+
+.daily-quiz .game-art {
+  background: radial-gradient(circle at 84% 18%, rgba(255, 255, 255, 0.45) 0 3px, transparent 4px), radial-gradient(circle at 72% 28%, rgba(255, 255, 255, 0.3) 0 2px, transparent 3px), linear-gradient(135deg, #ff8d1b 0%, #c90613 100%);
+}
+
+.daily-quiz .game-art ion-icon {
+  width: 34px;
+  height: 34px;
+  padding: 5px;
+  border-radius: 7px 7px 7px 0;
+  color: #e20b19;
+  background: #fff;
+  filter: drop-shadow(0 8px 12px rgba(71, 14, 17, 0.24));
 }
 
 @media (min-width: 520px) {

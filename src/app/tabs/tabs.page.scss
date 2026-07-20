@@ -10,6 +10,12 @@
 }
 
 .member-tabs ion-tab-button {
+  --background: transparent;
+  --background-focused: transparent;
+  --background-focused-opacity: 0;
+  --background-hover: transparent;
+  --background-hover-opacity: 0;
+  --background-activated: transparent;
   --color: #5d5557;
   --color-selected: #ae0a16;
   --ripple-color: rgba(174, 10, 22, 0.08);
@@ -21,7 +27,24 @@
 }
 
 .member-tabs ion-tab-button::part(native) {
+  width: min(68px, 100%);
+  height: 50px;
+  margin: 0 auto;
+  border-radius: 10px;
+  background: transparent;
   transform: translateY(3px);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.member-tabs ion-label {
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+.member-tabs ion-tab-button.tab-selected::part(native) {
+  background: rgba(174, 10, 22, 0.08);
 }
 
 .member-tabs ion-icon {

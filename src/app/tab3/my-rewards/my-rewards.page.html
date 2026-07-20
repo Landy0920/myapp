@@ -15,26 +15,26 @@
       <span>Tap a reward below to redeem</span>
     </section>
 
-    <section class="claimed-panel" aria-label="Claimed and redeemed rewards" *ngIf="claimedRewards.length || redeemedRewards.length">
+    <section class="claimed-panel" aria-label="Used and redeemed rewards" *ngIf="claimedRewards.length || redeemedRewards.length">
       <div class="section-heading">
-        <h2>{{ rewardView }} Rewards</h2>
+        <h2>{{ rewardViewLabel }} Rewards</h2>
         <span>{{ rewardViewCountLabel }}</span>
       </div>
 
       <div class="reward-status-switch" aria-label="Reward status filter">
         <button
           type="button"
-          [class.active]="rewardView === 'Claimed'"
-          (click)="rewardView = 'Claimed'"
-        >
-          Claimed
-        </button>
-        <button
-          type="button"
           [class.active]="rewardView === 'Redeemed'"
           (click)="rewardView = 'Redeemed'"
         >
           Redeemed
+        </button>
+        <button
+          type="button"
+          [class.active]="rewardView === 'Claimed'"
+          (click)="rewardView = 'Claimed'"
+        >
+          Used
         </button>
       </div>
 
@@ -51,7 +51,7 @@
         <div class="reward-copy">
           <div class="reward-title">
             <h2>{{ reward.title }}</h2>
-            <span>{{ reward.status }}</span>
+            <span>{{ rewardStatusLabel(reward) }}</span>
           </div>
           <p>{{ reward.detail }}</p>
           <div class="reward-meta" *ngIf="reward.code">
@@ -61,7 +61,7 @@
       </article>
 
       <div class="empty-rewards" *ngIf="!visibleClaimedRewards.length">
-        <strong>No {{ rewardView.toLowerCase() }} rewards</strong>
+        <strong>No {{ rewardViewLabel.toLowerCase() }} rewards</strong>
         <span>{{ rewardView === 'Claimed' ? 'Redeem a reward to see it here.' : 'Used rewards will appear here.' }}</span>
       </div>
     </section>

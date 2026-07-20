@@ -41,8 +41,12 @@
 
       <div class="member-actions" aria-label="Member wallet shortcuts">
         <button type="button" class="member-action" (click)="openShortcut('top-up')">
-          <span class="action-icon" aria-hidden="true">
-            <ion-icon name="wallet-outline"></ion-icon>
+          <span class="action-icon top-up-action-icon" aria-hidden="true">
+            <span class="top-up-wallet-mark">
+              <span class="top-up-wallet-card"></span>
+              <span class="top-up-wallet-clasp"></span>
+            </span>
+            <span class="top-up-action-badge"></span>
           </span>
           <strong>Top Up</strong>
           <small>Add balance</small>

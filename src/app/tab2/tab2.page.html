@@ -76,7 +76,21 @@
         </button>
       </div>
 
-      <div class="area-menu" *ngIf="isAreaFilterOpen" aria-label="Filter by area">
+    </section>
+
+    <div
+      class="area-popup-backdrop"
+      *ngIf="isAreaFilterOpen"
+      role="presentation"
+      (click)="toggleAreaFilter()"
+    >
+      <section
+        class="area-popup"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Filter by area"
+        (click)="$event.stopPropagation()"
+      >
         <button
           type="button"
           *ngFor="let area of areas"
@@ -85,8 +99,8 @@
         >
           {{ area }}
         </button>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section class="outlet-list" aria-label="Outlet list">
       <div class="section-title">
@@ -279,8 +293,8 @@
         <span>Menu</span>
       </button>
       <button type="button" [class.active]="activeOutletSection === 'promotion'" (click)="selectOutletSection('promotion')">
-        <ion-icon name="pricetag-outline" aria-hidden="true"></ion-icon>
-        <span>Promotion</span>
+        <span class="stamp-play-icon" aria-hidden="true"></span>
+        <span>Stamp &amp; Play</span>
       </button>
       <button type="button" [class.active]="activeOutletSection === 'reviews'" (click)="selectOutletSection('reviews')">
         <ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon>
@@ -380,34 +394,88 @@
       </div>
     </section>
 
-    <section class="promotion-page" aria-label="Outlet promotions" *ngIf="activeOutletSection === 'promotion'">
-      <div class="promotion-title">
-        <h2>Promotions</h2>
-      </div>
+    <section class="promotion-page" aria-label="Stamp and play rewards" *ngIf="activeOutletSection === 'promotion'">
+      <article class="stamp-rewards-card">
+        <div class="stamp-rewards-head">
+          <span class="stamp-rewards-icon" aria-hidden="true"></span>
+          <div>
+            <h2>Stamp &amp; Earn Rewards</h2>
+            <p>Dine and collect stamps to get rewards!</p>
+          </div>
+          <button type="button">How It Works <ion-icon name="chevron-forward-circle-outline" aria-hidden="true"></ion-icon></button>
+        </div>
 
-      <article class="promo-card" *ngFor="let promotion of promotions">
-        <div class="promo-copy">
-          <span class="promo-badge">
-            {{ promotion.badge }}
-          </span>
-          <h3>{{ promotion.title }}</h3>
-          <p>{{ promotion.description }}</p>
-
-          <div class="promo-meta">
-            <span class="promo-meta-lead">
-              <ion-icon [name]="promotion.metaIcon" aria-hidden="true"></ion-icon>
-              <strong>{{ promotion.price }}</strong>
-            </span>
-            <span class="promo-divider" aria-hidden="true"></span>
-            <span>{{ promotion.metaLabel }}</span>
+        <div class="stamp-track" aria-label="3 of 6 stamps collected">
+          <div class="stamp-step collected">
+            <span class="stamp-circle"><span class="stamp-rewards-icon" aria-hidden="true"></span></span>
+            <strong>1</strong>
+          </div>
+          <div class="stamp-step collected">
+            <span class="stamp-circle"><span class="stamp-rewards-icon" aria-hidden="true"></span></span>
+            <strong>2</strong>
+          </div>
+          <div class="stamp-step collected">
+            <span class="stamp-circle"><span class="stamp-rewards-icon" aria-hidden="true"></span></span>
+            <strong>3</strong>
+          </div>
+          <div class="stamp-step">
+            <span class="stamp-circle"></span>
+            <strong>4</strong>
+          </div>
+          <div class="stamp-step">
+            <span class="stamp-circle"></span>
+            <strong>5</strong>
+          </div>
+          <div class="stamp-step reward">
+            <span class="stamp-circle"><ion-icon name="gift-outline" aria-hidden="true"></ion-icon></span>
+            <strong>6</strong>
           </div>
         </div>
 
-        <div class="promo-visual">
-          <span class="sparkle sparkle-one" aria-hidden="true"></span>
-          <span class="sparkle sparkle-two" aria-hidden="true"></span>
-          <img [src]="promotion.image" [alt]="promotion.title" />
-          <strong class="discount-burst" *ngIf="promotion.discount">{{ promotion.discount }}</strong>
+        <div class="stamp-progress" aria-hidden="true">
+          <span></span>
+        </div>
+
+        <div class="stamp-reward-footer">
+          <p>3 more stamps to unlock a reward!</p>
+          <div class="next-reward">
+            <ion-icon name="gift" aria-hidden="true"></ion-icon>
+            <span>Next Reward</span>
+            <strong>RM10 Voucher</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="play-points-card">
+        <div class="play-points-head">
+          <div>
+            <h2><ion-icon name="game-controller" aria-hidden="true"></ion-icon> Play &amp; Earn Points</h2>
+            <p>Play mini games and earn extra points!</p>
+          </div>
+          <button type="button">View All <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon></button>
+        </div>
+
+        <div class="game-grid">
+          <button type="button" class="game-card lucky-spin">
+            <span class="game-art" aria-hidden="true"><span></span></span>
+            <strong>Lucky Spin</strong>
+            <em>+20 Points</em>
+          </button>
+          <button type="button" class="game-card memory-match">
+            <span class="game-art" aria-hidden="true"><span></span><span></span></span>
+            <strong>Memory Match</strong>
+            <em>+15 Points</em>
+          </button>
+          <button type="button" class="game-card quick-tap">
+            <span class="game-art" aria-hidden="true"><ion-icon name="flash" aria-hidden="true"></ion-icon></span>
+            <strong>Quick Tap</strong>
+            <em>+10 Points</em>
+          </button>
+          <button type="button" class="game-card daily-quiz">
+            <span class="game-art" aria-hidden="true"><ion-icon name="help" aria-hidden="true"></ion-icon></span>
+            <strong>Daily Quiz</strong>
+            <em>+25 Points</em>
+          </button>
         </div>
       </article>
     </section>

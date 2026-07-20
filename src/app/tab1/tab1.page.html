@@ -20,37 +20,161 @@
         <span>MY Coins</span>
         <div class="balance-value">
           <span class="reward-icon reward-icon-coins" aria-hidden="true"></span>
-          <strong class="balance-amount">250</strong>
+          <strong class="balance-amount">{{ memberCoins | number }}</strong>
         </div>
       </article>
       <article class="balance-card">
         <span>MY Points</span>
         <div class="balance-value">
           <span class="reward-icon reward-icon-points" aria-hidden="true"></span>
-          <strong class="balance-amount">1,680</strong>
+          <strong class="balance-amount">{{ memberPoints | number }}</strong>
         </div>
       </article>
+    </section>
+
+    <nav class="quick-feature-row" aria-label="Member shortcuts">
+      <button type="button" class="quick-feature" routerLink="/tabs/account/top-up">
+        <span class="quick-feature-icon wallet-feature" aria-hidden="true">
+          <span class="top-up-wallet-mark">
+            <span class="top-up-wallet-card"></span>
+            <span class="top-up-wallet-clasp"></span>
+          </span>
+          <span class="quick-feature-badge"></span>
+        </span>
+        <span>Top Up</span>
+        <small>Add credit easily</small>
+      </button>
+      <button type="button" class="quick-feature" routerLink="/tabs/tab3">
+        <span class="quick-feature-icon calendar-feature" aria-hidden="true">
+          <ion-icon name="calendar"></ion-icon>
+          <ion-icon class="calendar-check" name="checkmark"></ion-icon>
+        </span>
+        <span>Check In</span>
+        <small>Daily check in for rewards</small>
+      </button>
+      <button type="button" class="quick-feature" routerLink="/tabs/tab3">
+        <span class="quick-feature-icon point-feature" aria-hidden="true">
+          <span>P</span>
+        </span>
+        <span>Earn Point</span>
+        <small>Complete tasks earn points</small>
+      </button>
+      <button type="button" class="quick-feature" routerLink="/tabs/tab3/my-rewards">
+        <span class="quick-feature-icon voucher-feature" aria-hidden="true">
+          <ion-icon name="ticket"></ion-icon>
+          <strong>%</strong>
+        </span>
+        <span>Voucher</span>
+        <small>Redeem exclusive vouchers</small>
+      </button>
+    </nav>
+
+    <section *ngIf="false" class="points-progress-card" aria-label="Points progress">
+      <div class="points-progress-top">
+        <div class="points-total">
+          <span>MY Points</span>
+          <strong>{{ memberPoints | number }}</strong>
+          <small>Keep going! You're almost there. 🚀</small>
+        </div>
+        <div class="points-next-copy">
+          <strong>{{ pointsUntilNextReward | number }} pts</strong>
+          <span>until your next reward!</span>
+        </div>
+        <div class="gift-badge" aria-hidden="true">
+          <img src="/assets/gift.png" alt="" />
+        </div>
+      </div>
+
+      <div class="progress-meter" aria-hidden="true">
+        <span [style.width.%]="pointsProgressPercent">
+          <ion-icon class="progress-gift-icon" name="gift-outline"></ion-icon>
+        </span>
+      </div>
+      <div class="progress-labels" aria-label="Reward milestone from 0 to 500 points">
+        <span>0 point</span>
+        <span>300 point</span>
+        <span>500 point</span>
+      </div>
+      <div class="reward-carousel-wrap">
+        <button
+          class="reward-nav-arrow reward-nav-arrow-back"
+          type="button"
+          aria-label="Show previous reward voucher"
+          [class.visible]="activeRewardSlide > 0"
+          (click)="showPreviousRewardVoucher(rewardCarousel)"
+        >
+          <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+        </button>
+        <div
+          #rewardCarousel
+          class="reward-carousel"
+          aria-label="Reward vouchers"
+          (scroll)="onRewardScroll(rewardCarousel)"
+        >
+          <button
+            class="next-reward-row"
+            type="button"
+            routerLink="/tabs/tab3"
+            aria-label="Open next reward, RM10 meal voucher"
+          >
+            <span class="reward-ticket" aria-hidden="true">
+              <ion-icon name="ticket"></ion-icon>
+            </span>
+            <span class="next-reward-copy">
+              <small>Next Reward (300 pts)</small>
+              <strong>RM10 Meal Voucher</strong>
+            </span>
+            <span class="claim-button-copy" aria-hidden="true">
+              <strong>Locked</strong>
+              <small>{{ pointsUntilNextReward | number }}pts left</small>
+            </span>
+          </button>
+
+          <button
+            class="next-reward-row"
+            type="button"
+            routerLink="/tabs/tab3"
+            aria-label="Open 500 point reward, RM20 meal voucher"
+          >
+            <span class="reward-ticket" aria-hidden="true">
+              <ion-icon name="ticket"></ion-icon>
+            </span>
+            <span class="next-reward-copy">
+              <small>Reward (500 pts)</small>
+              <strong>RM20 Meal Voucher</strong>
+            </span>
+            <span class="claim-button-copy" aria-hidden="true">
+              <strong>Locked</strong>
+              <small>{{ rewardCyclePoints - memberPoints | number }}pts left</small>
+            </span>
+          </button>
+        </div>
+        <button
+          class="reward-nav-arrow reward-nav-arrow-next"
+          type="button"
+          aria-label="Show next reward voucher"
+          (click)="showNextRewardVoucher(rewardCarousel)"
+        >
+          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </div>
     </section>
 
     <section class="content-section outlets-section">
       <div class="section-title">
         <h2>Our Outlets</h2>
-        <button type="button" routerLink="/tabs/tab2" [queryParams]="{ section: 'outlets' }">See All</button>
+        <button type="button" routerLink="/tabs/tab2" [queryParams]="{ section: 'outlets' }">
+          See All
+          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+        </button>
       </div>
       <div
+        #outletCarousel
         class="outlet-carousel"
         aria-live="polite"
-        (pointerdown)="onOutletDragStart($event)"
-        (pointermove)="onOutletDragMove($event)"
-        (pointerup)="onOutletDragEnd()"
-        (pointercancel)="onOutletDragEnd()"
-        (pointerleave)="onOutletDragEnd()"
+        (scroll)="onOutletScroll(outletCarousel)"
       >
-        <div
-          class="outlet-track"
-          [class.dragging]="isDraggingOutletSlider"
-          [style.transform]="outletTrackTransform"
-        >
+        <div class="outlet-track">
           <div class="outlet-row" *ngFor="let slide of outletSlides">
             <article
               class="outlet-card"
@@ -69,7 +193,10 @@
               ></div>
               <h3>{{ outlet.name }}</h3>
               <p>{{ outlet.location }}</p>
-              <span class="outlet-distance">{{ outlet.distance }}</span>
+              <span class="outlet-distance">
+                <ion-icon name="location" aria-hidden="true"></ion-icon>
+                {{ outlet.distance }}
+              </span>
             </article>
           </div>
         </div>
@@ -81,7 +208,7 @@
           [class.active]="index === activeOutletSlide"
           [attr.aria-label]="'Show outlet slide ' + (index + 1)"
           [attr.aria-current]="index === activeOutletSlide ? 'true' : null"
-          (click)="setOutletSlide(index)"
+          (click)="setOutletSlide(index, outletCarousel)"
         ></button>
       </div>
     </section>
