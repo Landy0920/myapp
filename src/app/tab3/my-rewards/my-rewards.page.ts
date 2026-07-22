@@ -30,12 +30,12 @@ export class MyRewardsPage {
   }
 
   get rewardViewLabel(): string {
-    return this.rewardView === 'Claimed' ? 'Used' : this.rewardView;
+    return this.rewardView === 'Claimed' ? 'Redeemed' : 'Used';
   }
 
   get rewardViewCountLabel(): string {
     const count = this.visibleClaimedRewards.length;
-    return this.rewardView === 'Claimed' ? `${count} active` : `${count} redeemed`;
+    return this.rewardView === 'Claimed' ? `${count} redeemed` : `${count} used`;
   }
 
   get rewards(): MyReward[] {
@@ -50,19 +50,19 @@ export class MyRewardsPage {
 
   rewardActionLabel(reward: MyReward): string {
     if (reward.status === 'Claimed') {
-      return 'Used';
+      return 'Redeemed';
     }
 
     return this.canRedeem(reward) ? 'Redeem' : 'Need points';
   }
 
   rewardStatusLabel(reward: MyReward): string {
-    return reward.status === 'Claimed' ? 'Used' : reward.status;
+    return reward.status === 'Claimed' ? 'Redeemed' : 'Used';
   }
 
   redeemReward(reward: MyReward): void {
     if (this.rewardsService.redeemReward(reward)) {
-      this.rewardView = 'Redeemed';
+      this.rewardView = 'Claimed';
     }
   }
 

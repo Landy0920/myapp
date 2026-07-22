@@ -23,4 +23,16 @@ describe('Tab3Page', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('adds today check-in points once', () => {
+    component.checkIn();
+
+    expect(component.memberPoints).toBe(288);
+    expect(component.hasCheckedIn).toBeTrue();
+    expect(component.checkInDays[2].checked).toBeTrue();
+
+    component.checkIn();
+
+    expect(component.memberPoints).toBe(288);
+  });
 });

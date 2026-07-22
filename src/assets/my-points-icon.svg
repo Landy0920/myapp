@@ -1,0 +1,8 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MY Points">
+  <circle cx="32" cy="32" r="29" fill="#FFB11A"/>
+  <circle cx="32" cy="32" r="24" fill="#FFD86B"/>
+  <circle cx="25" cy="22" r="5" fill="#FFF4C7" opacity=".85"/>
+  <path d="M19 42V23h5.2l7.8 10.4L39.8 23H45v19h-5.7V31.9l-6 7.7h-2.6l-6-7.7V42H19Z" fill="#AE0A16"/>
+  <path d="M49 18h-4.5v-4.5h-5V18H35v5h4.5v4.5h5V23H49v-5Z" fill="#AE0A16"/>
+  <circle cx="32" cy="32" r="28" stroke="#FFF8D8" stroke-width="2"/>
+</svg>

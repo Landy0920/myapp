@@ -73,9 +73,9 @@
   justify-content: space-between;
   padding: 18px 16px;
   border-radius: 8px;
-  color: #fff;
-  background: linear-gradient(135deg, #c90c1a 0%, var(--brand-red) 58%, var(--deep-red) 100%);
-  box-shadow: 0 5px 14px rgba(57, 20, 24, 0.12);
+  color: var(--brand-red);
+  background: var(--panel);
+  box-shadow: none;
 }
 
 .points-card p,
@@ -101,8 +101,9 @@
 }
 
 .points-card span {
-  max-width: 108px;
-  color: #fff5c7;
+  max-width: none;
+  white-space: nowrap;
+  color: #7d161f;
   font-size: 10px;
   line-height: 1.25;
   font-weight: 900;
@@ -200,7 +201,7 @@
 }
 
 .reward-row.claimed {
-  border-color: rgba(36, 119, 199, 0.22);
+  border-color: rgba(22, 156, 101, 0.22);
 }
 
 .reward-row.redeemed {
@@ -270,11 +271,11 @@
 }
 
 .reward-row.claimed .reward-title span {
-  color: var(--blue);
+  color: var(--green);
 }
 
 .reward-row.redeemed .reward-title span {
-  color: var(--green);
+  color: var(--blue);
 }
 
 .reward-copy p {

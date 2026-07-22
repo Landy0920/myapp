@@ -81,10 +81,45 @@ export class Tab1Page {
   ];
 
   activeOutletSlide = 0;
+  activeRewardSlide = 0;
   activeNewsSlide = 0;
   newsItems = latestNews.slice(0, 2);
+  newDishes = [
+    {
+      name: 'Dong Po Pork Rice',
+      outlet: 'MY Rice House',
+      price: 'RM 12.90',
+      likes: 642,
+      image: '/assets/new-dishes-ad.jpg',
+    },
+    {
+      name: 'Salted Egg Chicken Rice',
+      outlet: 'MY Rice House',
+      price: 'RM 10.90',
+      likes: 518,
+      image: '/assets/dish-salted-egg-chicken-rice.jpg',
+    },
+    {
+      name: 'Sweet Sour Pork Rice',
+      outlet: 'MY Bistro',
+      price: 'RM 9.90',
+      likes: 436,
+      image: '/assets/dish-sweet-sour-pork-rice.jpg',
+    },
+    {
+      name: 'Hakka Pork Rice',
+      outlet: 'My Mixed Rice',
+      price: 'RM 11.90',
+      likes: 389,
+      image: '/assets/dish-hakka-pork-rice.jpg',
+    },
+  ];
   outletDragOffset = 0;
   isDraggingOutletSlider = false;
+  readonly memberCoins = 250;
+  readonly memberPoints = 280;
+  readonly nextRewardPoints = 300;
+  readonly rewardCyclePoints = 500;
 
   get outletSlides() {
     const sortedOutlets = [...this.outlets].sort((a, b) => a.distanceValue - b.distanceValue);
@@ -97,8 +132,28 @@ export class Tab1Page {
     return slides;
   }
 
-  setOutletSlide(index: number) {
+  get pointsUntilNextReward(): number {
+    const pointsPastCycleStart = this.memberPoints % this.rewardCyclePoints;
+    const pointsUntilReward = this.nextRewardPoints - pointsPastCycleStart;
+
+    return pointsUntilReward > 0 ? pointsUntilReward : 0;
+  }
+
+  get pointsProgressPercent(): number {
+    return Math.min(100, (this.memberPoints % this.rewardCyclePoints / this.rewardCyclePoints) * 100);
+  }
+
+  setOutletSlide(index: number, scroller?: HTMLElement) {
     this.activeOutletSlide = index;
+
+    if (!scroller) {
+      return;
+    }
+
+    scroller.scrollTo({
+      left: scroller.clientWidth * index,
+      behavior: 'smooth',
+    });
   }
 
   constructor(private router: Router) {}
@@ -175,11 +230,78 @@ export class Tab1Page {
     this.activeNewsSlide = Math.round(scroller.scrollLeft / slideWidth);
   }
 
+  onOutletScroll(scroller: HTMLElement) {
+    const slideWidth = scroller.clientWidth;
+
+    if (slideWidth === 0) {
+      return;
+    }
+
+    this.activeOutletSlide = Math.round(scroller.scrollLeft / slideWidth);
+  }
+
+  onRewardScroll(scroller: HTMLElement): void {
+    const slideWidth = this.getRewardSlideStep(scroller);
+
+    if (slideWidth === 0) {
+      return;
+    }
+
+    this.activeRewardSlide = Math.round(scroller.scrollLeft / slideWidth);
+  }
+
+  showNextRewardVoucher(scroller: HTMLElement): void {
+    const slideWidth = this.getRewardSlideStep(scroller);
+
+    if (slideWidth === 0) {
+      return;
+    }
+
+    const currentSlide = Math.round(scroller.scrollLeft / slideWidth);
+    const slideCount = scroller.children.length;
+    const nextSlide = (currentSlide + 1) % slideCount;
+
+    scroller.scrollTo({
+      left: slideWidth * nextSlide,
+      behavior: 'smooth',
+    });
+  }
+
+  showPreviousRewardVoucher(scroller: HTMLElement): void {
+    const slideWidth = this.getRewardSlideStep(scroller);
+
+    if (slideWidth === 0) {
+      return;
+    }
+
+    const currentSlide = Math.round(scroller.scrollLeft / slideWidth);
+    const slideCount = scroller.children.length;
+    const previousSlide = (currentSlide - 1 + slideCount) % slideCount;
+
+    scroller.scrollTo({
+      left: slideWidth * previousSlide,
+      behavior: 'smooth',
+    });
+  }
+
   setNewsSlide(index: number, scroller: HTMLElement) {
     this.activeNewsSlide = index;
     scroller.scrollTo({
       left: scroller.clientWidth * index,
       behavior: 'smooth',
     });
+  }
+
+  private getRewardSlideStep(scroller: HTMLElement): number {
+    const firstSlide = scroller.children.item(0) as HTMLElement | null;
+
+    if (!firstSlide) {
+      return 0;
+    }
+
+    const styles = window.getComputedStyle(scroller);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap || '0') || 0;
+
+    return firstSlide.offsetWidth + gap;
   }
 }

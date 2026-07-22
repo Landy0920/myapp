@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Free drink reward</title>
+  <desc id="desc">A chilled house drink with ice and citrus for a free drink voucher.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#e8fff7"/>
+      <stop offset="1" stop-color="#ffe5e8"/>
+    </linearGradient>
+    <linearGradient id="tea" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffcc65"/>
+      <stop offset=".58" stop-color="#df751d"/>
+      <stop offset="1" stop-color="#8e3c18"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="96" cy="82" r="92" fill="#ffffff" opacity=".45"/>
+  <circle cx="520" cy="290" r="130" fill="#ffb11a" opacity=".18"/>
+  <ellipse cx="322" cy="294" rx="158" ry="31" fill="#7e3a25" opacity=".16"/>
+  <path d="M238 82h174l-24 214H264L238 82Z" fill="url(#tea)"/>
+  <path d="M238 82h174l-24 214H264L238 82Z" fill="url(#glass)" stroke="#ffffff" stroke-opacity=".72" stroke-width="10"/>
+  <path d="M258 134h134l-17 142H275l-17-142Z" fill="#ffffff" opacity=".13"/>
+  <g fill="#ffffff" opacity=".78">
+    <rect x="280" y="128" width="46" height="38" rx="10" transform="rotate(-12 280 128)"/>
+    <rect x="338" y="151" width="44" height="36" rx="10" transform="rotate(15 338 151)"/>
+    <rect x="292" y="192" width="48" height="36" rx="10" transform="rotate(8 292 192)"/>
+  </g>
+  <path d="M420 53c-57 17-92 70-87 156" fill="none" stroke="#2f9d6a" stroke-linecap="round" stroke-width="12"/>
+  <path d="M391 74c32-15 64-9 91 20-34 13-66 6-91-20Z" fill="#39b879"/>
+  <circle cx="421" cy="153" r="45" fill="#ffd447"/>
+  <circle cx="421" cy="153" r="28" fill="#fff0a8"/>
+  <path d="M394 190c19 10 41 10 60 0" fill="none" stroke="#d68020" stroke-linecap="round" stroke-width="8"/>
+  <path d="M235 82c5 18 41 31 90 31s85-13 90-31c-5-18-41-31-90-31s-85 13-90 31Z" fill="#fff8ec"/>
+  <ellipse cx="325" cy="82" rx="74" ry="20" fill="#ca6b22"/>
+  <path d="M276 95c24 10 73 12 101 1" fill="none" stroke="#ffffff" stroke-linecap="round" stroke-width="7" opacity=".78"/>
+</svg>

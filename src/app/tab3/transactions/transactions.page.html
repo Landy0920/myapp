@@ -7,14 +7,82 @@
   </header>
 
   <main class="transactions-page" aria-label="All transactions">
-    <section class="transactions-summary">
-      <p>MY Points Activity</p>
-      <strong>{{ transactions.length }} records</strong>
+    <section class="transactions-filters" aria-label="Filter transactions">
+      <div class="category-filter" role="group" aria-label="Category">
+        <button
+          type="button"
+          *ngFor="let category of categories"
+          [class.active]="selectedCategory === category.value"
+          [attr.aria-pressed]="selectedCategory === category.value"
+          (click)="selectCategory(category.value)"
+        >
+          {{ category.label }}
+        </button>
+      </div>
+
+      <div class="date-filter">
+        <label>
+          <span>From</span>
+          <input
+            type="text"
+            readonly
+            inputmode="none"
+            [value]="formatDateLabel(startDate)"
+            placeholder="dd/mm/yyyy"
+            aria-label="Filter from date"
+            (click)="openDatePicker('start')"
+            (keydown.enter)="openDatePicker('start')"
+          />
+        </label>
+        <label>
+          <span>To</span>
+          <input
+            type="text"
+            readonly
+            inputmode="none"
+            [value]="formatDateLabel(endDate)"
+            placeholder="dd/mm/yyyy"
+            aria-label="Filter to date"
+            (click)="openDatePicker('end')"
+            (keydown.enter)="openDatePicker('end')"
+          />
+        </label>
+        <button type="button" aria-label="Clear date filter" (click)="clearDateFilter()" *ngIf="startDate || endDate">
+          Clear
+        </button>
+      </div>
     </section>
 
+    <ion-modal
+      cssClass="date-picker-modal"
+      [isOpen]="isDatePickerOpen"
+      (didDismiss)="closeDatePicker()"
+    >
+      <ng-template>
+        <section class="date-picker-sheet" aria-label="Choose filter date">
+          <header>
+            <h2>{{ activeDateField === 'start' ? 'From' : 'To' }}</h2>
+            <button type="button" aria-label="Close date picker" (click)="closeDatePicker()">
+              <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+            </button>
+          </header>
+          <ion-datetime
+            presentation="date"
+            [value]="activeDateValue"
+            [showDefaultButtons]="false"
+            (ionChange)="selectDate($event)"
+          ></ion-datetime>
+          <footer>
+            <button type="button" (click)="clearActiveDate()">Clear</button>
+            <button type="button" class="confirm" (click)="closeDatePicker()">Done</button>
+          </footer>
+        </section>
+      </ng-template>
+    </ion-modal>
+
     <section class="transactions-section" aria-label="Transaction records">
-      <div class="transaction-list">
-        <article class="transaction-item" *ngFor="let transaction of transactions">
+      <div class="transaction-list" *ngIf="filteredTransactions.length; else emptyTransactions">
+        <article class="transaction-item" *ngFor="let transaction of filteredTransactions">
           <div class="transaction-icon">
             <ion-icon [name]="transaction.icon" aria-hidden="true"></ion-icon>
           </div>
@@ -25,6 +93,10 @@
           <strong [class.spend]="transaction.direction === 'spend'">{{ transaction.amount }}</strong>
         </article>
       </div>
+
+      <ng-template #emptyTransactions>
+        <p class="transactions-empty">No point activity found.</p>
+      </ng-template>
     </section>
   </main>
 </ion-content>

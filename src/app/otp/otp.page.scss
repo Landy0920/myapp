@@ -163,6 +163,79 @@ input::placeholder {
   text-align: center;
 }
 
+.otp-transition {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.22) 0 76px, transparent 152px),
+    linear-gradient(145deg, #f11627 0%, var(--brand-red) 48%, var(--brand-red-dark) 100%);
+  animation: transitionReveal 240ms ease-out both;
+}
+
+.transition-glow {
+  position: absolute;
+  width: 240px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  filter: blur(8px);
+  transform: scale(0.7);
+  animation: glowPulse 2000ms ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.transition-logo {
+  position: relative;
+  width: min(42vw, 154px);
+  max-width: 68%;
+  height: auto;
+  filter: brightness(0) invert(1) drop-shadow(0 18px 30px rgba(80, 0, 8, 0.22));
+  animation: logoFloat 2000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes transitionReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes logoFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.86);
+  }
+  42% {
+    opacity: 1;
+    transform: translateY(0) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1);
+  }
+}
+
+@keyframes glowPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.68);
+  }
+  38% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
 button:focus-visible,
 input:focus-visible {
   outline: 2px solid rgba(215, 4, 25, 0.7);

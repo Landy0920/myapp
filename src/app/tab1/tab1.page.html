@@ -17,16 +17,16 @@
 
     <section class="balance-row" aria-label="Member balances">
       <article class="balance-card">
-        <span>MY Coins</span>
+        <span class="balance-label">MY Coins</span>
         <div class="balance-value">
-          <span class="reward-icon reward-icon-coins" aria-hidden="true"></span>
+          <span class="balance-icon balance-icon-coin" aria-hidden="true"></span>
           <strong class="balance-amount">{{ memberCoins | number }}</strong>
         </div>
       </article>
       <article class="balance-card">
-        <span>MY Points</span>
+        <span class="balance-label">MY Points</span>
         <div class="balance-value">
-          <span class="reward-icon reward-icon-points" aria-hidden="true"></span>
+          <span class="balance-icon balance-icon-point" aria-hidden="true"></span>
           <strong class="balance-amount">{{ memberPoints | number }}</strong>
         </div>
       </article>
@@ -34,38 +34,28 @@
 
     <nav class="quick-feature-row" aria-label="Member shortcuts">
       <button type="button" class="quick-feature" routerLink="/tabs/account/top-up">
-        <span class="quick-feature-icon wallet-feature" aria-hidden="true">
-          <span class="top-up-wallet-mark">
-            <span class="top-up-wallet-card"></span>
-            <span class="top-up-wallet-clasp"></span>
-          </span>
-          <span class="quick-feature-badge"></span>
+        <span class="quick-feature-icon" aria-hidden="true">
+          <ion-icon name="wallet-outline"></ion-icon>
         </span>
         <span>Top Up</span>
-        <small>Add credit easily</small>
       </button>
-      <button type="button" class="quick-feature" routerLink="/tabs/tab3">
-        <span class="quick-feature-icon calendar-feature" aria-hidden="true">
-          <ion-icon name="calendar"></ion-icon>
-          <ion-icon class="calendar-check" name="checkmark"></ion-icon>
+      <button type="button" class="quick-feature" routerLink="/tabs/tab3" [queryParams]="{ from: 'check-in' }">
+        <span class="quick-feature-icon" aria-hidden="true">
+          <ion-icon name="calendar-outline"></ion-icon>
         </span>
         <span>Check In</span>
-        <small>Daily check in for rewards</small>
       </button>
       <button type="button" class="quick-feature" routerLink="/tabs/tab3">
-        <span class="quick-feature-icon point-feature" aria-hidden="true">
-          <span>P</span>
+        <span class="quick-feature-icon" aria-hidden="true">
+          <ion-icon name="gift-outline"></ion-icon>
         </span>
-        <span>Earn Point</span>
-        <small>Complete tasks earn points</small>
+        <span>Rewards</span>
       </button>
       <button type="button" class="quick-feature" routerLink="/tabs/tab3/my-rewards">
-        <span class="quick-feature-icon voucher-feature" aria-hidden="true">
-          <ion-icon name="ticket"></ion-icon>
-          <strong>%</strong>
+        <span class="quick-feature-icon" aria-hidden="true">
+          <ion-icon name="ticket-outline"></ion-icon>
         </span>
         <span>Voucher</span>
-        <small>Redeem exclusive vouchers</small>
       </button>
     </nav>
 
@@ -165,7 +155,6 @@
         <h2>Our Outlets</h2>
         <button type="button" routerLink="/tabs/tab2" [queryParams]="{ section: 'outlets' }">
           See All
-          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
         </button>
       </div>
       <div
@@ -225,16 +214,24 @@
         (scroll)="onNewsScroll(newsCarousel)"
       >
         <div class="news-track">
-          <article class="news-card" *ngFor="let item of newsItems">
+          <article
+            class="news-card"
+            *ngFor="let item of newsItems"
+            tabindex="0"
+            role="button"
+            [routerLink]="['/tabs/latest-news', item.id]"
+            [attr.aria-label]="'View outlet information for ' + item.title"
+          >
             <div class="news-banner">
-              <span>{{ item.eyebrow }}</span>
-              <strong>{{ item.headline }}</strong>
-              <small>{{ item.label }}</small>
-            </div>
-            <div class="news-copy">
-              <h3>{{ item.title }}</h3>
-              <p>{{ item.status }}</p>
-              <time [attr.datetime]="item.datetime">{{ item.date }}</time>
+              <div class="news-banner-copy">
+                <span>{{ item.eyebrow }}</span>
+                <strong>{{ item.headline }}</strong>
+                <small>{{ item.label }}</small>
+                <em>Learn More</em>
+              </div>
+              <div class="news-food-frame" aria-hidden="true">
+                <img [src]="item.thumbnailImage" alt="" />
+              </div>
             </div>
           </article>
         </div>
@@ -256,27 +253,34 @@
         <h2>New Dishes</h2>
         <button type="button" routerLink="/tabs/tab2" [queryParams]="{ section: 'menu' }">See All</button>
       </div>
-      <article
-        class="dish-card"
-        tabindex="0"
-        role="button"
-        aria-label="View Dong Po Pork Rice menu item"
-        (click)="openNewDish()"
-        (keyup.enter)="openNewDish()"
-        (keyup.space)="openNewDish()"
-      >
-        <div class="dish-copy">
-          <span class="dish-badge">NEW</span>
-          <span class="dish-restaurant">MY Rice House</span>
-          <h3>Dong Po Pork Rice</h3>
-          <span class="dish-divider" aria-hidden="true"></span>
-          <p>Traditional braised pork belly with steamed rice</p>
-          <strong>RM 12.90</strong>
-        </div>
-        <div class="dish-plate" aria-hidden="true">
-          <img src="/assets/new-dishes-ad.jpg" alt="" />
-        </div>
-      </article>
+      <div class="dish-strip" aria-label="New dishes">
+        <article
+          class="dish-card"
+          *ngFor="let dish of newDishes"
+          tabindex="0"
+          role="button"
+          [attr.aria-label]="'View ' + dish.name + ' menu item'"
+          (click)="openNewDish()"
+          (keyup.enter)="openNewDish()"
+          (keyup.space)="openNewDish()"
+        >
+          <div class="dish-image-wrap">
+            <span class="dish-badge">NEW</span>
+            <img [src]="dish.image" [alt]="dish.name" />
+          </div>
+          <div class="dish-info">
+            <h3>{{ dish.name }}</h3>
+            <p>{{ dish.outlet }}</p>
+            <div class="dish-meta">
+              <span>{{ dish.price }}</span>
+              <strong>
+                <ion-icon name="heart-outline" aria-hidden="true"></ion-icon>
+                {{ dish.likes }}
+              </strong>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 </ion-content>

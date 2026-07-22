@@ -24,15 +24,15 @@
       <div class="reward-status-switch" aria-label="Reward status filter">
         <button
           type="button"
-          [class.active]="rewardView === 'Redeemed'"
-          (click)="rewardView = 'Redeemed'"
+          [class.active]="rewardView === 'Claimed'"
+          (click)="rewardView = 'Claimed'"
         >
           Redeemed
         </button>
         <button
           type="button"
-          [class.active]="rewardView === 'Claimed'"
-          (click)="rewardView = 'Claimed'"
+          [class.active]="rewardView === 'Redeemed'"
+          (click)="rewardView = 'Redeemed'"
         >
           Used
         </button>

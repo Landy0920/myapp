@@ -1,0 +1,43 @@
+<ion-content [fullscreen]="true" class="stamp-how-screen">
+  <main class="stamp-how-page" aria-label="Stamp collection program">
+    <header class="stamp-how-hero">
+      <button type="button" aria-label="Go back" (click)="goBack()">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <div class="stamp-badge" aria-hidden="true">
+        <ion-icon name="ribbon-outline"></ion-icon>
+      </div>
+      <p>Stamp Collection Program</p>
+      <h1>How It Works</h1>
+      <span>Visit, purchase, and collect stamps toward your next reward.</span>
+    </header>
+
+    <section class="stamp-summary" aria-label="Program summary">
+      <h2>Collect stamps after every eligible store purchase</h2>
+      <p>
+        After visiting the store and making a purchase, you will receive a stamp as part of the stamp collection program.
+      </p>
+    </section>
+
+    <section class="stamp-steps" aria-label="Stamp collection steps">
+      <article class="stamp-step-card" *ngFor="let step of steps; let index = index">
+        <div class="step-number">{{ index + 1 }}</div>
+        <div class="step-icon">
+          <ion-icon [name]="step.icon" aria-hidden="true"></ion-icon>
+        </div>
+        <div>
+          <h2>{{ step.title }}</h2>
+          <p>{{ step.description }}</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="stamp-note" aria-label="Reward progress">
+      <ion-icon name="gift-outline" aria-hidden="true"></ion-icon>
+      <div>
+        <h2>Keep collecting</h2>
+        <p>Your stamp progress is saved in the app, so each eligible purchase moves you closer to unlocking rewards.</p>
+      </div>
+    </section>
+  </main>
+</ion-content>

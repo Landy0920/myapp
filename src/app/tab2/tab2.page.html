@@ -24,11 +24,11 @@
         <div class="news-list-banner">
           <span>{{ item.eyebrow }}</span>
           <strong>{{ item.headline }}</strong>
-          <small>{{ item.kicker }}</small>
+          <small>{{ item.label }}</small>
         </div>
         <div class="news-list-copy">
           <h2>{{ item.title }}</h2>
-          <p>{{ item.summary }}</p>
+          <p>{{ item.status }}</p>
           <time [attr.datetime]="item.datetime">{{ item.date }}</time>
           <span class="news-card-action">Tap for outlet info</span>
         </div>
@@ -72,7 +72,7 @@
           aria-label="Filter by area"
           (click)="toggleAreaFilter()"
         >
-          <ion-icon name="funnel-outline" aria-hidden="true"></ion-icon>
+          <ion-icon src="/assets/filter-refined.svg" aria-hidden="true"></ion-icon>
         </button>
       </div>
 
@@ -260,10 +260,67 @@
     </div>
   </main>
 
-  <main class="outlet-detail-page" aria-label="Outlet details" *ngIf="selectedOutlet">
+  <main class="outlet-information-page" aria-label="Outlet information" *ngIf="selectedOutlet && isOutletInformationOpen">
+    <header class="outlet-information-header">
+      <button type="button" aria-label="Back to outlet details" (click)="closeOutletInformation()">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <h1>Outlet Information</h1>
+      <span aria-hidden="true"></span>
+    </header>
+
+    <section
+      class="outlet-information-hero"
+      aria-label="Outlet profile image"
+      [style.background-image]="getOutletInformationHeroBackground(selectedOutlet)"
+    ></section>
+
+    <section class="outlet-information-summary">
+      <p>{{ selectedOutlet.informationStatus || selectedOutlet.status }}</p>
+      <h2>{{ selectedOutlet.informationTitle || selectedOutlet.name }}</h2>
+      <time *ngIf="selectedOutlet.openingDate">{{ selectedOutlet.openingDate }}</time>
+      <p class="outlet-information-description">
+        {{ selectedOutlet.announcement || 'Visit this MY Rice House outlet for dine-in, takeaway, member deals, and daily favourites.' }}
+      </p>
+    </section>
+
+    <section class="outlet-information-list" aria-label="Outlet details">
+      <article>
+        <ion-icon name="location-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <span>Address</span>
+          <p>{{ selectedOutlet.informationAddress || selectedOutlet.address }}</p>
+        </div>
+      </article>
+      <article>
+        <ion-icon name="storefront-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <span>Outlet Spot</span>
+          <p>{{ selectedOutlet.outletSpot || selectedOutlet.area }}</p>
+        </div>
+      </article>
+      <article>
+        <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <span>Opening Hours</span>
+          <p>{{ selectedOutlet.openingDays || 'Monday to Friday' }}</p>
+          <small>{{ selectedOutlet.informationHours || selectedOutlet.hours }}</small>
+        </div>
+      </article>
+      <article>
+        <ion-icon name="call-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <span>Contact</span>
+          <p>{{ selectedOutlet.informationPhone || selectedOutlet.phone }}</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <main class="outlet-detail-page" aria-label="Outlet details" *ngIf="selectedOutlet && !isOutletInformationOpen">
     <section class="detail-hero">
       <div class="detail-toolbar">
-        <button type="button" aria-label="Back to outlets" (click)="closeOutlet()">
+        <button type="button" aria-label="Back to outlets" (click)="closeOutlet($event)">
           <ion-icon name="arrow-back-outline" aria-hidden="true"></ion-icon>
         </button>
         <div class="detail-title">
@@ -271,14 +328,22 @@
           <p>{{ selectedOutlet.address }}</p>
           <strong>{{ selectedOutlet.hours }}</strong>
         </div>
-        <button
-          type="button"
-          style="background: transparent; box-shadow: none;"
-          [attr.aria-label]="isOutletSaved(selectedOutlet) ? 'Unsave outlet' : 'Save outlet'"
-          (click)="toggleSavedOutlet(selectedOutlet, $event)"
-        >
-          <ion-icon [name]="isOutletSaved(selectedOutlet) ? 'heart' : 'heart-outline'" aria-hidden="true"></ion-icon>
-        </button>
+        <div class="detail-actions">
+          <button
+            type="button"
+            aria-label="View outlet information"
+            (click)="openOutletInformation()"
+          >
+            <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+          </button>
+          <button
+            type="button"
+            [attr.aria-label]="isOutletSaved(selectedOutlet) ? 'Unsave outlet' : 'Save outlet'"
+            (click)="toggleSavedOutlet(selectedOutlet, $event)"
+          >
+            <ion-icon [name]="isOutletSaved(selectedOutlet) ? 'heart' : 'heart-outline'" aria-hidden="true"></ion-icon>
+          </button>
+        </div>
       </div>
       <div class="hero-photo" [style.background-image]="selectedOutlet.image"></div>
     </section>
@@ -402,7 +467,9 @@
             <h2>Stamp &amp; Earn Rewards</h2>
             <p>Dine and collect stamps to get rewards!</p>
           </div>
-          <button type="button">How It Works <ion-icon name="chevron-forward-circle-outline" aria-hidden="true"></ion-icon></button>
+          <button type="button" routerLink="/tabs/tab2/stamp-how-it-works">
+            How It Works <ion-icon name="chevron-forward-circle-outline" aria-hidden="true"></ion-icon>
+          </button>
         </div>
 
         <div class="stamp-track" aria-label="3 of 6 stamps collected">

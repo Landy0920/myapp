@@ -22,17 +22,61 @@
         <span>{{ reward.pointsLabel }}</span>
         <h2>{{ reward.title }}</h2>
         <p>{{ reward.detail }}</p>
-        <div class="expiry-date" *ngIf="reward.expiryDate">
-          <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
-          <span>Expiry Date: {{ reward.expiryDate }}</span>
-        </div>
       </div>
+    </section>
 
-      <button class="claim-button" type="button" [disabled]="!canClaim" (click)="claimReward()">
-        {{ claimButtonLabel }}
-      </button>
+    <section class="claim-info" *ngIf="reward.description || reward.howToUse?.length || reward.terms?.length">
+      <article class="info-panel">
+        <div class="info-row" *ngIf="reward.expiryDate">
+          <div class="info-heading">
+            <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+            <h2>Expiry Date</h2>
+          </div>
+          <p>{{ reward.expiryDate }}</p>
+        </div>
+
+        <div class="info-divider" *ngIf="reward.expiryDate && (reward.description || reward.howToUse?.length || reward.terms?.length)"></div>
+
+        <div class="info-row" *ngIf="reward.description">
+          <div class="info-heading">
+            <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+            <h2>Reward Description</h2>
+          </div>
+          <p>{{ reward.description }}</p>
+        </div>
+
+        <div class="info-divider" *ngIf="reward.description && (reward.howToUse?.length || reward.terms?.length)"></div>
+
+        <div class="info-row" *ngIf="reward.howToUse?.length">
+          <div class="info-heading">
+            <ion-icon name="receipt-outline" aria-hidden="true"></ion-icon>
+            <h2>How to Use</h2>
+          </div>
+          <ol>
+            <li *ngFor="let step of reward.howToUse">{{ step }}</li>
+          </ol>
+        </div>
+
+        <div class="info-divider" *ngIf="reward.howToUse?.length && reward.terms?.length"></div>
+
+        <div class="info-row" *ngIf="reward.terms?.length">
+          <div class="info-heading">
+            <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
+            <h2>Terms &amp; Conditions</h2>
+          </div>
+          <ul>
+            <li *ngFor="let term of reward.terms">{{ term }}</li>
+          </ul>
+        </div>
+      </article>
     </section>
   </main>
+
+  <footer class="claim-footer" slot="fixed">
+    <button class="claim-button" type="button" [disabled]="!canClaim" (click)="claimReward()">
+      {{ claimButtonLabel }}
+    </button>
+  </footer>
 
   <div class="claim-modal-backdrop" *ngIf="showConfirm" (click)="cancelClaim()">
     <section class="claim-modal" role="dialog" aria-modal="true" aria-labelledby="claimConfirmTitle" (click)="$event.stopPropagation()">

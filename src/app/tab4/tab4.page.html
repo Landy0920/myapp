@@ -1,69 +1,49 @@
 <ion-content [fullscreen]="true" class="profile-screen">
   <main class="profile-page" [attr.aria-label]="'profile.title' | t">
     <header class="profile-header">
-      <button type="button" class="back-button" [attr.aria-label]="'common.back' | t">
-        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
-      </button>
       <h1>{{ 'profile.title' | t }}</h1>
     </header>
 
     <section class="member-hero" [attr.aria-label]="'profile.memberDetails' | t">
-      <div class="member-card">
-        <div class="premium-badge" aria-label="Premium member">
-          <ion-icon name="diamond" aria-hidden="true"></ion-icon>
-          <span>Premium</span>
+      <article class="member-card">
+        <div class="member-top">
+          <div class="member-avatar-wrap">
+            <div class="member-avatar">
+              <img [src]="profilePhotoUrl" alt="Profile photo">
+            </div>
+            <button type="button" class="avatar-camera" aria-label="Change profile photo" (click)="profilePhotoInput.click()">
+              <ion-icon name="camera-outline" aria-hidden="true"></ion-icon>
+            </button>
+            <input
+              #profilePhotoInput
+              type="file"
+              class="avatar-file-input"
+              accept="image/*"
+              aria-label="Choose profile photo"
+              (change)="changeProfilePhoto($event)"
+            >
+          </div>
+
+          <div class="member-copy">
+            <div class="member-name-row">
+              <h2>MY Member</h2>
+              <span class="vip-badge">VIP</span>
+            </div>
+            <p>ID: MY12345678</p>
+            <p>Since May 2024</p>
+          </div>
         </div>
 
-        <div class="card-chip" aria-hidden="true">
-          <span></span>
-          <span></span>
+        <div class="member-stat member-stat-coins">
+          <strong>250</strong>
+          <span>My Coins</span>
         </div>
 
-        <div class="card-number" aria-label="Member card number">4321 9876 5012 9900</div>
-
-        <div class="card-details">
-          <div class="card-holder">
-            <span>Member Name</span>
-            <strong>{{ 'profile.memberName' | t }}</strong>
-            <a href="tel:+60123456789">+60 12-345 6789</a>
-            <a href="mailto:member@email.com">member@email.com</a>
-          </div>
-          <div>
-            <span>Member ID</span>
-            <strong>MYM12345</strong>
-          </div>
-          <div>
-            <span>Valid Thru</span>
-            <strong>10/25</strong>
-          </div>
+        <div class="member-stat member-stat-points">
+          <strong>1,680</strong>
+          <span>My Points</span>
         </div>
-      </div>
-
-      <div class="member-actions" aria-label="Member wallet shortcuts">
-        <button type="button" class="member-action" (click)="openShortcut('top-up')">
-          <span class="action-icon top-up-action-icon" aria-hidden="true">
-            <span class="top-up-wallet-mark">
-              <span class="top-up-wallet-card"></span>
-              <span class="top-up-wallet-clasp"></span>
-            </span>
-            <span class="top-up-action-badge"></span>
-          </span>
-          <strong>Top Up</strong>
-          <small>Add balance</small>
-        </button>
-        <button type="button" class="member-action" (click)="openShortcut('points')">
-          <span class="action-icon point-mark" aria-hidden="true">P</span>
-          <strong>My Point</strong>
-          <small>1,250 Pts</small>
-        </button>
-        <button type="button" class="member-action" (click)="openShortcut('coins')">
-          <span class="action-icon" aria-hidden="true">
-            <ion-icon name="server-outline"></ion-icon>
-          </span>
-          <strong>My Coin</strong>
-          <small>320 Coins</small>
-        </button>
-      </div>
+      </article>
     </section>
 
     <section class="profile-card">

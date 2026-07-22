@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Free side dish reward</title>
+  <desc id="desc">A warm plate of dumplings and vegetables for a side dish voucher.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fff2d8"/>
+      <stop offset="1" stop-color="#ffd6cc"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#fffefe"/>
+      <stop offset="1" stop-color="#f3e3dc"/>
+    </linearGradient>
+    <linearGradient id="dumpling" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffe7ba"/>
+      <stop offset="1" stop-color="#e4a95f"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <circle cx="536" cy="72" r="84" fill="#fff9ec" opacity=".48"/>
+  <circle cx="98" cy="292" r="112" fill="#ffb11a" opacity=".15"/>
+  <ellipse cx="318" cy="246" rx="214" ry="58" fill="#8f2d1f" opacity=".14"/>
+  <ellipse cx="318" cy="220" rx="236" ry="86" fill="url(#plate)"/>
+  <ellipse cx="318" cy="207" rx="176" ry="52" fill="#fff8f0"/>
+  <path d="M157 212c34-30 80-40 126-31 46 8 88 7 129-12 36-16 72-17 101 1-32 36-77 53-132 52-79-2-138-5-224-10Z" fill="#2e8b57"/>
+  <path d="M170 205c31 8 62 7 92-4M299 210c32-8 63-20 92-37M418 193c29-6 55-6 78 1" fill="none" stroke="#d7f1cb" stroke-linecap="round" stroke-width="6" opacity=".8"/>
+  <g>
+    <path d="M196 184c31-42 95-37 116 9 6 14-1 30-18 36-28 10-71 8-96-4-17-8-13-27-2-41Z" fill="url(#dumpling)"/>
+    <path d="M330 174c36-34 94-18 103 31 3 16-7 29-25 32-30 4-72-6-94-22-15-11 2-30 16-41Z" fill="url(#dumpling)"/>
+    <path d="M251 225c36-34 94-18 103 31 3 16-8 29-26 32-29 4-71-6-93-22-15-11 2-30 16-41Z" fill="url(#dumpling)"/>
+  </g>
+  <g fill="none" stroke="#b66f38" stroke-linecap="round" stroke-width="7" opacity=".55">
+    <path d="M217 190c22 4 42 12 61 27"/>
+    <path d="M355 184c21 10 39 24 53 44"/>
+    <path d="M276 235c21 10 38 24 53 44"/>
+  </g>
+  <circle cx="450" cy="234" r="22" fill="#d91421"/>
+  <circle cx="463" cy="226" r="9" fill="#ffb11a"/>
+  <circle cx="179" cy="243" r="16" fill="#e50918"/>
+  <rect x="456" y="84" width="116" height="17" rx="8.5" fill="#7b3c24" transform="rotate(28 456 84)"/>
+  <rect x="430" y="113" width="150" height="17" rx="8.5" fill="#9e4c2b" transform="rotate(28 430 113)"/>
+</svg>

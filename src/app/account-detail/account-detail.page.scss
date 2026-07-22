@@ -330,105 +330,99 @@ input[readonly] {
 
 .support-stack {
   gap: 14px;
+  padding: 0 0 22px;
 }
 
-.support-card {
+.support-hero {
   position: relative;
   isolation: isolate;
+  min-height: 190px;
   display: grid;
-  gap: 12px;
+  align-content: start;
+  gap: 11px;
   overflow: hidden;
-  padding: 20px 18px 16px;
-  border: 1px solid rgba(103, 20, 27, 0.2);
-  border-radius: 14px;
+  margin: 0 2px;
+  padding: 18px 18px 16px;
+  border-radius: 13px;
   background:
-    linear-gradient(118deg, rgba(255, 204, 105, 0.14) 0 1px, transparent 1px 18px),
-    radial-gradient(circle at 92% 15%, rgba(255, 223, 168, 0.3) 0 34px, transparent 35px),
-    radial-gradient(circle at 84% 102%, rgba(188, 20, 31, 0.46) 0 78px, transparent 79px),
-    linear-gradient(145deg, #2b171a 0%, #4b1016 48%, #7d0711 100%);
+    radial-gradient(circle at 97% 46%, rgba(255, 255, 255, 0.16) 0 34px, transparent 35px),
+    radial-gradient(circle at 91% 46%, rgba(255, 255, 255, 0.12) 0 72px, transparent 73px),
+    linear-gradient(135deg, #ff4b5c 0%, #e7172c 44%, #ae0a16 100%);
   color: #fff;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 20px 42px rgba(92, 15, 23, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 18px 36px rgba(174, 10, 22, 0.23);
 }
 
-.support-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.support-card-top span {
-  color: #ffdadd;
-  font-size: 12px;
-  line-height: 1;
-  font-weight: 900;
-}
-
-.support-card-top small {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #fff6df;
-  font-size: 11px;
-  line-height: 1;
-  font-weight: 900;
-}
-
-.support-card-top small::before {
+.support-hero::before {
   content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #8ee6aa;
-  box-shadow: 0 0 0 4px rgba(142, 230, 170, 0.13);
+  position: absolute;
+  right: -18px;
+  top: 54px;
+  width: 90px;
+  height: 66px;
+  border-radius: 999px 0 0 999px;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.34) 0 4px, transparent 5px) 24px 29px / 16px 16px repeat-x,
+    rgba(255, 255, 255, 0.13);
+  z-index: -1;
 }
 
-.support-card > strong {
-  max-width: 10ch;
-  font-size: 32px;
-  line-height: 0.96;
+.support-hero-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.support-hero-icon ion-icon {
+  font-size: 24px;
+}
+
+.support-hero h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 23px;
+  line-height: 1.05;
   font-weight: 950;
   letter-spacing: 0;
-  text-wrap: balance;
-  font-variant-numeric: tabular-nums;
 }
 
-.support-card p {
-  max-width: 28ch;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 13px;
-  line-height: 1.45;
-  font-weight: 750;
-}
-
-.support-meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 2px;
-}
-
-.support-meta span {
-  min-height: 38px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 10px;
-  border: 1px solid rgba(255, 232, 216, 0.16);
-  border-radius: 10px;
-  color: rgba(255, 255, 255, 0.86);
-  background: rgba(255, 255, 255, 0.08);
-  font-size: 10px;
-  line-height: 1.15;
+.support-hero p {
+  max-width: 29ch;
+  margin: 3px 0 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  line-height: 1.25;
   font-weight: 850;
 }
 
-.support-meta ion-icon {
-  flex: 0 0 auto;
-  color: #ffd9a3;
+.support-hero-button {
+  width: max-content;
+  min-width: 136px;
+  min-height: 43px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 2px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--brand-red);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 950;
+  box-shadow: 0 12px 24px rgba(95, 5, 14, 0.16);
+}
+
+.support-hero-button ion-icon {
   font-size: 16px;
 }
 
@@ -453,107 +447,152 @@ input[readonly] {
   margin-top: 2px;
 }
 
-.support-contact-grid {
+.support-channel-panel {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 9px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
-.support-action,
-.support-faq-action {
-  width: 100%;
-  border: 1px solid rgba(174, 10, 22, 0.1);
-  border-radius: 12px;
+.support-section-heading {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 0 3px 2px;
+  min-width: 0;
+}
+
+.support-heading-icon {
+  display: grid;
+  place-items: center;
+  color: var(--brand-red);
+}
+
+.support-heading-icon ion-icon {
+  font-size: 16px;
+}
+
+.support-section-heading h2 {
+  margin: 0;
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.9);
-  text-align: left;
-  text-decoration: none;
-  font: inherit;
-  box-shadow: 0 12px 28px rgba(70, 25, 29, 0.07);
-  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 950;
+}
+
+.support-section-heading span {
+  display: block;
+  margin-top: 3px;
+  color: #9b8f92;
+  font-size: 9px;
+  line-height: 1.05;
+  font-weight: 900;
 }
 
 .support-action {
-  min-height: 126px;
+  width: 100%;
+  min-height: 64px;
   display: grid;
-  grid-template-rows: 44px minmax(0, 1fr) 20px;
-  gap: 10px;
-  padding: 13px;
-}
-
-.support-faq-action {
-  min-height: 74px;
-  display: grid;
-  grid-template-columns: 46px minmax(0, 1fr) 22px;
+  grid-template-columns: 42px minmax(0, 1fr) 34px;
   align-items: center;
-  gap: 12px;
-  padding: 13px 14px 13px 12px;
+  gap: 10px;
+  padding: 10px 2px 10px 11px;
+  border: 1px solid rgba(174, 10, 22, 0.06);
+  border-radius: 11px;
+  color: var(--ink);
+  background: #fff;
+  text-align: left;
+  text-decoration: none;
+  font: inherit;
+  box-shadow: 0 10px 24px rgba(42, 17, 20, 0.08);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
 }
 
-.support-action > span:not(.action-icon),
-.support-faq-action > span:not(.action-icon) {
+.support-chat-action {
+  background: #fff;
+}
+
+.support-action > span:not(.action-icon) {
   min-width: 0;
   display: grid;
-  gap: 4px;
+  gap: 3px;
 }
 
-.support-action strong,
-.support-faq-action strong {
+.support-action strong {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
   color: var(--ink);
-  font-size: 15px;
+  font-size: 12px;
   line-height: 1.1;
   font-weight: 950;
 }
 
-.support-action small,
-.support-faq-action small {
+.support-action em {
+  color: #38c172;
+  font-size: 8px;
+  line-height: 1;
+  font-style: normal;
+  font-weight: 950;
+  white-space: nowrap;
+}
+
+.support-action small {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 9px;
   line-height: 1.25;
-  font-weight: 750;
+  font-weight: 900;
   text-wrap: pretty;
 }
 
-.support-action .action-icon,
-.support-faq-action .action-icon {
-  width: 44px;
-  height: 44px;
+.support-action .action-icon {
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
-  background:
-    radial-gradient(circle at 30% 18%, rgba(255, 255, 255, 0.85), transparent 22%),
-    var(--soft-red);
+  border-radius: 8px;
+  background: #fff1f3;
   color: var(--brand-red);
 }
 
-.support-action .action-icon ion-icon,
-.support-faq-action .action-icon ion-icon {
+.support-action .action-icon.call {
+  background: #effff4;
+  color: #53d97e;
+}
+
+.support-action .action-icon.mail {
+  background: #f1f8ff;
+  color: #75baf0;
+}
+
+.support-action .action-icon ion-icon {
   justify-self: center;
   color: currentColor;
-  font-size: 21px;
+  font-size: 16px;
 }
 
 .support-action > ion-icon {
-  justify-self: end;
-  align-self: end;
+  display: grid;
+  place-items: center;
+  justify-self: stretch;
+  width: 34px;
+  height: 42px;
+  border-radius: 999px;
+  background: #fff0f2;
   color: var(--brand-red);
-  font-size: 20px;
-}
-
-.support-faq-action > ion-icon {
-  justify-self: end;
-  color: var(--brand-red);
-  font-size: 20px;
+  font-size: 22px;
 }
 
 .support-action:active,
-.support-faq-action:active {
+.support-hero-button:active {
   transform: scale(0.985);
 }
 
 .support-action:focus-visible,
-.support-faq-action:focus-visible {
+.support-hero-button:focus-visible {
   outline: 3px solid rgba(174, 10, 22, 0.2);
   outline-offset: 2px;
 }
@@ -576,6 +615,13 @@ input[readonly] {
   .coin-action:hover {
     border-color: rgba(174, 10, 22, 0.24);
     box-shadow: 0 14px 28px rgba(70, 25, 29, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .support-action:hover {
+    border-color: rgba(174, 10, 22, 0.22);
+    background: #fff7f8;
+    box-shadow: 0 14px 26px rgba(70, 25, 29, 0.08);
     transform: translateY(-1px);
   }
 }
@@ -966,24 +1012,14 @@ input[readonly] {
 }
 
 .coin-wallet-mark {
-  width: 74px;
-  height: 74px;
+  width: 104px;
+  height: 104px;
   display: grid;
   place-items: center;
   margin-top: 22px;
   border: 0;
-  border-radius: 18px;
-  color: #fff4c9;
-  background:
-    radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.56), transparent 18%),
-    linear-gradient(145deg, #ffca4d 0%, #e69710 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 14px 22px rgba(0, 0, 0, 0.18);
-}
-
-.coin-wallet-mark ion-icon {
-  font-size: 34px;
+  border-radius: 0;
+  background: url("/assets/coin-icon-cropped-transparent.png") center / contain no-repeat;
   filter: drop-shadow(0 2px 2px rgba(92, 48, 0, 0.25));
 }
 
@@ -1252,23 +1288,13 @@ input[readonly] {
 }
 
 .points-medal {
-  width: 66px;
-  height: 66px;
+  width: 104px;
+  height: 104px;
   display: grid;
   place-items: center;
   margin-top: 22px;
-  border-radius: 18px;
-  color: #fff4c9;
-  background:
-    radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.56), transparent 18%),
-    linear-gradient(145deg, #ffca4d 0%, #e69710 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    0 14px 22px rgba(0, 0, 0, 0.18);
-}
-
-.points-medal ion-icon {
-  font-size: 31px;
+  border-radius: 0;
+  background: url("/assets/point.png") center / contain no-repeat;
   filter: drop-shadow(0 2px 2px rgba(92, 48, 0, 0.25));
 }
 

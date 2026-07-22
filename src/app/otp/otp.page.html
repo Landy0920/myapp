@@ -20,11 +20,16 @@
           />
         </div>
 
-        <button class="verify-button" type="submit">Verify OTP</button>
+        <button class="verify-button" type="submit" [disabled]="showSuccessTransition">Verify OTP</button>
       </form>
 
       <p class="resend-text">Didn't receive it? <button type="button">Resend Code</button></p>
       <p class="mock-success" *ngIf="verified">OTP screen ready. Backend verification can be connected later.</p>
+    </section>
+
+    <section class="otp-transition" *ngIf="showSuccessTransition" aria-label="Verification successful">
+      <div class="transition-glow" aria-hidden="true"></div>
+      <img class="transition-logo" src="assets/myapplogo.png" alt="MY" />
     </section>
   </main>
 </ion-content>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="440" viewBox="0 0 760 440" role="img" aria-labelledby="title desc">
+  <title id="title">Reward points progress card</title>
+  <desc id="desc">A clear loyalty points card showing 280 points, 20 points left until a 300 point RM10 Meal Voucher reward.</desc>
+  <defs>
+    <filter id="shadow" x="-12%" y="-18%" width="124%" height="136%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#7f1d1d" flood-opacity="0.12"/>
+    </filter>
+    <linearGradient id="red" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#ff4b5f"/>
+      <stop offset="1" stop-color="#e60023"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="760" height="440" fill="#fff5f5"/>
+  <rect x="28" y="22" width="704" height="396" rx="22" fill="#ffffff" filter="url(#shadow)"/>
+  <rect x="29" y="23" width="702" height="394" rx="21" fill="none" stroke="#ffe0e0" stroke-width="2"/>
+
+  <text x="66" y="76" fill="#595f69" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700">MY Points</text>
+  <text x="66" y="136" fill="#e60023" font-family="Inter, Arial, sans-serif" font-size="62" font-weight="800">280</text>
+
+  <text x="482" y="104" fill="#e60023" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" text-anchor="end">20 pts</text>
+  <text x="490" y="104" fill="#6d7280" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600">until your next reward</text>
+
+  <line x1="135" y1="216" x2="625" y2="216" stroke="#e5e7eb" stroke-width="4" stroke-linecap="round"/>
+  <line x1="135" y1="216" x2="376" y2="216" stroke="#e60023" stroke-width="4" stroke-linecap="round"/>
+
+  <circle cx="135" cy="216" r="31" fill="#fff0f1" stroke="#ffc9d0" stroke-width="2"/>
+  <path d="M124 215.5l7.5 7.5 15-18" fill="none" stroke="#e60023" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="380" cy="216" r="44" fill="url(#red)"/>
+  <circle cx="380" cy="216" r="50" fill="none" stroke="#ffe0e4" stroke-width="8"/>
+  <path d="M362 211h36v31h-36z" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M380 211v31M362 222h36" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M379 211c-14-1-18-9-13-15 5-6 14 1 14 15zM381 211c14-1 18-9 13-15-5-6-14 1-14 15z" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="625" cy="216" r="31" fill="#ffffff" stroke="#e5e7eb" stroke-width="3"/>
+  <path d="M612 211h26v23h-26z" fill="none" stroke="#b8bec8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M625 211v23M612 219h26" fill="none" stroke="#b8bec8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M624 211c-9-.5-12-6-8.5-10 3.5-3.8 9 1 9 10zM626 211c9-.5 12-6 8.5-10-3.5-3.8-9 1-9 10z" fill="none" stroke="#b8bec8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="135" y="278" fill="#6d7280" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">0 pt</text>
+  <text x="380" y="278" fill="#e60023" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" text-anchor="middle">300 pts</text>
+  <text x="625" y="278" fill="#6d7280" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">500 pts</text>
+
+  <rect x="68" y="318" width="624" height="70" rx="16" fill="#fff3f4" stroke="#ffe0e4"/>
+  <g transform="translate(92 333) rotate(-18 22 22)">
+    <rect x="4" y="8" width="36" height="28" rx="4" fill="#e60023"/>
+    <circle cx="4" cy="22" r="5" fill="#fff3f4"/>
+    <circle cx="40" cy="22" r="5" fill="#fff3f4"/>
+    <path d="M18 13h10M15 22h16M18 31h10" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="150" y="346" fill="#6d7280" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Next Reward (300 pts)</text>
+  <text x="150" y="372" fill="#171923" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">RM10 Meal Voucher</text>
+  <rect x="563" y="339" width="94" height="40" rx="20" fill="url(#red)"/>
+  <text x="610" y="365" fill="#ffffff" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="800" text-anchor="middle">20 pts left</text>
+</svg>

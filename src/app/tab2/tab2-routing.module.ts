@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { Tab2Page } from './tab2.page';
 import { FoodDetailPage } from './food-detail/food-detail.page';
+import { StampHowItWorksPage } from './stamp-how-it-works/stamp-how-it-works.page';
 
 const routes: Routes = [
   {
@@ -11,6 +12,10 @@ const routes: Routes = [
   {
     path: 'item',
     component: FoodDetailPage,
+  },
+  {
+    path: 'stamp-how-it-works',
+    component: StampHowItWorksPage,
   }
 ];
 

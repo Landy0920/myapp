@@ -1,0 +1,212 @@
+:host {
+  --brand-red: #c70618;
+  --dark-red: #920512;
+  --ink: #21191b;
+  --muted: #776d70;
+  --line: #f0e1e4;
+}
+
+.stamp-how-screen {
+  --background: #fff7f8;
+  color: var(--ink);
+}
+
+.stamp-how-page {
+  min-height: 100%;
+  padding-bottom: 30px;
+  background: linear-gradient(180deg, #fff7f8 0%, #ffffff 46%);
+}
+
+.stamp-how-hero {
+  min-height: 246px;
+  position: relative;
+  padding: max(16px, env(safe-area-inset-top)) 26px 28px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, var(--dark-red), var(--brand-red));
+}
+
+.stamp-how-hero button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  font: inherit;
+}
+
+.stamp-how-hero button ion-icon {
+  font-size: 24px;
+}
+
+.stamp-badge {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin-top: 31px;
+  border-radius: 50%;
+  color: var(--brand-red);
+  background: #fff;
+  box-shadow: 0 18px 38px rgba(73, 2, 9, 0.2);
+}
+
+.stamp-badge ion-icon {
+  font-size: 30px;
+}
+
+.stamp-how-hero p,
+.stamp-how-hero h1,
+.stamp-how-hero span,
+.stamp-summary h2,
+.stamp-summary p,
+.stamp-step-card h2,
+.stamp-step-card p,
+.stamp-note h2,
+.stamp-note p {
+  margin: 0;
+}
+
+.stamp-how-hero p {
+  margin-top: 20px;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.stamp-how-hero h1 {
+  margin-top: 8px;
+  font-size: 34px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.stamp-how-hero span {
+  display: block;
+  max-width: 270px;
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 700;
+}
+
+.stamp-summary,
+.stamp-note {
+  margin: 18px 18px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(117, 25, 33, 0.08);
+}
+
+.stamp-summary h2,
+.stamp-note h2 {
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 900;
+}
+
+.stamp-summary p,
+.stamp-note p,
+.stamp-step-card p {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 700;
+}
+
+.stamp-steps {
+  position: relative;
+  display: grid;
+  gap: 0;
+  margin: 16px 18px 0;
+}
+
+.stamp-step-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 44px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 4px 0 22px;
+}
+
+.stamp-step-card:last-child {
+  padding-bottom: 4px;
+}
+
+.step-number {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffd6db;
+  border-radius: 50%;
+  color: var(--brand-red);
+  background: #fff;
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.step-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--brand-red);
+  background: #fff0f2;
+}
+
+.stamp-step-card > div:last-child {
+  min-height: 76px;
+  padding: 12px 14px;
+  border-left: 3px solid #f4b7bf;
+  border-radius: 0 8px 8px 0;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(117, 25, 33, 0.07);
+}
+
+.step-icon ion-icon {
+  font-size: 24px;
+}
+
+.stamp-step-card h2 {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.15;
+  font-weight: 900;
+}
+
+.stamp-note {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  background: #241719;
+}
+
+.stamp-note ion-icon {
+  color: #fff;
+  font-size: 30px;
+}
+
+.stamp-note h2 {
+  color: #fff;
+}
+
+.stamp-note p {
+  color: rgba(255, 255, 255, 0.74);
+}

@@ -1,43 +1,60 @@
 <ion-content [fullscreen]="true" class="rewards-screen">
-  <header class="reward-appbar">
-    <button type="button" aria-label="Go back">
-      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
-    </button>
-    <h1>My Membership</h1>
-  </header>
-
   <main class="rewards-page" aria-label="Rewards">
-    <section class="member-summary" aria-label="Member summary">
+    <section class="member-summary member-hero" aria-label="Member summary">
+      <header class="reward-appbar">
+        <button *ngIf="showBackButton; else rewardAppbarSpacer" type="button" aria-label="Go back" routerLink="/tabs/tab1">
+          <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+        </button>
+        <ng-template #rewardAppbarSpacer>
+          <span aria-hidden="true"></span>
+        </ng-template>
+        <h1>My Membership</h1>
+        <span aria-hidden="true"></span>
+      </header>
+
       <div class="member-card">
         <div class="member-card-top">
-          <span class="member-tier-badge" aria-hidden="true">
-            <ion-icon name="diamond"></ion-icon>
-          </span>
-          <div class="member-tier-copy">
-            <p>MY Member</p>
-            <span class="member-id-pill">Member ID: MY12345678</span>
-            <span class="member-store-row">
-              <ion-icon name="fast-food" aria-hidden="true"></ion-icon>
-              Member Since May 2024
+          <button type="button" class="member-tier-badge member-profile-badge" routerLink="/tabs/my-qr" aria-label="Open member profile">
+            <span class="member-avatar-face" aria-hidden="true">
+              <span></span>
             </span>
+          </button>
+          <div class="member-tier-copy">
+            <p>MY Member <span class="member-vip-pill">VIP</span></p>
+            <span class="member-id-pill">ID: MY12345678</span>
+            <span class="member-store-row">Since May 2024</span>
           </div>
+          <button type="button" class="member-row-qr-button" routerLink="/tabs/my-qr" aria-label="Open member QR">
+            <span class="qr-corner-icon" aria-hidden="true">
+              <span class="qr-box qr-box-top-left"></span>
+              <span class="qr-box qr-box-top-right"></span>
+              <span class="qr-box qr-box-bottom-left"></span>
+              <span class="qr-dot qr-dot-mid-left"></span>
+              <span class="qr-dot qr-dot-mid-right"></span>
+              <span class="qr-dot qr-dot-bottom-mid"></span>
+              <span class="qr-dot qr-dot-bottom-right"></span>
+            </span>
+          </button>
         </div>
 
         <div class="metric-grid" aria-label="Member balances">
-          <button
-            class="metric-card"
-            type="button"
-            *ngFor="let metric of memberMetrics"
-            [routerLink]="metric.route"
-            [attr.aria-label]="'Open ' + metric.label"
-          >
-            <span>{{ metric.label }}</span>
+          <article class="metric-card metric-card-coins">
+            <span class="metric-label">MY Coins</span>
             <div class="metric-value">
-              <span class="coin-mark" *ngIf="metric.icon === 'coin'" aria-hidden="true">S</span>
-              <span class="star-mark" *ngIf="metric.icon === 'star'" aria-hidden="true">
-                <ion-icon name="star"></ion-icon>
-              </span>
-              <strong>{{ metric.value }}</strong>
+              <img class="metric-icon" src="assets/coin-icon-cropped-transparent.png" alt="" aria-hidden="true" />
+              <strong>250</strong>
+            </div>
+          </article>
+          <button
+            class="metric-card metric-card-points"
+            type="button"
+            routerLink="/tabs/tab3/my-rewards"
+            [attr.aria-label]="'Open ' + memberMetrics[1].label"
+          >
+            <span class="metric-label">{{ memberMetrics[1].label }}</span>
+            <div class="metric-value">
+              <img class="metric-icon metric-icon-points" src="assets/my-points-star.svg" alt="" aria-hidden="true" />
+              <strong>{{ memberMetrics[1].value }}</strong>
             </div>
           </button>
         </div>
@@ -45,156 +62,135 @@
         <div class="member-action-row" aria-label="Member actions">
           <button class="inline-rewards-button" type="button" routerLink="/tabs/tab3/my-rewards">
             <ion-icon name="gift-outline" aria-hidden="true"></ion-icon>
-            <span>View Rewards</span>
-            <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+            <span>Rewards</span>
           </button>
           <button class="inline-rewards-button" type="button" routerLink="/tabs/tab3/transactions">
             <ion-icon name="receipt-outline" aria-hidden="true"></ion-icon>
-            <span>Recent Transactions</span>
-            <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+            <span>Transactions</span>
           </button>
         </div>
       </div>
     </section>
 
-    <section class="points-progress-card" aria-label="Points progress">
-      <div class="points-progress-top">
-        <div class="points-total">
-          <span>MY Points</span>
-          <strong>{{ memberPoints | number }}</strong>
-          <small>Keep going! You're almost there.</small>
+    <section class="daily-panels" aria-label="Points progress and daily check in">
+      <section class="points-progress-card" aria-label="Points progress">
+        <div class="points-card-decor" aria-hidden="true">
+          <span class="points-decor points-decor-star points-decor-star-left"></span>
+          <span class="points-decor points-decor-star points-decor-star-right"></span>
+          <span class="points-decor points-decor-dot points-decor-dot-gold"></span>
+          <span class="points-decor points-decor-dot points-decor-dot-red"></span>
+          <span class="points-decor points-decor-dot points-decor-dot-blue"></span>
         </div>
-        <div class="points-next-copy">
-          <strong>{{ pointsUntilNextReward | number }} pts</strong>
-          <span>until your next reward!</span>
+        <h2 class="points-card-title">Collect Points, Get Rewards!</h2>
+        <div class="points-progress-topline">
+          <div class="points-total">
+            <span>MY Points</span>
+            <div class="points-total-value">
+              <strong>{{ memberPoints | number }}</strong>
+              <img src="assets/my-points-star.svg" alt="" aria-hidden="true" />
+            </div>
+            <small><b>{{ pointsUntilNextReward | number }} pts</b> to next reward!</small>
+          </div>
         </div>
-        <div class="gift-badge" aria-hidden="true">
-          <img src="/assets/gift.png" alt="" />
-        </div>
-      </div>
 
-      <div class="progress-meter" aria-hidden="true">
-        <span [style.width.%]="pointsProgressPercent">
-          <ion-icon class="progress-gift-icon" name="gift-outline"></ion-icon>
-        </span>
-      </div>
-      <div class="progress-labels" aria-label="Reward milestone from 0 to 500 points">
-        <span>0 point</span>
-        <span>300 point</span>
-        <span>500 point</span>
-      </div>
-      <div class="reward-carousel-wrap">
-        <button
-          class="reward-nav-arrow reward-nav-arrow-back"
-          type="button"
-          aria-label="Show previous reward voucher"
-          [class.visible]="activeRewardSlide > 0"
-          (click)="showPreviousRewardVoucher(rewardCarousel)"
-        >
-          <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
-        </button>
-        <div
-          #rewardCarousel
-          class="reward-carousel"
-          aria-label="Reward vouchers"
-          (scroll)="onRewardScroll(rewardCarousel)"
-        >
-          <button
-            class="next-reward-row"
-            type="button"
-            routerLink="/tabs/tab3/claim/voucher-10"
-            aria-label="Open next reward, RM10 meal voucher"
-          >
-            <span class="reward-ticket" aria-hidden="true">
-              <ion-icon name="ticket"></ion-icon>
-            </span>
-            <span class="next-reward-copy">
-              <small>Next Reward (300 pts)</small>
-              <strong>RM10 Meal Voucher</strong>
-            </span>
-            <span class="claim-button-copy" aria-hidden="true">
-              <strong>Locked</strong>
-              <small>{{ pointsUntilNextReward | number }}pts left</small>
-            </span>
-          </button>
+        <div class="milestone-track" aria-label="Reward milestone from 0 to 500 points">
+          <span class="milestone-line milestone-line-earned"></span>
+          <span class="milestone-line milestone-line-locked"></span>
 
-          <button
-            class="next-reward-row"
-            type="button"
-            routerLink="/tabs/tab3/claim/voucher-20"
-            aria-label="Open 500 point reward, RM20 meal voucher"
-          >
-            <span class="reward-ticket" aria-hidden="true">
-              <ion-icon name="ticket"></ion-icon>
+          <div class="milestone-step milestone-step-done">
+            <span class="milestone-dot">
+              <ion-icon name="checkmark" aria-hidden="true"></ion-icon>
             </span>
-            <span class="next-reward-copy">
-              <small>Reward (500 pts)</small>
-              <strong>RM20 Meal Voucher</strong>
-            </span>
-            <span class="claim-button-copy" aria-hidden="true">
-              <strong>Locked</strong>
-              <small>{{ rewardCyclePoints - memberPoints | number }}pts left</small>
-            </span>
-          </button>
-        </div>
-        <button
-          class="reward-nav-arrow reward-nav-arrow-next"
-          type="button"
-          aria-label="Show next reward voucher"
-          (click)="showNextRewardVoucher(rewardCarousel)"
-        >
-          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
-        </button>
-      </div>
-    </section>
+            <small>0 pt</small>
+          </div>
 
-    <section
-      class="check-in-card"
-      [class.is-celebrating]="showCheckInSuccess"
-      aria-label="Daily check in"
-    >
-      <div class="check-in-header">
-        <div class="check-in-copy">
-          <h2>Daily Check-In</h2>
-          <p>Check in daily to earn more points!</p>
+          <div class="milestone-step milestone-step-current">
+            <span class="milestone-dot">
+              <ion-icon name="gift-outline" aria-hidden="true"></ion-icon>
+            </span>
+            <small>{{ nextRewardPoints | number }} pts</small>
+          </div>
+
+          <div class="milestone-step milestone-step-locked">
+            <span class="milestone-dot">
+              <ion-icon name="gift-outline" aria-hidden="true"></ion-icon>
+            </span>
+            <small>{{ rewardCyclePoints | number }} pts</small>
+          </div>
         </div>
 
         <button
+          class="next-reward-card"
           type="button"
-          class="check-in-button"
-          [class.is-checked]="hasCheckedIn"
-          (click)="checkIn()"
+          routerLink="/tabs/tab3/claim/voucher-10"
+          aria-label="Open next reward, RM10 meal voucher"
         >
-          <ion-icon [name]="hasCheckedIn ? 'checkmark-circle' : 'calendar-clear-outline'" aria-hidden="true"></ion-icon>
-          <span>{{ hasCheckedIn ? 'Done' : 'Check In' }}</span>
-        </button>
-      </div>
-
-      <div class="check-in-success" *ngIf="showCheckInSuccess" role="status" aria-live="polite">
-        <span class="success-icon" aria-hidden="true">
-          <ion-icon name="checkmark"></ion-icon>
-        </span>
-        <span class="success-copy">
-          <strong>Check in successfully</strong>
-          <small>+8 coins claimed</small>
-        </span>
-      </div>
-
-      <div class="check-in-streak" aria-label="Weekly check in progress">
-        <span
-          class="streak-day"
-          *ngFor="let day of checkInDays"
-          [class.is-active]="day.checked"
-          [class.is-today]="day.today"
-          [class.is-locked]="!day.checked && !day.today"
-        >
-          <small>{{ day.label }}</small>
-          <span class="streak-reward">{{ day.reward }}</span>
-          <span class="streak-status" aria-hidden="true">
-            <ion-icon [name]="day.checked ? 'checkmark' : day.today ? 'ellipse' : 'lock-closed'"></ion-icon>
+          <span class="next-reward-ticket" aria-hidden="true">
+            <small>NEXT</small>
+            <strong>REWARD</strong>
           </span>
-        </span>
-      </div>
+          <span class="next-reward-copy">
+            <strong>RM10 Meal Voucher</strong>
+            <small>Reach <b>{{ nextRewardPoints | number }} pts</b> to unlock</small>
+          </span>
+          <span class="next-reward-left">
+            {{ pointsUntilNextReward | number }} pts left
+            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+          </span>
+        </button>
+      </section>
+
+      <section
+        class="check-in-card"
+        [class.is-celebrating]="showCheckInSuccess"
+        aria-label="Daily check in"
+      >
+        <div class="check-in-header">
+          <div class="check-in-copy">
+            <h2>Daily Check-In</h2>
+            <p>Check in daily to earn more points!</p>
+          </div>
+
+          <button
+            type="button"
+            class="check-in-button"
+            [class.is-checked]="hasCheckedIn"
+            (click)="checkIn()"
+          >
+            <ion-icon [name]="hasCheckedIn ? 'checkmark-circle' : 'calendar-clear-outline'" aria-hidden="true"></ion-icon>
+            <span>{{ hasCheckedIn ? 'Done' : 'Check In' }}</span>
+          </button>
+        </div>
+
+        <div class="check-in-success" *ngIf="showCheckInSuccess" role="status" aria-live="polite">
+          <span class="success-icon" aria-hidden="true">
+            <ion-icon name="checkmark"></ion-icon>
+          </span>
+          <span class="success-copy">
+            <strong>Check in successfully</strong>
+            <small>+8 points claimed</small>
+          </span>
+        </div>
+
+        <div class="check-in-streak" aria-label="Weekly check in progress">
+          <span
+            class="streak-day"
+            *ngFor="let day of checkInDays"
+            [class.is-active]="day.checked"
+            [class.is-today]="day.today"
+            [class.is-today-checked]="day.today && day.checked"
+            [class.is-pulsing]="day.today && day.checked && todayCheckPulse"
+            [class.is-locked]="!day.checked && !day.today"
+          >
+            <small>{{ day.label }}</small>
+            <span class="streak-reward">{{ day.reward }}</span>
+            <span class="streak-status" aria-hidden="true">
+              <ion-icon [name]="day.checked ? 'checkmark' : day.today ? 'ellipse' : 'lock-closed'"></ion-icon>
+              <span *ngIf="day.today && !day.checked" class="today-label">Today</span>
+            </span>
+          </span>
+        </div>
+      </section>
     </section>
 
     <section class="reward-section">

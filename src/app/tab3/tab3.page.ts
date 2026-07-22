@@ -1,4 +1,6 @@
 import { Component, OnDestroy } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 interface RewardItem {
   id: string;
@@ -34,9 +36,13 @@ export class Tab3Page implements OnDestroy {
   showAllRewards = false;
   hasCheckedIn = false;
   showCheckInSuccess = false;
+  todayCheckPulse = false;
+  showBackButton = false;
   activeRewardSlide = 0;
   private checkInSuccessTimer?: ReturnType<typeof setTimeout>;
-  readonly memberPoints = 280;
+  private todayCheckPulseTimer?: ReturnType<typeof setTimeout>;
+  private queryParamSubscription?: Subscription;
+  memberPoints = 280;
   readonly nextRewardPoints = 300;
   readonly rewardCyclePoints = 500;
 
@@ -79,7 +85,7 @@ export class Tab3Page implements OnDestroy {
       title: 'Free Side Dish',
       pointsLabel: '500 Points',
       kind: 'food',
-      image: 'assets/dish-sweet-sour-pork-rice.jpg',
+      image: 'assets/reward-side-dish.svg',
       points: 500,
     },
     {
@@ -95,7 +101,7 @@ export class Tab3Page implements OnDestroy {
       title: 'Free Drink',
       pointsLabel: '600 Points',
       kind: 'drink',
-      image: 'assets/new-outlet-banner-bg.png',
+      image: 'assets/reward-drink.svg',
       points: 600,
     },
     {
@@ -127,7 +133,7 @@ export class Tab3Page implements OnDestroy {
       title: 'Lunch Set Upgrade',
       pointsLabel: '800 Points',
       kind: 'set',
-      image: 'assets/dish-roasted-chicken-rice.jpg',
+      image: 'assets/dish-salted-egg-chicken-rice.jpg',
       points: 800,
     },
   ];
@@ -147,6 +153,12 @@ export class Tab3Page implements OnDestroy {
     return Math.min(100, (this.memberPoints % this.rewardCyclePoints / this.rewardCyclePoints) * 100);
   }
 
+  constructor(private route: ActivatedRoute) {
+    this.queryParamSubscription = this.route.queryParamMap.subscribe((params) => {
+      this.showBackButton = params.get('from') === 'check-in';
+    });
+  }
+
   toggleRewards(): void {
     this.showAllRewards = !this.showAllRewards;
   }
@@ -161,7 +173,19 @@ export class Tab3Page implements OnDestroy {
     const today = this.checkInDays.find((day) => day.today);
     if (today) {
       today.checked = true;
+      this.memberPoints += Number.parseInt(today.reward, 10) || 0;
     }
+
+    this.todayCheckPulse = true;
+
+    if (this.todayCheckPulseTimer) {
+      clearTimeout(this.todayCheckPulseTimer);
+    }
+
+    this.todayCheckPulseTimer = setTimeout(() => {
+      this.todayCheckPulse = false;
+      this.todayCheckPulseTimer = undefined;
+    }, 900);
 
     if (this.checkInSuccessTimer) {
       clearTimeout(this.checkInSuccessTimer);
@@ -220,6 +244,14 @@ export class Tab3Page implements OnDestroy {
   ngOnDestroy(): void {
     if (this.checkInSuccessTimer) {
       clearTimeout(this.checkInSuccessTimer);
+    }
+
+    if (this.todayCheckPulseTimer) {
+      clearTimeout(this.todayCheckPulseTimer);
+    }
+
+    if (this.queryParamSubscription) {
+      this.queryParamSubscription.unsubscribe();
     }
   }
 

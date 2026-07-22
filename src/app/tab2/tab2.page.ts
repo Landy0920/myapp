@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { latestNews } from '../latest-news/latest-news.data';
 
 @Component({
   selector: 'app-tab2',
@@ -15,6 +16,7 @@ export class Tab2Page implements OnInit {
   activePageSection: 'outlets' | 'news' = 'outlets';
   activeMapOutlet: any = null;
   activeOutletSection: 'info' | 'menu' | 'promotion' | 'reviews' = 'info';
+  isOutletInformationOpen = false;
   isMapView = false;
   isMapPopupOpen = false;
   isAreaFilterOpen = false;
@@ -208,28 +210,7 @@ export class Tab2Page implements OnInit {
     },
   ];
 
-  newsItems = [
-    {
-      eyebrow: 'MY RICE HOUSE',
-      headline: 'NEW OUTLET',
-      kicker: "WE'RE OPENING",
-      title: 'MY Rice House Setia City Mall',
-      summary: 'Now Open!',
-      date: '2 May 2025',
-      datetime: '2025-05-02',
-      outletName: 'MY Rice House',
-    },
-    {
-      eyebrow: 'MY RICE HOUSE',
-      headline: 'NEW OUTLET',
-      kicker: 'COMING SOON',
-      title: 'MY Rice House Mid Valley Megamall',
-      summary: 'Opening Soon!',
-      date: '15 Jun 2025',
-      datetime: '2025-06-15',
-      outletName: 'MY Wok',
-    },
-  ];
+  newsItems = latestNews.slice(0, 2);
 
   outlets = [
     {
@@ -239,6 +220,7 @@ export class Tab2Page implements OnInit {
       distance: '0.1 m',
       coordinates: { latitude: 3.1188, longitude: 101.6228 },
       hours: 'Open until 10:00 PM',
+      openingDays: 'Monday to Friday',
       status: 'Open now',
       phone: '+60 3-7728 1888',
       image: 'url("/assets/mixedricelogo.jpeg")',
@@ -251,12 +233,19 @@ export class Tab2Page implements OnInit {
       distance: '8.4 km',
       coordinates: { latitude: 3.1099, longitude: 101.4606 },
       hours: 'Open until 10:30 PM',
+      openingDays: 'Monday to Friday',
       status: 'Open now',
       phone: '+60 3-3342 0911',
       image: 'linear-gradient(rgba(24, 7, 9, 0.12), rgba(24, 7, 9, 0.34)), url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=720&q=80")',
       facilities: ['Dine-in', 'Delivery', 'Family tables'],
       openingDate: '2 May 2025',
-      announcement: 'Now open at Setia City Mall with fresh economy rice, quick lunch sets, and member rewards.',
+      informationTitle: 'MY Rice House Setia City Mall',
+      informationStatus: 'Now Open!',
+      informationAddress: 'Lot LG-38, Setia City Mall, Persiaran Setia Dagang, Setia Alam',
+      outletSpot: 'Lower Ground, near Food Junction',
+      informationHours: '10:00 AM - 10:00 PM daily',
+      informationPhone: '+60 3-3341 8821',
+      announcement: 'Our Setia City Mall outlet is ready for dine-in and takeaway with the MY Rice House signatures, family set meals, and opening rewards for members.',
     },
     {
       name: 'MY Bistro',
@@ -265,6 +254,7 @@ export class Tab2Page implements OnInit {
       distance: '12.2 km',
       coordinates: { latitude: 3.0469, longitude: 101.6164 },
       hours: 'Open until 11:00 PM',
+      openingDays: 'Monday to Friday',
       status: 'Open now',
       phone: '+60 3-8076 2208',
       image: 'linear-gradient(rgba(24, 7, 9, 0.16), rgba(24, 7, 9, 0.38)), url("https://images.unsplash.com/photo-1578474846511-04ba529f0b88?auto=format&fit=crop&w=720&q=80")',
@@ -277,6 +267,7 @@ export class Tab2Page implements OnInit {
       distance: '7.5 km',
       coordinates: { latitude: 3.1341, longitude: 101.6861 },
       hours: 'Open until 9:30 PM',
+      openingDays: 'Monday to Friday',
       status: 'Open now',
       phone: '+60 3-7611 7022',
       image: 'linear-gradient(rgba(24, 7, 9, 0.14), rgba(24, 7, 9, 0.36)), url("https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=720&q=80")',
@@ -289,6 +280,7 @@ export class Tab2Page implements OnInit {
       distance: '4.7 km',
       coordinates: { latitude: 3.1478, longitude: 101.6153 },
       hours: 'Open until 10:00 PM',
+      openingDays: 'Monday to Friday',
       status: 'Open now',
       phone: '+60 3-7728 1888',
       image: 'linear-gradient(rgba(24, 7, 9, 0.14), rgba(24, 7, 9, 0.36)), url("https://images.unsplash.com/photo-1564759224907-65b945ff0e84?auto=format&fit=crop&w=720&q=80")',
@@ -301,6 +293,7 @@ export class Tab2Page implements OnInit {
       distance: '6.1 km',
       coordinates: { latitude: 3.1182, longitude: 101.6776 },
       hours: 'Open until 10:00 PM',
+      openingDays: 'Monday to Friday',
       status: 'Open now',
       phone: '+60 3-2282 1888',
       image: 'linear-gradient(rgba(24, 7, 9, 0.14), rgba(24, 7, 9, 0.34)), url("https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=720&q=80")',
@@ -315,6 +308,7 @@ export class Tab2Page implements OnInit {
       distance: '10.6 km',
       coordinates: { latitude: 3.0733, longitude: 101.6072 },
       hours: 'Open until 10:00 PM',
+      openingDays: 'Monday to Friday',
       status: 'Open now',
       phone: '+60 3-5638 1888',
       image: 'linear-gradient(rgba(24, 7, 9, 0.14), rgba(24, 7, 9, 0.36)), url("https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=720&q=80")',
@@ -327,6 +321,7 @@ export class Tab2Page implements OnInit {
       distance: '6.8 km',
       coordinates: { latitude: 3.1188, longitude: 101.6767 },
       hours: 'Open until 10:00 PM',
+      openingDays: 'Monday to Friday',
       status: 'Open now',
       phone: '+60 3-2201 1888',
       image: 'linear-gradient(rgba(24, 7, 9, 0.12), rgba(24, 7, 9, 0.32)), url("https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=720&q=80")',
@@ -339,6 +334,7 @@ export class Tab2Page implements OnInit {
       distance: '9.3 km',
       coordinates: { latitude: 3.1491, longitude: 101.7135 },
       hours: 'Open until 10:30 PM',
+      openingDays: 'Monday to Friday',
       status: 'Open now',
       phone: '+60 3-2110 1888',
       image: 'linear-gradient(rgba(24, 7, 9, 0.16), rgba(24, 7, 9, 0.36)), url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=720&q=80")',
@@ -444,34 +440,42 @@ export class Tab2Page implements OnInit {
     return `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
   }
 
+  getOutletInformationHeroBackground(outlet: any) {
+    return outlet.image;
+  }
+
   openOutlet(outlet: any) {
     this.selectedOutlet = outlet;
     this.activeOutletSection = 'info';
+    this.isOutletInformationOpen = false;
     this.isMapView = false;
     this.isMapPopupOpen = false;
   }
 
   openNewsOutlet(item: any) {
-    const matchingOutlet = this.outlets.find((outlet) => outlet.name === item.outletName);
-
-    if (matchingOutlet) {
-      this.router.navigate(['/tabs/tab2'], {
-        queryParams: {
-          section: 'outlets',
-          outlet: matchingOutlet.name,
-        },
-      });
-    }
+    this.router.navigate(['/tabs/latest-news', item.id]);
   }
 
-  closeOutlet() {
-    if (this.route.snapshot.queryParamMap.has('outlet')) {
-      this.router.navigate(['/tabs/tab2'], { queryParams: { section: 'outlets' } });
-      return;
-    }
-
+  closeOutlet(event?: Event) {
+    event?.stopPropagation();
     this.selectedOutlet = null;
     this.activeOutletSection = 'info';
+    this.isOutletInformationOpen = false;
+    this.isMapView = false;
+    this.isMapPopupOpen = false;
+
+    this.router.navigate(['/tabs/tab2'], {
+      queryParams: { section: 'outlets' },
+      replaceUrl: true,
+    });
+  }
+
+  openOutletInformation() {
+    this.isOutletInformationOpen = true;
+  }
+
+  closeOutletInformation() {
+    this.isOutletInformationOpen = false;
   }
 
   selectOutletSection(section: 'info' | 'menu' | 'promotion' | 'reviews') {

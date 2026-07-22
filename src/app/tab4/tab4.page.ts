@@ -16,6 +16,11 @@ interface ProfileMenuItem {
   standalone: false,
 })
 export class Tab4Page {
+  private readonly defaultProfilePhotoUrl = 'assets/profile-avatar.png';
+  private readonly profilePhotoStorageKey = 'myapp.profilePhotoUrl';
+
+  profilePhotoUrl = this.defaultProfilePhotoUrl;
+
   readonly profileMenu: ProfileMenuItem[] = [
     { labelKey: 'profile.personalInformation', icon: 'person-outline', route: 'personal-information' },
     { labelKey: 'profile.myMembership', icon: 'grid-outline', route: 'membership' },
@@ -30,7 +35,13 @@ export class Tab4Page {
   constructor(
     readonly i18n: I18nService,
     private readonly router: Router,
-  ) {}
+  ) {
+    const savedProfilePhotoUrl = localStorage.getItem(this.profilePhotoStorageKey);
+
+    if (savedProfilePhotoUrl) {
+      this.profilePhotoUrl = savedProfilePhotoUrl;
+    }
+  }
 
   get currentLanguageLabel(): string {
     return this.i18n.currentLanguageLabel;
@@ -45,11 +56,27 @@ export class Tab4Page {
     await this.router.navigate(['/tabs/account', item.route]);
   }
 
-  async openShortcut(route: 'top-up' | 'points' | 'coins'): Promise<void> {
-    await this.router.navigate(['/tabs/account', route]);
-  }
-
   async signOut(): Promise<void> {
     await this.router.navigate(['/login']);
+  }
+
+  changeProfilePhoto(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const imageUrl = String(reader.result);
+      this.profilePhotoUrl = imageUrl;
+      localStorage.setItem(this.profilePhotoStorageKey, imageUrl);
+      input.value = '';
+    };
+
+    reader.readAsDataURL(file);
   }
 }

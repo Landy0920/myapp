@@ -26,8 +26,7 @@
 .rating-row{display:grid;grid-template-columns:10px 12px minmax(0,1fr) 29px;align-items:center;gap:6px;color:#6e6366;font-size:10px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
 .rating-row ion-icon{color:var(--star-yellow);font-size:10px}
 .rating-track{height:7px;overflow:hidden;border-radius:999px;background:#f0ebec}
-.rating-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff9ca5,#e51627)}
-.rating-row:first-child .rating-track span{background:var(--brand-red)}
+.rating-track span{display:block;height:100%;border-radius:inherit;background:var(--brand-red)}
 .rating-row strong{color:#7d7275;font-size:10px;font-weight:900;text-align:right}
 .review-filter-row{display:flex;gap:9px;margin:15px -14px 13px;padding:0 14px 2px;overflow-x:auto;scrollbar-width:none}
 .review-filter-row::-webkit-scrollbar{display:none}

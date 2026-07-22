@@ -9,7 +9,7 @@
 
     <section
       class="summary-panel"
-      *ngIf="section !== 'personal-information' && section !== 'help-support' && section !== 'points' && section !== 'coins' && section !== 'payment-methods' && section !== 'notification-settings'"
+      *ngIf="section !== 'personal-information' && section !== 'membership' && section !== 'help-support' && section !== 'points' && section !== 'coins' && section !== 'payment-methods' && section !== 'notification-settings'"
     >
       <span class="summary-icon" aria-hidden="true">
         <ion-icon [name]="copy.icon"></ion-icon>
@@ -49,7 +49,6 @@
             <p>180 more points unlocks your next RM20 voucher.</p>
           </div>
           <div class="points-medal" aria-hidden="true">
-            <ion-icon name="cash-outline"></ion-icon>
           </div>
         </div>
 
@@ -106,7 +105,6 @@
             <small>MY Coins</small>
           </div>
           <div class="coin-wallet-mark" aria-hidden="true">
-            <ion-icon name="server-outline"></ion-icon>
           </div>
         </section>
 
@@ -393,53 +391,60 @@
       </div>
 
       <div *ngSwitchCase="'help-support'" class="stack support-stack">
-        <div class="support-card">
-          <div class="support-card-top">
-            <span>Support hours</span>
-            <small>Open now</small>
-          </div>
-          <strong>10:00 AM - 9:00 PM</strong>
-          <p>For order updates, payments, rewards, and account help.</p>
-          <div class="support-meta" aria-label="Typical response time">
-            <span>
-              <ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon>
-              Replies within 15 min
-            </span>
-            <span>
-              <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
-              Daily support
-            </span>
-          </div>
-        </div>
-
-        <div class="support-contact-grid" aria-label="Contact support">
-          <a class="support-action" href="tel:+60312345678">
-            <span class="action-icon"><ion-icon name="call-outline" aria-hidden="true"></ion-icon></span>
-            <span>
-              <strong>Call</strong>
-              <small>Talk to our care team</small>
-            </span>
-            <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
-          </a>
-
-          <a class="support-action" href="mailto:support@example.com">
-            <span class="action-icon"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon></span>
-            <span>
-              <strong>Email</strong>
-              <small>Send screenshots or details</small>
-            </span>
-            <ion-icon name="arrow-forward-outline" aria-hidden="true"></ion-icon>
-          </a>
-        </div>
-
-        <button type="button" class="support-faq-action">
-          <span class="action-icon"><ion-icon name="help-buoy-outline" aria-hidden="true"></ion-icon></span>
-          <span>
-            <strong>FAQ</strong>
-            <small>Find answers before contacting us</small>
+        <section class="support-hero" aria-label="Support options">
+          <span class="support-hero-icon" aria-hidden="true">
+            <ion-icon name="headset-outline"></ion-icon>
           </span>
-          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
-        </button>
+
+          <div class="support-hero-copy">
+            <h2>How can we help?</h2>
+            <p>Get quick support for your order, delivery, payment, or subscription.</p>
+          </div>
+
+          <button type="button" class="support-hero-button">
+            <ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon>
+            <span>Start Live Chat</span>
+          </button>
+        </section>
+
+        <section class="support-channel-panel" aria-label="Contact support">
+          <div class="support-section-heading">
+            <span class="support-heading-icon" aria-hidden="true">
+              <ion-icon name="flash"></ion-icon>
+            </span>
+            <div>
+              <h2>Quick contact</h2>
+              <span>Choose the best way to reach us</span>
+            </div>
+          </div>
+
+          <button type="button" class="support-action support-chat-action">
+            <span class="action-icon"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon></span>
+            <span>
+              <strong>Live Chat <em>Fastest</em></strong>
+              <small>Usually replies in 2 minutes</small>
+            </span>
+            <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+          </button>
+
+          <a class="support-action" href="tel:+60123456789">
+            <span class="action-icon call"><ion-icon name="call-outline" aria-hidden="true"></ion-icon></span>
+            <span>
+              <strong>Call Support <em>24/7</em></strong>
+              <small>+60 12-345 6789</small>
+            </span>
+            <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+          </a>
+
+          <a class="support-action" href="mailto:support@vifit.app">
+            <span class="action-icon mail"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon></span>
+            <span>
+              <strong>Email Us</strong>
+              <small>support@vifit.app</small>
+            </span>
+            <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+          </a>
+        </section>
       </div>
 
       <div *ngSwitchCase="'about-us'" class="stack">
