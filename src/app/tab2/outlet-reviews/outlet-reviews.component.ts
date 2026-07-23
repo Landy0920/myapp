@@ -8,6 +8,7 @@ import { Component } from '@angular/core';
 })
 export class OutletReviewsComponent {
   isReviewFormOpen = false;
+  activeReviewActionMenu: string | null = null;
   reviewStars = [1, 2, 3, 4, 5];
   newReview = this.createEmptyReview();
 
@@ -48,6 +49,20 @@ export class OutletReviewsComponent {
     this.isReviewFormOpen = false;
   }
 
+  toggleReviewActions(reviewId: string, event: Event) {
+    event.stopPropagation();
+    this.activeReviewActionMenu = this.activeReviewActionMenu === reviewId ? null : reviewId;
+  }
+
+  closeReviewActions() {
+    this.activeReviewActionMenu = null;
+  }
+
+  handleReviewAction(action: string) {
+    this.activeReviewActionMenu = null;
+    console.info(`Review action selected: ${action}`);
+  }
+
   setRating(rating: number) {
     this.newReview.rating = rating;
   }
@@ -72,6 +87,7 @@ export class OutletReviewsComponent {
     });
 
     this.newReview = this.createEmptyReview();
+    this.closeReviewActions();
     this.closeReviewForm();
   }
 

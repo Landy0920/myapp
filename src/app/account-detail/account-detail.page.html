@@ -9,7 +9,7 @@
 
     <section
       class="summary-panel"
-      *ngIf="section !== 'personal-information' && section !== 'membership' && section !== 'help-support' && section !== 'points' && section !== 'coins' && section !== 'payment-methods' && section !== 'notification-settings'"
+      *ngIf="section !== 'top-up' && section !== 'personal-information' && section !== 'membership' && section !== 'help-support' && section !== 'points' && section !== 'coins' && section !== 'payment-methods' && section !== 'notifications' && section !== 'notification-settings' && section !== 'terms-conditions'"
     >
       <span class="summary-icon" aria-hidden="true">
         <ion-icon [name]="copy.icon"></ion-icon>
@@ -183,24 +183,41 @@
       </div>
 
       <div *ngSwitchCase="'membership'" class="stack">
-        <section class="membership-pass" aria-label="Membership pass">
-          <div class="membership-pass-top">
-            <span>Premium member</span>
-            <strong>Active</strong>
+        <section class="membership-card" aria-label="Gold membership card">
+          <div class="membership-card-main">
+            <p class="membership-card-eyebrow">MY MEMBER</p>
+            <h2>
+              Gold Member
+              <ion-icon name="diamond" aria-hidden="true"></ion-icon>
+            </h2>
+            <p class="membership-card-thanks">Thank you for being<br>with us!</p>
           </div>
-          <div class="membership-identity">
+
+          <button type="button" class="membership-card-qr" aria-label="Scan membership QR" routerLink="/tabs/scan">
+            <span class="qr-ring">
+              <img src="assets/qr-code-red-transparent.png" alt="" aria-hidden="true">
+            </span>
+            <strong>Scan Here</strong>
+          </button>
+
+          <button type="button" class="membership-card-id" aria-label="Copy member ID">
             <span>Member ID</span>
-            <strong>MYM12345</strong>
-          </div>
-          <div class="membership-pass-meta">
-            <span>
-              <small>Since</small>
-              <strong>Jun 2024</strong>
-            </span>
-            <span>
-              <small>Valid until</small>
-              <strong>31 Dec 2026</strong>
-            </span>
+            <strong>MY123456789</strong>
+            <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
+          </button>
+
+          <div class="membership-card-balance" aria-label="Member rewards balance">
+            <div class="membership-card-stat">
+              <img src="assets/coin-icon-cropped-transparent.png" alt="" aria-hidden="true">
+              <strong>250</strong>
+              <span>MY Coins</span>
+            </div>
+            <div class="membership-card-divider" aria-hidden="true"></div>
+            <div class="membership-card-stat">
+              <ion-icon name="star" aria-hidden="true"></ion-icon>
+              <strong>280</strong>
+              <span>MY Points</span>
+            </div>
           </div>
         </section>
 
@@ -226,26 +243,9 @@
             <strong>Birthday reward</strong>
             <small>One RM15 voucher every birthday month.</small>
           </article>
-          <article>
-            <span class="membership-benefit-icon" aria-hidden="true">
-              <ion-icon name="restaurant-outline"></ion-icon>
-            </span>
-            <strong>Meal upgrades</strong>
-            <small>Member-only add-ons on selected lunch sets.</small>
-          </article>
         </div>
 
         <div class="membership-action-list" aria-label="Membership actions">
-          <button type="button" class="membership-action" routerLink="/tabs/my-qr">
-            <span class="membership-action-icon" aria-hidden="true">
-              <ion-icon name="qr-code-outline"></ion-icon>
-            </span>
-            <span>
-              <strong>View membership QR</strong>
-              <small>Scan before payment to collect points.</small>
-            </span>
-            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
-          </button>
           <button type="button" class="membership-action">
             <span class="membership-action-icon" aria-hidden="true">
               <ion-icon name="sparkles-outline"></ion-icon>
@@ -424,7 +424,6 @@
               <strong>Live Chat <em>Fastest</em></strong>
               <small>Usually replies in 2 minutes</small>
             </span>
-            <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
           </button>
 
           <a class="support-action" href="tel:+60123456789">
@@ -433,7 +432,6 @@
               <strong>Call Support <em>24/7</em></strong>
               <small>+60 12-345 6789</small>
             </span>
-            <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
           </a>
 
           <a class="support-action" href="mailto:support@vifit.app">
@@ -442,18 +440,74 @@
               <strong>Email Us</strong>
               <small>support@vifit.app</small>
             </span>
-            <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
           </a>
         </section>
       </div>
 
-      <div *ngSwitchCase="'about-us'" class="stack">
-        <div class="balance-card">
-          <span>MY Member</span>
-          <strong>Version 1.0.0</strong>
-        </div>
-        <button type="button" class="list-button" routerLink="/tabs/account/terms-conditions">Terms & Conditions <ion-icon name="document-text-outline"></ion-icon></button>
-        <button type="button" class="list-button">Privacy Policy <ion-icon name="shield-checkmark-outline"></ion-icon></button>
+      <div *ngSwitchCase="'about-us'" class="about-page">
+        <section class="about-hero" aria-label="About MY Member">
+          <div class="about-brand-mark">
+            <img src="assets/mixedricelogo.jpeg" alt="MY Mixed Rice" />
+          </div>
+          <div>
+            <span>MY Member</span>
+            <h2>Rewards made for everyday rice meals.</h2>
+            <p>
+              MY Member brings outlet updates, points, vouchers, and member perks into one simple app for MY Rice House diners.
+            </p>
+          </div>
+        </section>
+
+        <section class="about-stat-strip" aria-label="App highlights">
+          <article>
+            <strong>9</strong>
+            <span>outlets</span>
+          </article>
+          <article>
+            <strong>1,680</strong>
+            <span>points tracked</span>
+          </article>
+          <article>
+            <strong>24/7</strong>
+            <span>member access</span>
+          </article>
+        </section>
+
+        <section class="about-story">
+          <span>What the app does</span>
+          <p>
+            Check nearby outlets, collect MY Points, redeem cash vouchers, and keep your member profile ready before you order.
+          </p>
+        </section>
+
+        <section class="about-feature-list" aria-label="About app features">
+          <article>
+            <ion-icon name="gift-outline" aria-hidden="true"></ion-icon>
+            <div>
+              <strong>Rewards first</strong>
+              <p>Turn points into meal vouchers, drinks, and member deals.</p>
+            </div>
+          </article>
+          <article>
+            <ion-icon name="storefront-outline" aria-hidden="true"></ion-icon>
+            <div>
+              <strong>Outlet ready</strong>
+              <p>Find outlet details, opening hours, menus, and promotions.</p>
+            </div>
+          </article>
+          <article>
+            <ion-icon name="qr-code-outline" aria-hidden="true"></ion-icon>
+            <div>
+              <strong>Fast at counter</strong>
+              <p>Open your member QR quickly when earning or redeeming.</p>
+            </div>
+          </article>
+        </section>
+
+        <button type="button" class="about-policy-link">
+          <span>Privacy Policy</span>
+          <ion-icon name="shield-checkmark-outline" aria-hidden="true"></ion-icon>
+        </button>
       </div>
 
       <div *ngSwitchCase="'terms-conditions'" class="stack terms-stack">

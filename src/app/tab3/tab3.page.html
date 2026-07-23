@@ -1,4 +1,9 @@
-<ion-content [fullscreen]="true" class="rewards-screen">
+<ion-content
+  [fullscreen]="true"
+  [scrollEvents]="true"
+  class="rewards-screen"
+  (ionScroll)="onRewardsPageScroll($event)"
+>
   <main class="rewards-page" aria-label="Rewards">
     <section class="member-summary member-hero" aria-label="Member summary">
       <header class="reward-appbar">
@@ -9,15 +14,20 @@
           <span aria-hidden="true"></span>
         </ng-template>
         <h1>My Membership</h1>
-        <span aria-hidden="true"></span>
+        <button class="reward-notification-button" type="button" aria-label="Notifications" routerLink="/tabs/account/notifications">
+          <ion-icon name="notifications-outline" aria-hidden="true"></ion-icon>
+        </button>
       </header>
 
       <div class="member-card">
         <div class="member-card-top">
           <button type="button" class="member-tier-badge member-profile-badge" routerLink="/tabs/my-qr" aria-label="Open member profile">
+            <img *ngIf="profilePhotoUrl; else defaultMemberAvatar" class="member-avatar-photo" [src]="profilePhotoUrl" alt="">
+            <ng-template #defaultMemberAvatar>
             <span class="member-avatar-face" aria-hidden="true">
               <span></span>
             </span>
+            </ng-template>
           </button>
           <div class="member-tier-copy">
             <p>MY Member <span class="member-vip-pill">VIP</span></p>
@@ -44,6 +54,14 @@
               <img class="metric-icon" src="assets/coin-icon-cropped-transparent.png" alt="" aria-hidden="true" />
               <strong>250</strong>
             </div>
+            <button
+              class="coin-add-button"
+              type="button"
+              routerLink="/tabs/account/top-up"
+              aria-label="Top up MY Coins"
+            >
+              <ion-icon name="add" aria-hidden="true"></ion-icon>
+            </button>
           </article>
           <button
             class="metric-card metric-card-points"
@@ -75,7 +93,6 @@
     <section class="daily-panels" aria-label="Points progress and daily check in">
       <section class="points-progress-card" aria-label="Points progress">
         <div class="points-card-decor" aria-hidden="true">
-          <span class="points-decor points-decor-star points-decor-star-left"></span>
           <span class="points-decor points-decor-star points-decor-star-right"></span>
           <span class="points-decor points-decor-dot points-decor-dot-gold"></span>
           <span class="points-decor points-decor-dot points-decor-dot-red"></span>
@@ -194,7 +211,9 @@
     </section>
 
     <section class="reward-section">
-      <h2>Available Rewards</h2>
+      <div class="reward-section-header">
+        <h2>Available Rewards</h2>
+      </div>
 
       <div class="reward-grid">
         <button
@@ -221,14 +240,14 @@
         </button>
       </div>
 
-      <button class="view-rewards-button" type="button" (click)="toggleRewards()">
-        <ion-icon
-          class="view-rewards-chevron"
-          [name]="showAllRewards ? 'chevron-up-outline' : 'chevron-down-outline'"
-          aria-hidden="true"
-        ></ion-icon>
-        <span>{{ showAllRewards ? 'Collapse Rewards' : 'Show More Rewards' }}</span>
-      </button>
+      <div class="reward-loader" *ngIf="isLoadingMoreRewards" role="status" aria-live="polite">
+        <span aria-hidden="true"></span>
+        <strong>Loading more rewards</strong>
+      </div>
+
+      <div class="reward-end-message" *ngIf="!hasMoreRewards && !isLoadingMoreRewards">
+        <span>These are all the available vouchers.</span>
+      </div>
     </section>
   </main>
 </ion-content>

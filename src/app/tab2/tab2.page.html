@@ -178,14 +178,19 @@
 
       <article
         class="outlet-card"
-        *ngFor="let outlet of filteredOutlets"
+        *ngFor="let outlet of filteredOutlets; let index = index"
         tabindex="0"
         role="button"
         (click)="openOutlet(outlet)"
         (keyup.enter)="openOutlet(outlet)"
         (keyup.space)="openOutlet(outlet)"
       >
-        <div class="outlet-image" [style.background-image]="outlet.image"></div>
+        <div class="outlet-image" [style.background-image]="outlet.image">
+          <strong *ngIf="index === 0" class="nearest-label">
+            <ion-icon name="location-sharp" aria-hidden="true"></ion-icon>
+            <span>Nearest</span>
+          </strong>
+        </div>
         <div class="outlet-details">
           <div class="outlet-heading">
             <div>
@@ -199,10 +204,6 @@
             <span class="status-dot" aria-hidden="true"></span>
             <strong>{{ outlet.status }}</strong>
             <span>{{ outlet.hours }}</span>
-          </div>
-
-          <div class="facility-row" aria-label="Facilities">
-            <span *ngFor="let facility of outlet.facilities">{{ facility }}</span>
           </div>
 
           <div class="action-row">
@@ -410,7 +411,7 @@
           <p>{{ item.chineseName }}</p>
         </div>
         <div class="likes">
-          <ion-icon name="thumbs-up" aria-hidden="true"></ion-icon>
+          <ion-icon name="heart" aria-hidden="true"></ion-icon>
           <strong>{{ item.likes }}</strong>
         </div>
       </article>
@@ -455,6 +456,15 @@
             <p>{{ item.chineseName }}</p>
             <span>{{ item.price }}</span>
           </div>
+          <button
+            type="button"
+            class="menu-like-button"
+            [class.active]="isMealLiked(item)"
+            [attr.aria-label]="isMealLiked(item) ? 'Remove like from ' + item.name : 'Like ' + item.name"
+            (click)="toggleMealLike(item, $event)"
+          >
+            <ion-icon [name]="isMealLiked(item) ? 'heart' : 'heart-outline'" aria-hidden="true"></ion-icon>
+          </button>
         </article>
       </div>
     </section>

@@ -23,6 +23,7 @@ export class Tab2Page implements OnInit {
   isLocating = false;
   locationMessage = 'Find your nearest MY dining spot.';
   savedOutletNames = new Set<string>();
+  likedMealNames = new Set<string>();
 
   areas = ['All', 'Petaling Jaya', 'Shah Alam', 'Puchong', 'Kuala Lumpur'];
   menuCategories = ['All', 'Rice', 'Noodle', 'Side Dish', 'Drinks'];
@@ -484,6 +485,25 @@ export class Tab2Page implements OnInit {
 
   selectMenuCategory(category: string) {
     this.selectedMenuCategory = category;
+  }
+
+  isMealLiked(item: any) {
+    return !!item && this.likedMealNames.has(item.name);
+  }
+
+  toggleMealLike(item: any, event?: Event) {
+    event?.stopPropagation();
+
+    if (!item) {
+      return;
+    }
+
+    if (this.likedMealNames.has(item.name)) {
+      this.likedMealNames.delete(item.name);
+      return;
+    }
+
+    this.likedMealNames.add(item.name);
   }
 
   isOutletSaved(outlet: any) {

@@ -1,6 +1,7 @@
 import { Component, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { ProfileService } from '../profile.service';
 
 interface RewardItem {
   id: string;
@@ -33,15 +34,20 @@ interface CheckInDay {
   standalone: false,
 })
 export class Tab3Page implements OnDestroy {
-  showAllRewards = false;
   hasCheckedIn = false;
   showCheckInSuccess = false;
+  isLoadingMoreRewards = false;
   todayCheckPulse = false;
   showBackButton = false;
   activeRewardSlide = 0;
+  visibleRewardCount = 4;
+  readonly rewardLoadBatchSize = 4;
   private checkInSuccessTimer?: ReturnType<typeof setTimeout>;
   private todayCheckPulseTimer?: ReturnType<typeof setTimeout>;
+  private rewardLoadTimer?: ReturnType<typeof setTimeout>;
   private queryParamSubscription?: Subscription;
+  private profilePhotoSubscription?: Subscription;
+  profilePhotoUrl = '';
   memberPoints = 280;
   readonly nextRewardPoints = 300;
   readonly rewardCyclePoints = 500;
@@ -139,7 +145,11 @@ export class Tab3Page implements OnDestroy {
   ];
 
   get visibleRewards(): RewardItem[] {
-    return this.showAllRewards ? this.rewards : this.rewards.slice(0, 4);
+    return this.rewards.slice(0, this.visibleRewardCount);
+  }
+
+  get hasMoreRewards(): boolean {
+    return this.visibleRewardCount < this.rewards.length;
   }
 
   get pointsUntilNextReward(): number {
@@ -153,14 +163,50 @@ export class Tab3Page implements OnDestroy {
     return Math.min(100, (this.memberPoints % this.rewardCyclePoints / this.rewardCyclePoints) * 100);
   }
 
-  constructor(private route: ActivatedRoute) {
+  constructor(
+    private route: ActivatedRoute,
+    private readonly profileService: ProfileService,
+  ) {
     this.queryParamSubscription = this.route.queryParamMap.subscribe((params) => {
       this.showBackButton = params.get('from') === 'check-in';
     });
+
+    this.profilePhotoSubscription = this.profileService.profilePhotoUrl$.subscribe((profilePhotoUrl) => {
+      this.profilePhotoUrl = profilePhotoUrl;
+    });
   }
 
-  toggleRewards(): void {
-    this.showAllRewards = !this.showAllRewards;
+  onRewardsPageScroll(event: CustomEvent): void {
+    const detail = event.detail as { scrollTop?: number; scrollHeight?: number; clientHeight?: number };
+    const scrollTop = detail.scrollTop ?? 0;
+    const scrollHeight = detail.scrollHeight ?? 0;
+    const clientHeight = detail.clientHeight ?? 0;
+    const distanceFromBottom = scrollHeight - scrollTop - clientHeight;
+
+    if (distanceFromBottom <= 140) {
+      this.loadMoreRewards();
+    }
+  }
+
+  loadMoreRewards(): void {
+    if (!this.hasMoreRewards || this.isLoadingMoreRewards) {
+      return;
+    }
+
+    this.isLoadingMoreRewards = true;
+
+    if (this.rewardLoadTimer) {
+      clearTimeout(this.rewardLoadTimer);
+    }
+
+    this.rewardLoadTimer = setTimeout(() => {
+      this.visibleRewardCount = Math.min(
+        this.visibleRewardCount + this.rewardLoadBatchSize,
+        this.rewards.length,
+      );
+      this.isLoadingMoreRewards = false;
+      this.rewardLoadTimer = undefined;
+    }, 650);
   }
 
   checkIn(): void {
@@ -250,8 +296,16 @@ export class Tab3Page implements OnDestroy {
       clearTimeout(this.todayCheckPulseTimer);
     }
 
+    if (this.rewardLoadTimer) {
+      clearTimeout(this.rewardLoadTimer);
+    }
+
     if (this.queryParamSubscription) {
       this.queryParamSubscription.unsubscribe();
+    }
+
+    if (this.profilePhotoSubscription) {
+      this.profilePhotoSubscription.unsubscribe();
     }
   }
 

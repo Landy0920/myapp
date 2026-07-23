@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { Router } from '@angular/router';
 import { MyReward, RewardsService } from '../rewards.service';
 
@@ -9,9 +10,23 @@ import { MyReward, RewardsService } from '../rewards.service';
   standalone: false,
 })
 export class MyRewardsPage {
-  rewardView: 'Claimed' | 'Redeemed' = 'Claimed';
+  rewardView: 'Claimed' | 'Redeemed' | 'Available' = 'Claimed';
+  readonly earnActions = [
+    { icon: 'restaurant-outline', label: 'Spend', detail: 'RM1 = 1 pt' },
+    { icon: 'calendar-clear-outline', label: 'Check in', detail: '+10 pt' },
+    { icon: 'gift-outline', label: 'Complete', detail: 'Activities' },
+    { icon: 'star-outline', label: 'Promos', detail: 'Special' },
+  ];
 
-  constructor(private router: Router, public rewardsService: RewardsService) {}
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    public rewardsService: RewardsService,
+  ) {
+    if (this.route.snapshot.queryParamMap.get('view') === 'available') {
+      this.rewardView = 'Available';
+    }
+  }
 
   get formattedPoints(): string {
     return this.rewardsService.formattedPoints;
@@ -26,11 +41,11 @@ export class MyRewardsPage {
   }
 
   get visibleClaimedRewards(): MyReward[] {
-    return this.rewardView === 'Claimed' ? this.claimedRewards : this.redeemedRewards;
+    return this.rewardView === 'Redeemed' ? this.redeemedRewards : this.claimedRewards;
   }
 
   get rewardViewLabel(): string {
-    return this.rewardView === 'Claimed' ? 'Redeemed' : 'Used';
+    return this.rewardView === 'Redeemed' ? 'Used' : 'Redeemed';
   }
 
   get rewardViewCountLabel(): string {
@@ -40,8 +55,28 @@ export class MyRewardsPage {
 
   get rewards(): MyReward[] {
     return this.rewardsService.rewards.filter((reward) => (
-      this.canRedeem(reward) && !this.isClaimedReward(reward)
+      reward.kind === 'voucher'
+      && !this.isClaimedReward(reward)
     ));
+  }
+
+  get nextReward(): MyReward | undefined {
+    return [...this.rewardsService.rewards]
+      .filter((reward) => reward.status !== 'Claimed')
+      .sort((first, second) => first.points - second.points)
+      .find((reward) => reward.points > this.rewardsService.pointsBalance);
+  }
+
+  get pointsToNextReward(): number {
+    return this.nextReward ? Math.max(0, this.nextReward.points - this.rewardsService.pointsBalance) : 0;
+  }
+
+  get nextRewardProgress(): number {
+    if (!this.nextReward) {
+      return 100;
+    }
+
+    return Math.min(100, (this.rewardsService.pointsBalance / this.nextReward.points) * 100);
   }
 
   canRedeem(reward: MyReward): boolean {

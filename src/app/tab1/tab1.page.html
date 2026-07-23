@@ -3,7 +3,7 @@
     <header class="member-header">
       <div>
         <p>Hello,</p>
-        <h1>MY Member</h1>
+        <h1><span>MY</span> Member</h1>
       </div>
       <div class="header-actions">
         <button type="button" aria-label="Notifications" routerLink="/tabs/account/notifications">
@@ -15,21 +15,43 @@
       </div>
     </header>
 
-    <section class="balance-row" aria-label="Member balances">
-      <article class="balance-card">
-        <span class="balance-label">MY Coins</span>
-        <div class="balance-value">
-          <span class="balance-icon balance-icon-coin" aria-hidden="true"></span>
-          <strong class="balance-amount">{{ memberCoins | number }}</strong>
+    <section class="member-card" aria-label="Gold member card">
+      <div class="member-card-copy">
+        <span class="member-card-kicker">MY MEMBER</span>
+        <strong>Gold Member <ion-icon class="member-tier-icon" name="diamond" aria-hidden="true"></ion-icon></strong>
+        <p>Thank you for being<br />with us!</p>
+      </div>
+
+      <button type="button" class="member-qr-card" routerLink="/tabs/my-qr" aria-label="Scan member QR code">
+        <ion-icon name="qr-code-outline" aria-hidden="true"></ion-icon>
+        <span>Scan Here</span>
+      </button>
+
+      <div class="member-id">
+        <span>Member ID</span>
+        <strong>
+          MY123456789
+          <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
+        </strong>
+      </div>
+
+      <div class="member-card-balances">
+        <div class="member-balance">
+          <img class="balance-icon balance-icon-coin" src="assets/coin-icon-cropped-transparent.png" alt="" aria-hidden="true" />
+          <span>
+            <strong>{{ memberCoins | number }}</strong>
+            <small>MY Coins</small>
+          </span>
         </div>
-      </article>
-      <article class="balance-card">
-        <span class="balance-label">MY Points</span>
-        <div class="balance-value">
-          <span class="balance-icon balance-icon-point" aria-hidden="true"></span>
-          <strong class="balance-amount">{{ memberPoints | number }}</strong>
+        <div class="member-balance">
+          <img class="balance-icon balance-icon-point" src="assets/my-points-star.svg" alt="" aria-hidden="true" />
+          <span>
+            <strong>{{ memberPoints | number }}</strong>
+            <small>MY Points</small>
+          </span>
         </div>
-      </article>
+      </div>
+
     </section>
 
     <nav class="quick-feature-row" aria-label="Member shortcuts">
@@ -282,5 +304,6 @@
         </article>
       </div>
     </section>
+
   </main>
 </ion-content>

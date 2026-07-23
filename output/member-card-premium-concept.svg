@@ -1,0 +1,111 @@
+<svg width="700" height="340" viewBox="0 0 700 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="700" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F31321"/>
+      <stop offset="0.44" stop-color="#C80616"/>
+      <stop offset="1" stop-color="#79040D"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="78" y1="72" x2="334" y2="118" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE78C"/>
+      <stop offset="0.46" stop-color="#FFC736"/>
+      <stop offset="1" stop-color="#FFAA17"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="322" y1="252" x2="380" y2="305" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF0A5"/>
+      <stop offset="0.52" stop-color="#FFC327"/>
+      <stop offset="1" stop-color="#E88B00"/>
+    </linearGradient>
+    <radialGradient id="qrGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(584 91) rotate(93) scale(92)">
+      <stop stop-color="#F72B38"/>
+      <stop offset="0.54" stop-color="#B70513"/>
+      <stop offset="1" stop-color="#7B040C"/>
+    </radialGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#5F0008" flood-opacity="0.28"/>
+    </filter>
+    <pattern id="microDots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#fff" opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <rect width="700" height="340" rx="18" fill="#EFE8E9"/>
+  <g filter="url(#softShadow)">
+    <rect x="24" y="32" width="652" height="276" rx="18" fill="url(#card)"/>
+  </g>
+
+  <g opacity="0.92">
+    <path d="M24 225C143 179 218 241 326 179C447 110 520 24 676 51V32H24V225Z" fill="#E60E1C" opacity="0.36"/>
+    <path d="M223 308C290 210 365 176 462 185C555 194 611 147 676 99V308H223Z" fill="#520007" opacity="0.28"/>
+    <path d="M274 308C324 226 405 197 514 206C588 212 636 174 676 136V308H274Z" fill="#270004" opacity="0.22"/>
+  </g>
+
+  <rect x="24" y="32" width="652" height="276" rx="18" fill="url(#microDots)" opacity="0.72"/>
+
+  <g opacity="0.42" stroke="#FFD783" stroke-width="1">
+    <path d="M55 247H222"/>
+    <path d="M55 256H174"/>
+    <path d="M421 91H498"/>
+    <path d="M429 101H535"/>
+    <path d="M479 260H520"/>
+    <path d="M608 220H646"/>
+  </g>
+
+  <g opacity="0.1" stroke="#fff" stroke-width="1">
+    <path d="M438 40L665 40"/>
+    <path d="M485 53L676 53"/>
+    <path d="M24 291L214 291"/>
+    <path d="M24 279L152 279"/>
+  </g>
+
+  <circle cx="585" cy="87" r="56" fill="url(#qrGlow)"/>
+  <circle cx="585" cy="87" r="62" stroke="#FFE9D2" stroke-width="2" stroke-dasharray="2 3"/>
+  <circle cx="585" cy="87" r="43" fill="#CB0615" opacity="0.65"/>
+  <circle cx="563" cy="64" r="24" fill="#fff" opacity="0.08"/>
+
+  <g fill="#fff">
+    <rect x="557" y="63" width="19" height="19" rx="2"/>
+    <rect x="561" y="67" width="11" height="11" rx="1" fill="#C80716"/>
+    <rect x="591" y="63" width="19" height="19" rx="2"/>
+    <rect x="595" y="67" width="11" height="11" rx="1" fill="#C80716"/>
+    <rect x="557" y="94" width="19" height="19" rx="2"/>
+    <rect x="561" y="98" width="11" height="11" rx="1" fill="#C80716"/>
+    <rect x="586" y="94" width="8" height="8"/>
+    <rect x="598" y="94" width="12" height="8"/>
+    <rect x="590" y="106" width="9" height="9"/>
+    <rect x="604" y="108" width="8" height="8"/>
+    <rect x="580" y="82" width="8" height="8"/>
+    <rect x="599" y="84" width="7" height="7"/>
+  </g>
+
+  <text x="585" y="165" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="900">Scan Here</text>
+
+  <text x="54" y="76" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="900" letter-spacing="1">MY MEMBER</text>
+  <text x="54" y="123" fill="url(#gold)" font-family="Inter, Arial, sans-serif" font-size="39" font-weight="900">Gold Member</text>
+
+  <g transform="translate(318 85)" fill="#FFE28A">
+    <path d="M15 0L29 12L15 31L1 12L15 0Z"/>
+    <path d="M1 12H29M8 12L15 31L22 12M8 12L15 0L22 12" stroke="#B45D00" stroke-width="1.5" opacity="0.75"/>
+  </g>
+
+  <text x="54" y="158" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">Thank you for being</text>
+  <text x="54" y="184" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">with us!</text>
+
+  <text x="54" y="261" fill="#FFD6D9" opacity="0.86" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800">Member ID</text>
+  <text x="54" y="284" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="900">MY123456789</text>
+  <rect x="168" y="271" width="13" height="13" rx="2" stroke="#fff" stroke-width="1.5" opacity="0.86"/>
+  <rect x="173" y="266" width="13" height="13" rx="2" stroke="#fff" stroke-width="1.5" opacity="0.72"/>
+
+  <line x1="382" y1="244" x2="382" y2="292" stroke="#fff" stroke-width="1" opacity="0.25"/>
+  <line x1="515" y1="244" x2="515" y2="292" stroke="#fff" stroke-width="1" opacity="0.25"/>
+
+  <circle cx="346" cy="268" r="27" fill="url(#coin)"/>
+  <circle cx="346" cy="268" r="21" stroke="#A96100" stroke-width="1.2" opacity="0.38"/>
+  <text x="346" y="277" text-anchor="middle" fill="#935300" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="900">S</text>
+  <text x="390" y="264" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="35" font-weight="900">250</text>
+  <text x="391" y="288" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900">MY Coins</text>
+
+  <circle cx="547" cy="268" r="27" fill="#fff"/>
+  <path d="M547 248L553 261H567L556 270L560 285L547 277L534 285L538 270L527 261H541L547 248Z" fill="#E30B19"/>
+  <text x="591" y="264" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="35" font-weight="900">280</text>
+  <text x="592" y="288" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="900">MY Points</text>
+</svg>

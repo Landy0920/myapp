@@ -6,12 +6,13 @@
 
     <section class="member-hero" [attr.aria-label]="'profile.memberDetails' | t">
       <article class="member-card">
-        <div class="member-top">
-          <div class="member-avatar-wrap">
-            <div class="member-avatar">
-              <img [src]="profilePhotoUrl" alt="Profile photo">
-            </div>
-            <button type="button" class="avatar-camera" aria-label="Change profile photo" (click)="profilePhotoInput.click()">
+        <div class="member-identity">
+          <div class="member-photo-wrap">
+            <button type="button" class="member-mark" aria-label="Change profile photo" (click)="profilePhotoInput.click()">
+              <img *ngIf="profilePhotoUrl" [src]="profilePhotoUrl" alt="">
+              <span *ngIf="!profilePhotoUrl">MY</span>
+            </button>
+            <button type="button" class="profile-change-button" aria-label="Change profile photo" (click)="profilePhotoInput.click()">
               <ion-icon name="camera-outline" aria-hidden="true"></ion-icon>
             </button>
             <input
@@ -25,25 +26,44 @@
           </div>
 
           <div class="member-copy">
-            <div class="member-name-row">
-              <h2>MY Member</h2>
-              <span class="vip-badge">VIP</span>
-            </div>
-            <p>ID: MY12345678</p>
-            <p>Since May 2024</p>
+            <h2>MY Member</h2>
+            <span class="gold-badge">
+              <ion-icon name="sparkles" aria-hidden="true"></ion-icon>
+              Gold Member
+            </span>
+            <button type="button" class="member-id-row" aria-label="Copy member ID" (click)="copyMemberId()">
+              <span class="member-label">Member ID</span>
+              <span class="member-id">
+                {{ memberId }}
+                <ion-icon [name]="isMemberIdCopied ? 'checkmark-outline' : 'copy-outline'" aria-hidden="true"></ion-icon>
+              </span>
+              <span class="copy-feedback" *ngIf="isMemberIdCopied">Copied!</span>
+            </button>
           </div>
         </div>
 
-        <div class="member-stat member-stat-coins">
+        <button type="button" class="member-qr-icon" aria-label="Open scanner" routerLink="/tabs/scan">
+          <ion-icon name="qr-code-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </article>
+
+      <div class="member-stats" aria-label="Member balance">
+        <div class="member-stat">
+          <img src="assets/coin-icon-cropped-transparent.png" alt="" aria-hidden="true">
           <strong>250</strong>
           <span>My Coins</span>
         </div>
-
-        <div class="member-stat member-stat-points">
-          <strong>1,680</strong>
+        <div class="member-stat">
+          <ion-icon name="star" aria-hidden="true"></ion-icon>
+          <strong>280</strong>
           <span>My Points</span>
         </div>
-      </article>
+        <div class="member-stat">
+          <ion-icon name="ticket-outline" aria-hidden="true"></ion-icon>
+          <strong>5</strong>
+          <span>Vouchers</span>
+        </div>
+      </div>
     </section>
 
     <section class="profile-card">
@@ -65,3 +85,4 @@
     </section>
   </main>
 </ion-content>
+

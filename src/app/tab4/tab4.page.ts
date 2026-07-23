@@ -1,6 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
+import { AlertController } from '@ionic/angular';
+import { Subscription } from 'rxjs';
 import { I18nService } from '../i18n/i18n.service';
+import { ProfileService } from '../profile.service';
 
 interface ProfileMenuItem {
   labelKey: string;
@@ -15,11 +18,14 @@ interface ProfileMenuItem {
   styleUrls: ['tab4.page.scss'],
   standalone: false,
 })
-export class Tab4Page {
-  private readonly defaultProfilePhotoUrl = 'assets/profile-avatar.png';
-  private readonly profilePhotoStorageKey = 'myapp.profilePhotoUrl';
+export class Tab4Page implements OnDestroy {
+  private readonly defaultProfilePhotoUrl = '';
+  private copiedFeedbackTimer: ReturnType<typeof setTimeout> | undefined;
+  private profilePhotoSubscription?: Subscription;
 
+  readonly memberId = 'MY123456789';
   profilePhotoUrl = this.defaultProfilePhotoUrl;
+  isMemberIdCopied = false;
 
   readonly profileMenu: ProfileMenuItem[] = [
     { labelKey: 'profile.personalInformation', icon: 'person-outline', route: 'personal-information' },
@@ -35,12 +41,12 @@ export class Tab4Page {
   constructor(
     readonly i18n: I18nService,
     private readonly router: Router,
+    private readonly alertController: AlertController,
+    private readonly profileService: ProfileService,
   ) {
-    const savedProfilePhotoUrl = localStorage.getItem(this.profilePhotoStorageKey);
-
-    if (savedProfilePhotoUrl) {
-      this.profilePhotoUrl = savedProfilePhotoUrl;
-    }
+    this.profilePhotoSubscription = this.profileService.profilePhotoUrl$.subscribe((profilePhotoUrl) => {
+      this.profilePhotoUrl = profilePhotoUrl || this.defaultProfilePhotoUrl;
+    });
   }
 
   get currentLanguageLabel(): string {
@@ -57,7 +63,39 @@ export class Tab4Page {
   }
 
   async signOut(): Promise<void> {
-    await this.router.navigate(['/login']);
+    const alert = await this.alertController.create({
+      header: 'Sign Out',
+      message: 'Are you sure you want to sign out?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+        },
+        {
+          text: 'Sign Out',
+          role: 'destructive',
+          handler: async () => {
+            await this.router.navigate(['/login']);
+          },
+        },
+      ],
+    });
+
+    await alert.present();
+  }
+
+  async copyMemberId(): Promise<void> {
+    await this.copyText(this.memberId);
+    this.isMemberIdCopied = true;
+
+    if (this.copiedFeedbackTimer) {
+      clearTimeout(this.copiedFeedbackTimer);
+    }
+
+    this.copiedFeedbackTimer = setTimeout(() => {
+      this.isMemberIdCopied = false;
+      this.copiedFeedbackTimer = undefined;
+    }, 1600);
   }
 
   changeProfilePhoto(event: Event): void {
@@ -70,13 +108,67 @@ export class Tab4Page {
 
     const reader = new FileReader();
 
-    reader.onload = () => {
-      const imageUrl = String(reader.result);
-      this.profilePhotoUrl = imageUrl;
-      localStorage.setItem(this.profilePhotoStorageKey, imageUrl);
+    reader.onload = async () => {
+      const imageUrl = await this.createProfilePhotoUrl(String(reader.result));
+      this.profileService.setProfilePhotoUrl(imageUrl);
       input.value = '';
     };
 
     reader.readAsDataURL(file);
+  }
+
+  ngOnDestroy(): void {
+    if (this.copiedFeedbackTimer) {
+      clearTimeout(this.copiedFeedbackTimer);
+    }
+
+    if (this.profilePhotoSubscription) {
+      this.profilePhotoSubscription.unsubscribe();
+    }
+  }
+
+  private createProfilePhotoUrl(sourceUrl: string): Promise<string> {
+    return new Promise((resolve) => {
+      const image = new Image();
+
+      image.onload = () => {
+        const cropZoom = 1.18;
+        const size = Math.min(image.naturalWidth, image.naturalHeight) / cropZoom;
+        const sourceX = Math.max(0, (image.naturalWidth - size) / 2);
+        const sourceY = Math.max(0, (image.naturalHeight - size) / 2);
+        const canvasSize = 512;
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+
+        if (!context) {
+          resolve(sourceUrl);
+          return;
+        }
+
+        canvas.width = canvasSize;
+        canvas.height = canvasSize;
+        context.drawImage(image, sourceX, sourceY, size, size, 0, 0, canvasSize, canvasSize);
+        resolve(canvas.toDataURL('image/jpeg', 0.9));
+      };
+
+      image.onerror = () => resolve(sourceUrl);
+      image.src = sourceUrl;
+    });
+  }
+
+  private async copyText(text: string): Promise<void> {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.opacity = '0';
+    document.body.appendChild(textArea);
+    textArea.select();
+    document.execCommand('copy');
+    textArea.remove();
   }
 }

@@ -33,7 +33,7 @@
 .review-filter-row button{min-height:32px;padding:0 13px;border-radius:8px;color:#72676a;background:#f7eff1;font-size:11px;font-weight:900;white-space:nowrap}
 .review-filter-row button.active{color:#fff;background:var(--brand-red);box-shadow:0 8px 18px rgba(174,10,22,.16)}
 .review-list{gap:13px}
-.review-card{padding:15px 14px 13px;border:1px solid rgba(114,45,51,.06);border-radius:8px;background:#fff;box-shadow:0 10px 26px rgba(61,24,27,.08)}
+.review-card{position:relative;padding:15px 14px 13px;border:1px solid rgba(114,45,51,.06);border-radius:8px;background:#fff;box-shadow:0 10px 26px rgba(61,24,27,.08)}
 .featured-review{box-shadow:0 16px 36px rgba(61,24,27,.11)}
 .review-card-head{justify-content:space-between;gap:12px;margin-bottom:13px}
 .review-card-head span{min-height:24px;display:inline-flex;align-items:center;gap:4px;padding:0 9px;border-radius:7px;color:var(--brand-red);background:var(--soft-red);font-size:11px;font-weight:900}
@@ -43,13 +43,18 @@
 .review-card p{color:#51474a;font-size:12px;line-height:1.45;font-weight:800;text-wrap:pretty}
 .review-stars{gap:3px;margin-top:14px;color:var(--star-yellow)}
 .review-stars span{margin-left:8px;color:#968b8e;font-size:10px;font-weight:800}
-.review-author-row{gap:10px;margin-top:13px}
+.review-author-row{position:relative;gap:10px;margin-top:13px}
 .review-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;color:#fff;background:linear-gradient(135deg,rgba(174,10,22,.18),transparent),#2e2023;font-size:11px;font-weight:900}
 .review-author-row div:nth-child(2){min-width:0;flex:1}
 .review-author-row h3{overflow:hidden;color:#2f2527;font-size:12px;line-height:1;font-weight:900;text-overflow:ellipsis;white-space:nowrap}
 .review-author-row span{display:block;margin-top:5px;color:#9a8f92;font-size:10px;line-height:1;font-weight:800}
-.review-author-row button{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:#5d5356}
+.review-author-row>button{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:#5d5356}
+.review-author-row>button[aria-expanded=true]{color:var(--brand-red);background:var(--soft-red)}
 .review-author-row ion-icon{font-size:18px}
+.review-action-menu{position:absolute;right:0;top:34px;z-index:3;width:136px;overflow:hidden;border:1px solid #eadde0;border-radius:8px;background:#fff;box-shadow:0 16px 34px rgba(44,20,23,.18)}
+.review-action-menu button{width:100%;height:38px;display:flex;align-items:center;justify-content:flex-start;padding:0 12px;border-radius:0;color:#33292c;background:#fff;font-size:11px;font-weight:900;text-align:left}
+.review-action-menu button+button{border-top:1px solid #f0e5e7}
+.review-action-menu button:active{background:var(--soft-red)}
 .review-modal-backdrop{position:fixed;inset:0;z-index:40;background:rgba(34,19,22,.38)}
 .review-modal{position:fixed;left:14px;right:14px;bottom:18px;z-index:41;padding:16px;border-radius:8px;background:#fff;box-shadow:0 22px 60px rgba(40,18,21,.26)}
 .review-modal header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px}

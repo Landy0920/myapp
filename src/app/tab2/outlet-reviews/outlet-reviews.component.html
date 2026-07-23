@@ -1,4 +1,4 @@
-<section class="reviews-page" aria-label="Outlet reviews">
+<section class="reviews-page" aria-label="Outlet reviews" (click)="closeReviewActions()">
   <div class="reviews-heading">
     <div>
       <h2>Reviews</h2>
@@ -58,13 +58,21 @@
           <h3>Jane Wong</h3>
           <span>12 Reviews</span>
         </div>
-        <button type="button" aria-label="More actions">
+        <button
+          type="button"
+          aria-label="More actions"
+          [attr.aria-expanded]="activeReviewActionMenu === 'featured'"
+          (click)="toggleReviewActions('featured', $event)">
           <ion-icon name="ellipsis-vertical" aria-hidden="true"></ion-icon>
         </button>
+        <div class="review-action-menu" *ngIf="activeReviewActionMenu === 'featured'" (click)="$event.stopPropagation()">
+          <button type="button" (click)="handleReviewAction('Report review')">Report review</button>
+          <button type="button" (click)="handleReviewAction('Share review')">Share review</button>
+        </div>
       </div>
     </article>
 
-    <article class="review-card" *ngFor="let review of outletReviews">
+    <article class="review-card" *ngFor="let review of outletReviews; let reviewIndex = index">
       <div class="review-card-head">
         <span>{{ review.badge }}</span>
         <strong>{{ review.score }}</strong>
@@ -80,9 +88,17 @@
           <h3>{{ review.name }}</h3>
           <span>{{ review.count }} Reviews</span>
         </div>
-        <button type="button" aria-label="More actions">
+        <button
+          type="button"
+          aria-label="More actions"
+          [attr.aria-expanded]="activeReviewActionMenu === 'review-' + reviewIndex"
+          (click)="toggleReviewActions('review-' + reviewIndex, $event)">
           <ion-icon name="ellipsis-vertical" aria-hidden="true"></ion-icon>
         </button>
+        <div class="review-action-menu" *ngIf="activeReviewActionMenu === 'review-' + reviewIndex" (click)="$event.stopPropagation()">
+          <button type="button" (click)="handleReviewAction('Report review')">Report review</button>
+          <button type="button" (click)="handleReviewAction('Share review')">Share review</button>
+        </div>
       </div>
     </article>
   </section>
