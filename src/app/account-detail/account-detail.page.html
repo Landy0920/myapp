@@ -9,7 +9,7 @@
 
     <section
       class="summary-panel"
-      *ngIf="section !== 'top-up' && section !== 'personal-information' && section !== 'membership' && section !== 'help-support' && section !== 'points' && section !== 'coins' && section !== 'payment-methods' && section !== 'notifications' && section !== 'notification-settings' && section !== 'terms-conditions'"
+      *ngIf="section !== 'top-up' && section !== 'personal-information' && section !== 'membership' && section !== 'help-support' && section !== 'points' && section !== 'coins' && section !== 'payment-methods' && section !== 'notifications' && section !== 'notification-settings' && section !== 'about-us' && section !== 'terms-conditions'"
     >
       <span class="summary-icon" aria-hidden="true">
         <ion-icon [name]="copy.icon"></ion-icon>
@@ -183,80 +183,104 @@
       </div>
 
       <div *ngSwitchCase="'membership'" class="stack">
-        <section class="membership-card" aria-label="Gold membership card">
-          <div class="membership-card-main">
-            <p class="membership-card-eyebrow">MY MEMBER</p>
-            <h2>
-              Gold Member
-              <ion-icon name="diamond" aria-hidden="true"></ion-icon>
-            </h2>
-            <p class="membership-card-thanks">Thank you for being<br>with us!</p>
+        <section class="member-card" aria-label="Gold member card">
+          <div class="member-card-copy">
+            <span class="member-card-kicker">MY MEMBER</span>
+            <strong>Gold Member <ion-icon class="member-tier-icon" name="diamond" aria-hidden="true"></ion-icon></strong>
+            <p>Thank you for being<br />with us!</p>
           </div>
 
-          <button type="button" class="membership-card-qr" aria-label="Scan membership QR" routerLink="/tabs/scan">
-            <span class="qr-ring">
-              <img src="assets/qr-code-red-transparent.png" alt="" aria-hidden="true">
-            </span>
-            <strong>Scan Here</strong>
-          </button>
-
-          <button type="button" class="membership-card-id" aria-label="Copy member ID">
+          <div class="member-id">
             <span>Member ID</span>
-            <strong>MY123456789</strong>
-            <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
-          </button>
+            <strong>
+              MY123456789
+              <ion-icon name="copy-outline" aria-hidden="true"></ion-icon>
+            </strong>
+          </div>
 
-          <div class="membership-card-balance" aria-label="Member rewards balance">
-            <div class="membership-card-stat">
-              <img src="assets/coin-icon-cropped-transparent.png" alt="" aria-hidden="true">
-              <strong>250</strong>
-              <span>MY Coins</span>
+          <div class="member-card-balances">
+            <div class="member-balance">
+              <img class="balance-icon balance-icon-coin" src="assets/coin-icon-cropped-transparent.png" alt="" aria-hidden="true" />
+              <span>
+                <strong>250</strong>
+                <small>MY Coins</small>
+              </span>
             </div>
-            <div class="membership-card-divider" aria-hidden="true"></div>
-            <div class="membership-card-stat">
-              <ion-icon name="star" aria-hidden="true"></ion-icon>
-              <strong>280</strong>
-              <span>MY Points</span>
+            <div class="member-balance">
+              <img class="balance-icon balance-icon-point" src="assets/my-points-star.svg" alt="" aria-hidden="true" />
+              <span>
+                <strong>280</strong>
+                <small>MY Points</small>
+              </span>
             </div>
           </div>
+        </section>
+
+        <section class="membership-referral-card" aria-label="Referral code">
+          <div class="membership-referral-copy">
+            <span>Referral code</span>
+            <strong>{{ referralCode }}</strong>
+          </div>
+          <button type="button" class="membership-referral-button" aria-label="Copy referral code" (click)="copyReferralCode()">
+            <ion-icon [name]="isReferralCodeCopied ? 'checkmark-outline' : 'copy-outline'" aria-hidden="true"></ion-icon>
+            <span>{{ isReferralCodeCopied ? 'Copied' : 'Copy code' }}</span>
+          </button>
         </section>
 
         <section class="membership-progress-card" aria-label="Tier progress">
           <div class="membership-section-title">
             <span>Tier progress</span>
-            <strong>Gold in 3 visits</strong>
+            <strong>Gold reached</strong>
           </div>
           <div class="membership-progress-track" aria-hidden="true">
-            <span></span>
+            <span>
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
           </div>
           <div class="membership-milestones">
-            <span>Premium</span>
+            <span>Bronze</span>
+            <span>Silver</span>
             <span>Gold</span>
           </div>
+          <p>You've reached Gold! Enjoy your Gold member benefits.</p>
         </section>
 
-        <div class="membership-benefit-grid" aria-label="Membership benefits">
-          <article>
-            <span class="membership-benefit-icon" aria-hidden="true">
-              <ion-icon name="gift-outline"></ion-icon>
-            </span>
-            <strong>Birthday reward</strong>
-            <small>One RM15 voucher every birthday month.</small>
-          </article>
-        </div>
+        <section class="membership-benefits-panel" aria-label="Gold member benefits">
+          <div class="membership-benefits-heading">
+            <span>Gold benefits</span>
+            <strong>Unlocked perks</strong>
+          </div>
 
-        <div class="membership-action-list" aria-label="Membership actions">
-          <button type="button" class="membership-action">
-            <span class="membership-action-icon" aria-hidden="true">
-              <ion-icon name="sparkles-outline"></ion-icon>
-            </span>
-            <span>
-              <strong>Benefits</strong>
-              <small>See current perks and redemption rules.</small>
-            </span>
-            <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
-          </button>
-        </div>
+          <article class="membership-benefit-row">
+            <ion-icon name="star-outline" aria-hidden="true"></ion-icon>
+            <div>
+              <strong>Earn points faster</strong>
+              <p>Collect MY Points on eligible purchases and move closer to your next food voucher.</p>
+            </div>
+          </article>
+
+          <article class="membership-benefit-row">
+            <ion-icon name="gift-outline" aria-hidden="true"></ion-icon>
+            <div>
+              <strong>Birthday reward</strong>
+              <p>Receive a birthday-month voucher as a thank-you for staying with MY Member.</p>
+            </div>
+          </article>
+
+          <article class="membership-benefit-row">
+            <ion-icon name="pricetag-outline" aria-hidden="true"></ion-icon>
+            <div>
+              <strong>Member-only deals</strong>
+              <p>Get selected campaign vouchers, outlet offers, and redemption updates in the app.</p>
+            </div>
+          </article>
+
+          <p class="membership-benefits-note">
+            Scan your member QR before payment to earn points and apply available rewards.
+          </p>
+        </section>
       </div>
 
       <div *ngSwitchCase="'payment-methods'" class="stack">
@@ -401,7 +425,7 @@
             <p>Get quick support for your order, delivery, payment, or subscription.</p>
           </div>
 
-          <button type="button" class="support-hero-button">
+          <button type="button" class="support-hero-button" routerLink="/tabs/live-chat">
             <ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon>
             <span>Start Live Chat</span>
           </button>
@@ -410,15 +434,16 @@
         <section class="support-channel-panel" aria-label="Contact support">
           <div class="support-section-heading">
             <span class="support-heading-icon" aria-hidden="true">
-              <ion-icon name="flash"></ion-icon>
+              <ion-icon name="chatbubbles-outline"></ion-icon>
             </span>
             <div>
               <h2>Quick contact</h2>
               <span>Choose the best way to reach us</span>
             </div>
+            <em>3 options</em>
           </div>
 
-          <button type="button" class="support-action support-chat-action">
+          <button type="button" class="support-action support-chat-action" routerLink="/tabs/live-chat">
             <span class="action-icon"><ion-icon name="chatbubble-ellipses-outline" aria-hidden="true"></ion-icon></span>
             <span>
               <strong>Live Chat <em>Fastest</em></strong>
@@ -445,98 +470,171 @@
       </div>
 
       <div *ngSwitchCase="'about-us'" class="about-page">
-        <section class="about-hero" aria-label="About MY Member">
-          <div class="about-brand-mark">
-            <img src="assets/mixedricelogo.jpeg" alt="MY Mixed Rice" />
-          </div>
-          <div>
+        <article class="about-article">
+          <header class="about-intro">
+            <img src="assets/myapplogo.png" alt="MY Member" />
             <span>MY Member</span>
             <h2>Rewards made for everyday rice meals.</h2>
             <p>
-              MY Member brings outlet updates, points, vouchers, and member perks into one simple app for MY Rice House diners.
+              MY Member is the loyalty app for MY Rice House diners. It brings outlet information, member rewards,
+              vouchers, wallet features, and account support into one simple place, so every visit feels easier to track
+              and more rewarding to return to.
             </p>
-          </div>
-        </section>
+          </header>
 
-        <section class="about-stat-strip" aria-label="App highlights">
-          <article>
-            <strong>9</strong>
-            <span>outlets</span>
-          </article>
-          <article>
-            <strong>1,680</strong>
-            <span>points tracked</span>
-          </article>
-          <article>
-            <strong>24/7</strong>
-            <span>member access</span>
-          </article>
-        </section>
+          <section class="about-section" aria-labelledby="about-purpose">
+            <h2 id="about-purpose">Why we built it</h2>
+            <p>
+              MY Rice House serves everyday meals for customers who want variety, speed, and value. The app was created
+              to support that habit beyond the counter: members can keep their profile ready, check current promotions,
+              collect MY Points, and redeem benefits without carrying paper cards or remembering separate reward details.
+            </p>
+          </section>
 
-        <section class="about-story">
-          <span>What the app does</span>
-          <p>
-            Check nearby outlets, collect MY Points, redeem cash vouchers, and keep your member profile ready before you order.
-          </p>
-        </section>
+          <section class="about-section" aria-labelledby="about-experience">
+            <h2 id="about-experience">What members can do</h2>
+            <p>
+              The app helps members scan their QR code at checkout, monitor points and coins, review transaction history,
+              find outlet updates, and keep payment details organized. Rewards are designed around practical food moments,
+              including cash vouchers, drinks, side dishes, birthday treats, and limited-time member campaigns.
+            </p>
+            <ul>
+              <li>Collect MY Points when making eligible purchases at participating outlets.</li>
+              <li>Redeem vouchers and member rewards directly from the rewards area.</li>
+              <li>Use saved account information to make repeat visits quicker and more convenient.</li>
+            </ul>
+          </section>
 
-        <section class="about-feature-list" aria-label="About app features">
-          <article>
-            <ion-icon name="gift-outline" aria-hidden="true"></ion-icon>
-            <div>
-              <strong>Rewards first</strong>
-              <p>Turn points into meal vouchers, drinks, and member deals.</p>
-            </div>
-          </article>
-          <article>
-            <ion-icon name="storefront-outline" aria-hidden="true"></ion-icon>
-            <div>
-              <strong>Outlet ready</strong>
-              <p>Find outlet details, opening hours, menus, and promotions.</p>
-            </div>
-          </article>
-          <article>
-            <ion-icon name="qr-code-outline" aria-hidden="true"></ion-icon>
-            <div>
-              <strong>Fast at counter</strong>
-              <p>Open your member QR quickly when earning or redeeming.</p>
-            </div>
-          </article>
-        </section>
+          <section class="about-section" aria-labelledby="about-outlets">
+            <h2 id="about-outlets">Connected to our outlets</h2>
+            <p>
+              MY Member is built to stay close to the real dining experience. Outlet pages, menu highlights, notifications,
+              and promotions help members plan their visits and discover what is new. Availability may vary by location,
+              but the goal stays the same: clear information before you order and useful rewards after you do.
+            </p>
+          </section>
 
-        <button type="button" class="about-policy-link">
-          <span>Privacy Policy</span>
-          <ion-icon name="shield-checkmark-outline" aria-hidden="true"></ion-icon>
-        </button>
+          <section class="about-section" aria-labelledby="about-care">
+            <h2 id="about-care">How we support members</h2>
+            <p>
+              Account, wallet, rewards, and payment questions can be handled through Help & Support. We keep member
+              service practical and direct, with live chat, phone, and email options available from inside the app.
+            </p>
+          </section>
+
+          <footer class="about-footer">
+            <strong>MY Member by MY Rice House</strong>
+            <p>Built for regular meals, simple rewards, and a smoother experience every time you visit.</p>
+          </footer>
+        </article>
       </div>
 
       <div *ngSwitchCase="'terms-conditions'" class="stack terms-stack">
-        <section class="terms-card">
-          <span>Last updated</span>
-          <strong>14 July 2026</strong>
-          <p>
-            By using the MY Member app, you agree to follow the membership, rewards, payment, and account rules shown here.
-          </p>
-        </section>
+        <article class="terms-article">
+          <header class="terms-card">
+            <span>Last updated</span>
+            <strong>14 July 2026</strong>
+            <p>
+              These Terms & Conditions explain how you may use the MY Member app, collect points, manage MY Coins,
+              redeem rewards, and access member services at participating MY Rice House outlets.
+            </p>
+          </header>
 
-        <article class="terms-item">
-          <strong>Membership account</strong>
-          <p>Your account is for personal use only. Keep your login details secure and make sure your profile information is accurate.</p>
-        </article>
+          <section class="terms-section" aria-labelledby="terms-acceptance">
+            <div>
+              <h2 id="terms-acceptance">Acceptance of terms</h2>
+              <p>
+                By creating an account, signing in, scanning your member QR, topping up your wallet, or using any feature
+                in the app, you agree to these terms. If you do not agree, you should stop using the app and contact
+                support for help with your account balance or rewards.
+              </p>
+            </div>
+          </section>
 
-        <article class="terms-item">
-          <strong>Points, coins, and rewards</strong>
-          <p>Rewards may vary by outlet, campaign, and availability. MY Member may update reward values or redemption rules when needed.</p>
-        </article>
+          <section class="terms-section" aria-labelledby="terms-account">
+            <div>
+              <h2 id="terms-account">Membership account</h2>
+              <p>
+                Your MY Member account is intended for personal use. You are responsible for keeping your login details
+                private, maintaining accurate profile information, and notifying us if you believe your account has been
+                accessed without permission.
+              </p>
+              <ul>
+                <li>One member should not operate multiple accounts for the purpose of gaining extra rewards.</li>
+                <li>Account names, phone numbers, and emails should be current so that rewards and service notices reach you.</li>
+                <li>We may suspend features if account activity appears fraudulent, abusive, or harmful to other members.</li>
+              </ul>
+            </div>
+          </section>
 
-        <article class="terms-item">
-          <strong>Payments and refunds</strong>
-          <p>Saved payment methods should belong to you. Refunds, reversals, and failed payments are handled according to outlet policy.</p>
-        </article>
+          <section class="terms-section" aria-labelledby="terms-rewards">
+            <div>
+              <h2 id="terms-rewards">Points, coins, and rewards</h2>
+              <p>
+                MY Points and MY Coins are loyalty benefits provided through the app. They have no cash value unless a
+                specific campaign or voucher states otherwise. Reward availability may vary by outlet, menu item,
+                promotion period, and member tier.
+              </p>
+              <ul>
+                <li>Points are usually awarded after eligible purchases and may take time to appear in your account.</li>
+                <li>Redeemed vouchers cannot be reused, transferred, exchanged for cash, or combined unless stated.</li>
+                <li>Expired rewards will be removed automatically and cannot be restored after the expiry date.</li>
+              </ul>
+            </div>
+          </section>
 
-        <article class="terms-item">
-          <strong>App updates</strong>
-          <p>Features, promotions, and terms can change over time. Continued use of the app means you accept the latest version.</p>
+          <section class="terms-section" aria-labelledby="terms-payments">
+            <div>
+              <h2 id="terms-payments">Payments, top ups, and refunds</h2>
+              <p>
+                Saved payment methods should belong to you or be used with the cardholder's permission. Wallet top ups,
+                coin purchases, and paid orders are processed through supported payment providers. Failed payments,
+                reversals, and refunds are handled according to transaction status and outlet policy.
+              </p>
+              <p>
+                If a payment is charged but your balance does not update, keep the transaction reference and contact
+                support. We may need reasonable time to verify the payment before adjusting your wallet or account record.
+              </p>
+            </div>
+          </section>
+
+          <section class="terms-section" aria-labelledby="terms-service">
+            <div>
+              <h2 id="terms-service">App services and availability</h2>
+              <p>
+                We aim to keep the app reliable, but features may be unavailable during maintenance, network disruption,
+                outlet system updates, or circumstances outside our control. Menus, prices, outlet hours, promotions, and
+                reward rules may change without prior notice.
+              </p>
+            </div>
+          </section>
+
+          <section class="terms-section" aria-labelledby="terms-conduct">
+            <div>
+              <h2 id="terms-conduct">Responsible use</h2>
+              <p>
+                You agree not to misuse the app, interfere with its operation, attempt unauthorized access, copy or
+                modify app content, or use automated tools to claim rewards. We may limit or remove access where use of
+                the app creates security, service, legal, or operational risk.
+              </p>
+            </div>
+          </section>
+
+          <section class="terms-section" aria-labelledby="terms-updates">
+            <div>
+              <h2 id="terms-updates">Changes to these terms</h2>
+              <p>
+                We may update these terms to reflect new features, legal requirements, payment changes, or reward program
+                updates. The latest version will be shown in the app. Continued use of MY Member after changes are posted
+                means you accept the updated terms.
+              </p>
+            </div>
+          </section>
+
+          <footer class="terms-contact">
+            <strong>Need help with these terms?</strong>
+            <p>Contact MY Member support from Help & Support for account, wallet, reward, or payment questions.</p>
+          </footer>
         </article>
       </div>
     </section>

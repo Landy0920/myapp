@@ -1,6 +1,6 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { AlertController } from '@ionic/angular';
+import { ActionSheetController, AlertController } from '@ionic/angular';
 import { Subscription } from 'rxjs';
 import { I18nService } from '../i18n/i18n.service';
 import { ProfileService } from '../profile.service';
@@ -19,6 +19,9 @@ interface ProfileMenuItem {
   standalone: false,
 })
 export class Tab4Page implements OnDestroy {
+  @ViewChild('profilePhotoInput') private profilePhotoInput?: ElementRef<HTMLInputElement>;
+  @ViewChild('profileCameraInput') private profileCameraInput?: ElementRef<HTMLInputElement>;
+
   private readonly defaultProfilePhotoUrl = '';
   private copiedFeedbackTimer: ReturnType<typeof setTimeout> | undefined;
   private profilePhotoSubscription?: Subscription;
@@ -41,6 +44,7 @@ export class Tab4Page implements OnDestroy {
   constructor(
     readonly i18n: I18nService,
     private readonly router: Router,
+    private readonly actionSheetController: ActionSheetController,
     private readonly alertController: AlertController,
     private readonly profileService: ProfileService,
   ) {
@@ -65,15 +69,18 @@ export class Tab4Page implements OnDestroy {
   async signOut(): Promise<void> {
     const alert = await this.alertController.create({
       header: 'Sign Out',
-      message: 'Are you sure you want to sign out?',
+      message: 'You will return to the login screen. You can sign back in anytime.',
+      cssClass: 'sign-out-alert',
       buttons: [
         {
           text: 'Cancel',
           role: 'cancel',
+          cssClass: 'sign-out-alert-cancel',
         },
         {
           text: 'Sign Out',
           role: 'destructive',
+          cssClass: 'sign-out-alert-confirm',
           handler: async () => {
             await this.router.navigate(['/login']);
           },
@@ -98,6 +105,44 @@ export class Tab4Page implements OnDestroy {
     }, 1600);
   }
 
+  async openProfilePhotoOptions(): Promise<void> {
+    const actionSheet = await this.actionSheetController.create({
+      header: 'Profile photo',
+      cssClass: 'profile-photo-sheet',
+      buttons: [
+        {
+          text: 'Choose Profile Picture',
+          icon: 'image-outline',
+          handler: () => {
+            this.profilePhotoInput?.nativeElement.click();
+          },
+        },
+        {
+          text: 'Camera',
+          icon: 'camera-outline',
+          handler: () => {
+            this.profileCameraInput?.nativeElement.click();
+          },
+        },
+        {
+          text: 'Remove Profile',
+          icon: 'trash-outline',
+          role: 'destructive',
+          handler: () => {
+            this.removeProfilePhoto();
+          },
+        },
+        {
+          text: 'Cancel',
+          icon: 'close-outline',
+          role: 'cancel',
+        },
+      ],
+    });
+
+    await actionSheet.present();
+  }
+
   changeProfilePhoto(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
@@ -115,6 +160,10 @@ export class Tab4Page implements OnDestroy {
     };
 
     reader.readAsDataURL(file);
+  }
+
+  removeProfilePhoto(): void {
+    this.profileService.setProfilePhotoUrl(this.defaultProfilePhotoUrl);
   }
 
   ngOnDestroy(): void {

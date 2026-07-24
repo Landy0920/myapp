@@ -1,5 +1,6 @@
-import { Component, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { IonContent } from '@ionic/angular';
 import { Subscription } from 'rxjs';
 import { ProfileService } from '../profile.service';
 
@@ -33,7 +34,10 @@ interface CheckInDay {
   styleUrls: ['tab3.page.scss'],
   standalone: false,
 })
-export class Tab3Page implements OnDestroy {
+export class Tab3Page implements AfterViewInit, OnDestroy {
+  @ViewChild(IonContent) private content?: IonContent;
+  @ViewChild('availableRewardsSection') private availableRewardsSection?: ElementRef<HTMLElement>;
+
   hasCheckedIn = false;
   showCheckInSuccess = false;
   isLoadingMoreRewards = false;
@@ -42,6 +46,7 @@ export class Tab3Page implements OnDestroy {
   activeRewardSlide = 0;
   visibleRewardCount = 4;
   readonly rewardLoadBatchSize = 4;
+  private shouldScrollToAvailableRewards = false;
   private checkInSuccessTimer?: ReturnType<typeof setTimeout>;
   private todayCheckPulseTimer?: ReturnType<typeof setTimeout>;
   private rewardLoadTimer?: ReturnType<typeof setTimeout>;
@@ -168,12 +173,24 @@ export class Tab3Page implements OnDestroy {
     private readonly profileService: ProfileService,
   ) {
     this.queryParamSubscription = this.route.queryParamMap.subscribe((params) => {
-      this.showBackButton = params.get('from') === 'check-in';
+      const from = params.get('from');
+      this.showBackButton = from === 'check-in' || from === 'rewards';
+      this.shouldScrollToAvailableRewards = params.get('section') === 'available-rewards';
+
+      if (this.shouldScrollToAvailableRewards) {
+        this.scrollToAvailableRewards();
+      }
     });
 
     this.profilePhotoSubscription = this.profileService.profilePhotoUrl$.subscribe((profilePhotoUrl) => {
       this.profilePhotoUrl = profilePhotoUrl;
     });
+  }
+
+  ngAfterViewInit(): void {
+    if (this.shouldScrollToAvailableRewards) {
+      this.scrollToAvailableRewards();
+    }
   }
 
   onRewardsPageScroll(event: CustomEvent): void {
@@ -320,6 +337,18 @@ export class Tab3Page implements OnDestroy {
     const gap = Number.parseFloat(styles.columnGap || styles.gap || '0') || 0;
 
     return firstSlide.offsetWidth + gap;
+  }
+
+  private scrollToAvailableRewards(): void {
+    window.setTimeout(() => {
+      const rewardsSection = this.availableRewardsSection?.nativeElement;
+
+      if (!this.content || !rewardsSection) {
+        return;
+      }
+
+      this.content.scrollToPoint(0, Math.max(0, rewardsSection.offsetTop - 132), 0);
+    }, 0);
   }
 
 }

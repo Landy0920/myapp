@@ -67,13 +67,23 @@
         </span>
         <span>Check In</span>
       </button>
-      <button type="button" class="quick-feature" routerLink="/tabs/tab3">
+      <button
+        type="button"
+        class="quick-feature"
+        routerLink="/tabs/tab3"
+        [queryParams]="{ from: 'rewards', section: 'available-rewards' }"
+      >
         <span class="quick-feature-icon" aria-hidden="true">
           <ion-icon name="gift-outline"></ion-icon>
         </span>
         <span>Rewards</span>
       </button>
-      <button type="button" class="quick-feature" routerLink="/tabs/tab3/my-rewards">
+      <button
+        type="button"
+        class="quick-feature"
+        routerLink="/tabs/tab3/my-rewards"
+        [queryParams]="{ from: 'home' }"
+      >
         <span class="quick-feature-icon" aria-hidden="true">
           <ion-icon name="ticket-outline"></ion-icon>
         </span>
@@ -246,8 +256,8 @@
           >
             <div class="news-banner">
               <div class="news-banner-copy">
-                <span>{{ item.eyebrow }}</span>
-                <strong>{{ item.headline }}</strong>
+                <span>{{ item.headline }}</span>
+                <strong>{{ item.eyebrow }}</strong>
                 <small>{{ item.label }}</small>
                 <em>Learn More</em>
               </div>

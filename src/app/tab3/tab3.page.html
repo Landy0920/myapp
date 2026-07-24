@@ -5,14 +5,19 @@
   (ionScroll)="onRewardsPageScroll($event)"
 >
   <main class="rewards-page" aria-label="Rewards">
+    <button
+      *ngIf="showBackButton"
+      class="fixed-rewards-back-button"
+      type="button"
+      aria-label="Go back"
+      routerLink="/tabs/tab1"
+    >
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+    </button>
+
     <section class="member-summary member-hero" aria-label="Member summary">
       <header class="reward-appbar">
-        <button *ngIf="showBackButton; else rewardAppbarSpacer" type="button" aria-label="Go back" routerLink="/tabs/tab1">
-          <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
-        </button>
-        <ng-template #rewardAppbarSpacer>
-          <span aria-hidden="true"></span>
-        </ng-template>
+        <span aria-hidden="true"></span>
         <h1>My Membership</h1>
         <button class="reward-notification-button" type="button" aria-label="Notifications" routerLink="/tabs/account/notifications">
           <ion-icon name="notifications-outline" aria-hidden="true"></ion-icon>
@@ -210,7 +215,7 @@
       </section>
     </section>
 
-    <section class="reward-section">
+    <section #availableRewardsSection class="reward-section">
       <div class="reward-section-header">
         <h2>Available Rewards</h2>
       </div>

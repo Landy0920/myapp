@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Location } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
+import { AlertController } from '@ionic/angular';
 
 type AccountSection =
   | 'top-up'
@@ -151,12 +152,16 @@ export class AccountDetailPage {
   readonly memberPhone = '+60 12-345 6789';
   memberDob = '1995-01-01';
   memberEmail = 'member@email.com';
+  readonly referralCode = 'MYGOLD25';
+  isReferralCodeCopied = false;
   personalInformationSaved = false;
   expandedNotificationIndex: number | null = null;
+  private referralCodeFeedbackTimer?: ReturnType<typeof setTimeout>;
 
   constructor(
     private readonly route: ActivatedRoute,
     private readonly location: Location,
+    private readonly alertController: AlertController,
   ) {}
 
   get isWalletSection(): boolean {
@@ -202,7 +207,38 @@ export class AccountDetailPage {
     this.resetPaymentForm();
   }
 
-  deletePaymentMethod(index: number): void {
+  async deletePaymentMethod(index: number): Promise<void> {
+    const method = this.paymentMethods[index];
+
+    if (!method) {
+      return;
+    }
+
+    const alert = await this.alertController.create({
+      header: 'Delete payment method?',
+      message: `Remove ${method.label} from your saved payment methods?`,
+      cssClass: 'payment-delete-alert',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+          cssClass: 'payment-delete-alert-cancel',
+        },
+        {
+          text: 'Delete',
+          role: 'destructive',
+          cssClass: 'payment-delete-alert-confirm',
+          handler: () => {
+            this.removePaymentMethod(index);
+          },
+        },
+      ],
+    });
+
+    await alert.present();
+  }
+
+  private removePaymentMethod(index: number): void {
     const [removedMethod] = this.paymentMethods.splice(index, 1);
 
     if (!removedMethod?.selected) {
@@ -227,6 +263,20 @@ export class AccountDetailPage {
     this.personalInformationSaved = true;
   }
 
+  async copyReferralCode(): Promise<void> {
+    await this.copyText(this.referralCode);
+    this.isReferralCodeCopied = true;
+
+    if (this.referralCodeFeedbackTimer) {
+      clearTimeout(this.referralCodeFeedbackTimer);
+    }
+
+    this.referralCodeFeedbackTimer = setTimeout(() => {
+      this.isReferralCodeCopied = false;
+      this.referralCodeFeedbackTimer = undefined;
+    }, 1600);
+  }
+
   toggleNotification(index: number): void {
     this.expandedNotificationIndex = this.expandedNotificationIndex === index ? null : index;
   }
@@ -239,6 +289,22 @@ export class AccountDetailPage {
     this.newCardNumber = '';
     this.newCardName = '';
     this.newCardExpiry = '';
+  }
+
+  private async copyText(text: string): Promise<void> {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+
+    const textArea = document.createElement('textarea');
+    textArea.value = text;
+    textArea.style.position = 'fixed';
+    textArea.style.opacity = '0';
+    document.body.appendChild(textArea);
+    textArea.select();
+    document.execCommand('copy');
+    textArea.remove();
   }
 
   private getSection(): AccountSection {

@@ -1,0 +1,122 @@
+<ion-content class="live-chat-screen" [fullscreen]="true">
+  <main class="live-chat-page" aria-label="Live chat support">
+    <header class="chat-header">
+      <button type="button" class="chat-back-button" aria-label="Go back" (click)="goBack()">
+        <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <div class="chat-agent">
+        <span class="chat-agent-avatar" aria-hidden="true">
+          M
+        </span>
+        <span>
+          <strong>Live Chat</strong>
+          <small>Mia is online <span class="inline-dot" aria-hidden="true"></span></small>
+        </span>
+      </div>
+      <button
+        type="button"
+        class="chat-more-button"
+        aria-label="Chat options"
+        [attr.aria-expanded]="showChatOptions"
+        (click)="toggleChatOptions()"
+      >
+        <ion-icon name="ellipsis-vertical" aria-hidden="true"></ion-icon>
+      </button>
+    </header>
+
+    <section class="chat-options-panel" *ngIf="showChatOptions" aria-label="Chat options">
+      <button type="button" (click)="sendQuickReply('I would like to speak to a support agent.')">
+        <ion-icon name="headset-outline" aria-hidden="true"></ion-icon>
+        <span>Request agent</span>
+      </button>
+      <button type="button" (click)="sendQuickReply('Please email me a copy of this chat transcript.')">
+        <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
+        <span>Email transcript</span>
+      </button>
+      <button type="button" (click)="clearChat()">
+        <ion-icon name="trash-outline" aria-hidden="true"></ion-icon>
+        <span>Clear chat</span>
+      </button>
+    </section>
+
+    <section class="chat-topic-row" aria-label="Quick chat topics">
+      <button type="button" *ngFor="let topic of supportTopics" (click)="useTopic(topic)">
+        <ion-icon [name]="topic.icon" aria-hidden="true"></ion-icon>
+        <span>{{ topic.label }}</span>
+      </button>
+    </section>
+
+    <section class="chat-thread" aria-label="Conversation">
+      <section class="chat-support-card" aria-label="Support greeting">
+        <span class="support-mark" aria-hidden="true">
+          <ion-icon name="headset-outline" aria-hidden="true"></ion-icon>
+          <i></i>
+        </span>
+        <span class="support-copy">
+          <strong>Support is ready</strong>
+          <small>Average reply time under 2 minutes.</small>
+        </span>
+      </section>
+
+      <div class="chat-loading" *ngIf="isConversationLoading" aria-label="Loading conversation">
+        <span class="loading-avatar" aria-hidden="true">M</span>
+        <span class="loading-bubble">
+          <strong>Connecting to Mia</strong>
+          <small>
+            <i></i>
+            <i></i>
+            <i></i>
+          </small>
+        </span>
+      </div>
+
+      <div class="chat-day-divider" *ngIf="!isConversationLoading" aria-label="Today">
+        <span>Today</span>
+      </div>
+      <article
+        class="chat-message"
+        *ngFor="let message of isConversationLoading ? [] : messages"
+        [class.member-message]="message.author === 'member'"
+      >
+        <span class="message-avatar" *ngIf="message.author === 'agent'" aria-hidden="true">
+          M
+        </span>
+        <span class="message-body">
+          <p>{{ message.text }}</p>
+          <time>{{ message.time }}</time>
+        </span>
+      </article>
+    </section>
+
+    <form class="chat-composer" aria-label="Send a message" (ngSubmit)="sendMessage()">
+      <section class="attachment-panel" *ngIf="showAttachmentOptions" aria-label="Attachment options">
+        <button type="button" (click)="sendAttachmentNote('Photo')">
+          <ion-icon name="image-outline" aria-hidden="true"></ion-icon>
+          <span>Photo</span>
+        </button>
+        <button type="button" (click)="sendAttachmentNote('Receipt')">
+          <ion-icon name="receipt-outline" aria-hidden="true"></ion-icon>
+          <span>Receipt</span>
+        </button>
+        <button type="button" (click)="sendAttachmentNote('Order number')">
+          <ion-icon name="document-text-outline" aria-hidden="true"></ion-icon>
+          <span>Order No.</span>
+        </button>
+      </section>
+
+      <button
+        type="button"
+        class="composer-tool-button"
+        aria-label="Add attachment"
+        [attr.aria-expanded]="showAttachmentOptions"
+        (click)="toggleAttachmentOptions()"
+      >
+        <ion-icon name="attach-outline" aria-hidden="true"></ion-icon>
+      </button>
+      <input name="message" type="text" placeholder="Type your message..." [(ngModel)]="newMessage" autocomplete="off" />
+      <button type="submit" class="composer-send-button" aria-label="Send message">
+        <ion-icon name="send" aria-hidden="true"></ion-icon>
+      </button>
+    </form>
+  </main>
+</ion-content>

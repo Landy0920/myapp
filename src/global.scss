@@ -270,6 +270,173 @@ select {
   transform: translateY(1px) scale(0.98);
 }
 
+.sign-out-alert {
+  --backdrop-opacity: 0.46;
+}
+
+.sign-out-alert .alert-wrapper {
+  width: min(88vw, 318px);
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% -54px, rgba(255, 237, 220, 0.95) 0 78px, transparent 79px),
+    linear-gradient(180deg, #fffdfb 0%, #fff8f5 100%);
+  color: #211719;
+  box-shadow:
+    0 24px 70px rgba(42, 14, 17, 0.28),
+    inset 0 0 0 1px rgba(174, 10, 22, 0.07);
+}
+
+.sign-out-alert .alert-head {
+  display: grid;
+  justify-items: center;
+  padding: 18px 22px 8px;
+}
+
+.sign-out-alert .alert-head::before {
+  content: none;
+}
+
+.sign-out-alert .alert-title {
+  width: 100%;
+  color: #211719;
+  font-size: 19px;
+  line-height: 1.15;
+  font-weight: 900;
+  text-align: center;
+}
+
+.sign-out-alert .alert-message {
+  max-width: 238px;
+  margin: 0 auto;
+  padding: 0 0 20px;
+  color: #75676a;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 750;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.sign-out-alert .alert-button-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0 18px 18px;
+}
+
+.sign-out-alert .alert-button {
+  min-height: 44px;
+  margin: 0;
+  border-radius: 11px;
+  color: #706467;
+  background: #f4ebe8;
+  font-size: 13px;
+  font-weight: 900;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.sign-out-alert .alert-button:hover {
+  transform: translateY(-1px);
+}
+
+.sign-out-alert .alert-button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.sign-out-alert .sign-out-alert-confirm {
+  color: #fff;
+  background: linear-gradient(180deg, #d60c1b 0%, #ae0a16 100%);
+  box-shadow: 0 12px 22px rgba(174, 10, 22, 0.22);
+}
+
+.payment-delete-alert {
+  --backdrop-opacity: 0.46;
+}
+
+.payment-delete-alert .alert-wrapper {
+  width: min(88vw, 326px);
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% -58px, rgba(255, 235, 227, 0.96) 0 82px, transparent 83px),
+    linear-gradient(180deg, #fffdfb 0%, #fff8f5 100%);
+  color: #211719;
+  box-shadow:
+    0 24px 70px rgba(42, 14, 17, 0.28),
+    inset 0 0 0 1px rgba(174, 10, 22, 0.07);
+}
+
+.payment-delete-alert .alert-head {
+  display: grid;
+  justify-items: center;
+  padding: 18px 22px 8px;
+}
+
+.payment-delete-alert .alert-head::before {
+  content: none;
+}
+
+.payment-delete-alert .alert-title {
+  width: 100%;
+  color: #211719;
+  font-size: 18px;
+  line-height: 1.18;
+  font-weight: 900;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.payment-delete-alert .alert-message {
+  max-width: 250px;
+  margin: 0 auto;
+  padding: 0 0 20px;
+  color: #75676a;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 750;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.payment-delete-alert .alert-button-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 0 18px 18px;
+}
+
+.payment-delete-alert .alert-button {
+  min-height: 44px;
+  margin: 0;
+  border-radius: 11px;
+  color: #706467;
+  background: #f4ebe8;
+  font-size: 13px;
+  font-weight: 900;
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.payment-delete-alert .alert-button:hover {
+  transform: translateY(-1px);
+}
+
+.payment-delete-alert .alert-button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.payment-delete-alert .payment-delete-alert-confirm {
+  color: #fff;
+  background: linear-gradient(180deg, #e01826 0%, #b20a16 100%);
+  box-shadow: 0 12px 22px rgba(174, 10, 22, 0.22);
+}
+
 .date-picker-modal {
   --width: min(336px, calc(100vw - 28px));
   --height: auto;
@@ -623,4 +790,73 @@ select {
 .claim-button-copy strong { font-size: 10px; font-weight: 900; }
 .claim-button-copy small { color: rgba(255, 255, 255, 0.82); font-size: 7px; font-weight: 800; }
 
+.profile-photo-sheet {
+  --backdrop-opacity: 0.34;
+}
+
+.profile-photo-sheet .action-sheet-wrapper {
+  padding: 0 12px 14px;
+}
+
+.profile-photo-sheet .action-sheet-container {
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+.profile-photo-sheet .action-sheet-group {
+  overflow: hidden;
+  margin: 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 46px rgba(42, 17, 20, 0.18);
+}
+
+.profile-photo-sheet .action-sheet-group + .action-sheet-group {
+  margin-top: 8px;
+}
+
+.profile-photo-sheet .action-sheet-title {
+  padding: 16px 18px 8px;
+  color: #756b6d;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 900;
+  text-align: left;
+}
+
+.profile-photo-sheet .action-sheet-button {
+  min-height: 56px;
+  padding: 0 18px;
+  color: #1f1719;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.profile-photo-sheet .action-sheet-button-inner {
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.profile-photo-sheet .action-sheet-icon {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  color: #ae0a16;
+}
+
+.profile-photo-sheet .action-sheet-destructive {
+  color: #d91f32;
+}
+
+.profile-photo-sheet .action-sheet-destructive .action-sheet-icon {
+  color: #d91f32;
+}
+
+.profile-photo-sheet .action-sheet-cancel {
+  min-height: 54px;
+  color: #ae0a16;
+}
+
+.profile-photo-sheet .action-sheet-cancel .action-sheet-button-inner {
+  justify-content: center;
+}
 

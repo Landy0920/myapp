@@ -8,11 +8,11 @@
       <article class="member-card">
         <div class="member-identity">
           <div class="member-photo-wrap">
-            <button type="button" class="member-mark" aria-label="Change profile photo" (click)="profilePhotoInput.click()">
+            <button type="button" class="member-mark" aria-label="Change profile photo" (click)="openProfilePhotoOptions()">
               <img *ngIf="profilePhotoUrl" [src]="profilePhotoUrl" alt="">
               <span *ngIf="!profilePhotoUrl">MY</span>
             </button>
-            <button type="button" class="profile-change-button" aria-label="Change profile photo" (click)="profilePhotoInput.click()">
+            <button type="button" class="profile-change-button" aria-label="Change profile photo" (click)="openProfilePhotoOptions()">
               <ion-icon name="camera-outline" aria-hidden="true"></ion-icon>
             </button>
             <input
@@ -21,6 +21,15 @@
               class="avatar-file-input"
               accept="image/*"
               aria-label="Choose profile photo"
+              (change)="changeProfilePhoto($event)"
+            >
+            <input
+              #profileCameraInput
+              type="file"
+              class="avatar-file-input"
+              accept="image/*"
+              capture="user"
+              aria-label="Take profile photo"
               (change)="changeProfilePhoto($event)"
             >
           </div>
@@ -58,11 +67,10 @@
           <strong>280</strong>
           <span>My Points</span>
         </div>
-        <div class="member-stat">
-          <ion-icon name="ticket-outline" aria-hidden="true"></ion-icon>
-          <strong>5</strong>
-          <span>Vouchers</span>
-        </div>
+        <button type="button" class="member-stat top-up-stat" routerLink="/tabs/account/top-up" aria-label="Open top up page">
+          <ion-icon name="wallet-outline" aria-hidden="true"></ion-icon>
+          <span>Top Up</span>
+        </button>
       </div>
     </section>
 

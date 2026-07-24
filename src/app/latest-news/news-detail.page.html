@@ -8,8 +8,12 @@
       <span aria-hidden="true"></span>
     </header>
 
-    <section class="detail-hero">
-      <div class="hero-copy">
+    <section
+      class="detail-hero"
+      [class.logo-hero]="isLogoHero"
+      [style.background-image]="heroBackgroundImage"
+    >
+      <div class="hero-copy" *ngIf="!isLogoHero">
         <span>{{ news.eyebrow }}</span>
         <strong>{{ news.headline }}</strong>
         <small>{{ news.label }}</small>
@@ -44,7 +48,7 @@
         <ion-icon name="time-outline" aria-hidden="true"></ion-icon>
         <div>
           <span>Opening Hours</span>
-          <p>{{ news.hours }}</p>
+          <p class="preserve-lines">{{ news.hours }}</p>
         </div>
       </article>
 

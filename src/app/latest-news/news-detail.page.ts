@@ -28,4 +28,14 @@ export class NewsDetailPage {
   goBack() {
     this.location.back();
   }
+
+  get heroBackgroundImage(): string {
+    const image = this.item?.detailImage ?? this.item?.thumbnailImage ?? '/assets/new-outlet-banner-bg.png';
+
+    return `url("${image}")`;
+  }
+
+  get isLogoHero(): boolean {
+    return this.item?.id === 'setia-city-mall';
+  }
 }

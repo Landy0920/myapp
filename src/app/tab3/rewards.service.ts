@@ -255,6 +255,23 @@ export class RewardsService {
     return true;
   }
 
+  useReward(reward: MyReward): boolean {
+    if (reward.status !== 'Claimed') {
+      return false;
+    }
+
+    reward.status = 'Redeemed';
+    reward.redeemedAt = 'Used just now';
+
+    const sourceReward = this.rewards.find((availableReward) => availableReward.id === reward.id);
+
+    if (sourceReward) {
+      sourceReward.status = 'Redeemed';
+    }
+
+    return true;
+  }
+
   private createRewardCode(reward: MyReward): string {
     const suffix = Math.floor(1000 + Math.random() * 9000);
     return `MY-${reward.id.toUpperCase().slice(0, 4)}-${suffix}`;

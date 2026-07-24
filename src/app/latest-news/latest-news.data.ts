@@ -8,6 +8,7 @@ export interface NewsItem {
   headline: string;
   label: string;
   thumbnailImage: string;
+  detailImage?: string;
   address: string;
   hours: string;
   phone: string;
@@ -19,20 +20,21 @@ export interface NewsItem {
 export const latestNews: NewsItem[] = [
   {
     id: 'setia-city-mall',
-    title: 'MY Rice House Setia City Mall',
-    status: 'Now Open!',
+    title: 'My mixed rice',
+    status: 'Open now',
     date: '2 May 2025',
     datetime: '2025-05-02',
-    eyebrow: 'MY RICE HOUSE',
+    eyebrow: 'My mixed rice',
     headline: 'NEW OUTLET',
     label: "WE'RE OPENING",
-    thumbnailImage: '/assets/rice-house-banner-bg.jpg',
-    address: 'Lot LG-38, Setia City Mall, Persiaran Setia Dagang, Setia Alam',
-    hours: '10:00 AM - 10:00 PM daily',
-    phone: '+60 3-3341 8821',
-    mallLevel: 'Lower Ground, near Food Junction',
-    description: 'Our Setia City Mall outlet is ready for dine-in and takeaway with the MY Rice House signatures, family set meals, and opening rewards for members.',
-    highlights: ['Grand opening member rewards', 'Dine-in and takeaway available', 'New outlet launch menu'],
+    thumbnailImage: '/assets/dish-hakka-pork-rice.jpg',
+    detailImage: '/assets/mixedricelogo.jpeg',
+    address: 'IOI Boulevard, Puchong',
+    hours: 'Monday to Friday\nOpen until 10:00 PM',
+    phone: '+60 3-7728 1888',
+    mallLevel: 'Puchong',
+    description: 'Visit this MY Rice House outlet for dine-in, takeaway, member deals, and daily favourites.',
+    highlights: ['Grand opening member rewards', 'Dine-in and takeaway available', 'Fresh mixed rice menu'],
   },
   {
     id: 'mid-valley-megamall',
@@ -40,10 +42,10 @@ export const latestNews: NewsItem[] = [
     status: 'Opening Soon!',
     date: '15 Jun 2025',
     datetime: '2025-06-15',
-    eyebrow: 'MY RICE HOUSE',
+    eyebrow: 'Oscar 2013',
     headline: 'NEW OUTLET',
     label: 'COMING SOON',
-    thumbnailImage: '/assets/dish-roasted-chicken-rice.jpg',
+    thumbnailImage: '/assets/new-outlet-banner-bg.png',
     address: 'Mid Valley Megamall, Lingkaran Syed Putra, Kuala Lumpur',
     hours: 'Opening hours will be announced soon',
     phone: '+60 3-2284 8821',

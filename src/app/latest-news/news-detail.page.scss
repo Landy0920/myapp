@@ -64,8 +64,18 @@
     linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.4) 100%),
     linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.12) 52%, rgba(0, 0, 0, 0.58) 100%),
     url("/assets/new-outlet-banner-bg.png") center 58% / cover no-repeat;
+  background-position: center 58%;
+  background-size: cover;
+  background-repeat: no-repeat;
   text-align: center;
   box-shadow: 0 8px 18px rgba(57, 20, 24, 0.18);
+}
+
+.detail-hero.logo-hero {
+  background-color: #fff;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
 }
 
 .hero-copy {
@@ -178,6 +188,10 @@
   font-size: 13px;
   line-height: 1.4;
   font-weight: 800;
+}
+
+.info-row .preserve-lines {
+  white-space: pre-line;
 }
 
 @media (min-width: 520px) {

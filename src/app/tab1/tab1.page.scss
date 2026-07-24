@@ -1023,46 +1023,47 @@
   flex: 0 0 100%;
   min-width: 100%;
   overflow: hidden;
-  border-radius: 8px;
-  background: #97070f;
+  border-radius: 4px;
+  background: #b50713;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  box-shadow: 0 8px 17px rgba(80, 4, 10, 0.18);
+  box-shadow: 0 8px 17px rgba(80, 4, 10, 0.16);
 }
 
 .news-pager {
   position: absolute;
-  right: 14px;
-  bottom: 12px;
-  left: 14px;
+  right: 0;
+  bottom: 11px;
+  left: 0;
   z-index: 1;
   margin-top: 0;
+  justify-content: center;
+  gap: 5px;
 }
 
 .news-pager button {
   width: 6px;
   height: 6px;
-  background: rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.72);
 }
 
 .news-pager .active {
-  background: #ff4a56;
+  background: #fff;
 }
 
 .news-banner {
-  min-height: 108px;
-  display: grid;
-  grid-template-columns: minmax(0, 56%) minmax(0, 44%);
+  min-height: 112px;
+  display: block;
   align-items: center;
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding: 14px 16px;
+  padding: 13px 15px 12px;
   color: #fff;
   background:
-    radial-gradient(circle at 77% 21%, rgba(255, 255, 255, 0.22) 0 42px, transparent 43px),
-    radial-gradient(circle at 87% 86%, rgba(46, 0, 5, 0.34) 0 86px, transparent 87px),
-    linear-gradient(101deg, #760005 0%, #9d020b 47%, #da0a17 100%);
+    radial-gradient(circle at 96% 54%, rgba(255, 226, 178, 0.34) 0 18px, transparent 19px),
+    radial-gradient(circle at 72% 25%, rgba(139, 0, 7, 0.52) 0 48px, transparent 49px),
+    linear-gradient(100deg, #b20612 0%, #c70916 58%, #e21422 100%);
   text-align: left;
 }
 
@@ -1077,18 +1078,18 @@
 .news-banner::before {
   z-index: -1;
   background:
-    radial-gradient(circle at 45% 85%, rgba(255, 255, 255, 0.2) 0 2px, transparent 3px),
-    radial-gradient(circle at 84% 28%, rgba(255, 208, 117, 0.22) 0 1px, transparent 2px),
-    linear-gradient(114deg, rgba(33, 0, 4, 0.24) 0 31%, transparent 32% 100%);
-  background-size: auto, 10px 10px, auto;
-  opacity: 0.78;
+    radial-gradient(circle at 47% 82%, rgba(255, 255, 255, 0.26) 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 24%, rgba(255, 213, 129, 0.22) 0 1px, transparent 2px),
+    linear-gradient(114deg, rgba(77, 0, 6, 0.24) 0 38%, transparent 39% 100%);
+  background-size: auto, 11px 11px, auto;
+  opacity: 0.7;
 }
 
 .news-banner::after {
   z-index: 0;
   background:
-    linear-gradient(90deg, rgba(63, 0, 5, 0.52) 0%, rgba(118, 0, 8, 0.28) 48%, transparent 75%),
-    linear-gradient(180deg, rgba(118, 0, 8, 0.1) 0%, rgba(77, 0, 6, 0.24) 100%);
+    linear-gradient(90deg, rgba(106, 0, 7, 0.28) 0%, rgba(157, 0, 10, 0.13) 46%, transparent 78%),
+    linear-gradient(180deg, transparent 0%, rgba(84, 0, 7, 0.16) 100%);
 }
 
 .news-banner-copy,
@@ -1101,46 +1102,57 @@
   display: grid;
   justify-items: start;
   align-content: center;
+  width: min(64%, 214px);
   min-width: 0;
 }
 
 .news-banner span {
-  font-size: 11px;
+  display: inline-grid;
+  place-items: center;
+  min-height: 15px;
+  padding: 0 9px;
+  border-radius: 999px;
+  color: #b50713;
+  background: linear-gradient(180deg, #ffe991 0%, #f7c457 100%);
+  font-size: 7px;
   line-height: 1;
   font-weight: 900;
-  letter-spacing: 0.4px;
+  letter-spacing: 0;
   text-transform: uppercase;
-  text-shadow: 0 1px 2px rgba(52, 0, 4, 0.22);
+  box-shadow: 0 3px 7px rgba(75, 0, 6, 0.14);
 }
 
 .news-banner strong {
   margin-top: 7px;
+  color: #fff;
   font-size: 22px;
-  line-height: 1;
+  line-height: 0.94;
   font-weight: 900;
   letter-spacing: 0;
   text-shadow: 0 2px 2px rgba(52, 0, 4, 0.26);
+  white-space: nowrap;
 }
 
 .news-banner small {
-  margin-top: 5px;
+  margin-top: 3px;
   color: #fff;
-  font-size: 10px;
+  font-size: 10.5px;
   line-height: 1;
   font-weight: 900;
   text-shadow: 0 1px 2px rgba(52, 0, 4, 0.24);
 }
 
 .news-banner em {
-  min-width: 73px;
-  height: 21px;
+  min-width: 82px;
+  height: 23px;
   display: inline-grid;
-  place-items: center;
-  margin-top: 11px;
-  padding: 0 13px;
-  border-radius: 6px;
+  grid-template-columns: 1fr 12px;
+  align-items: center;
+  margin-top: 10px;
+  padding: 0 8px 0 12px;
+  border-radius: 999px;
   color: #3b1516;
-  background: #fff;
+  background: linear-gradient(180deg, #fff7df 0%, #f6d38a 100%);
   font-size: 9px;
   line-height: 1;
   font-style: normal;
@@ -1148,15 +1160,21 @@
   box-shadow: 0 5px 10px rgba(50, 0, 4, 0.18);
 }
 
+.news-banner em::after {
+  content: "›";
+  font-size: 14px;
+  line-height: 1;
+}
+
 .news-food-frame {
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
-  z-index: -1;
-  width: 50%;
+  z-index: 0;
+  width: 62%;
   overflow: hidden;
-  background: #7a0108;
+  background: transparent;
 }
 
 .news-food-frame::before {
@@ -1165,9 +1183,8 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, #9d020b 0%, rgba(157, 2, 11, 0.78) 14%, rgba(157, 2, 11, 0.16) 42%, transparent 100%),
-    radial-gradient(circle at 7% 50%, rgba(157, 2, 11, 0.9) 0 18px, transparent 50px),
-    linear-gradient(180deg, rgba(54, 0, 5, 0.2) 0%, rgba(54, 0, 5, 0.12) 100%);
+    linear-gradient(90deg, #c70916 0%, rgba(199, 9, 22, 0.48) 18%, rgba(199, 9, 22, 0.02) 45%, transparent 100%),
+    linear-gradient(180deg, rgba(54, 0, 5, 0.12) 0%, rgba(54, 0, 5, 0.08) 100%);
   pointer-events: none;
 }
 
@@ -1176,8 +1193,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 55% 58%;
-  filter: saturate(1.12) contrast(1.04) brightness(1.05);
+  object-position: 52% 50%;
+  transform: scale(1.1);
+  filter: saturate(1.16) contrast(1.06) brightness(1.12);
 }
 
 .dishes-section {

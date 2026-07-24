@@ -11,6 +11,17 @@ import { MyReward, RewardsService } from '../rewards.service';
 })
 export class MyRewardsPage {
   rewardView: 'Claimed' | 'Redeemed' | 'Available' = 'Claimed';
+  selectedRewardForQr?: MyReward;
+  readonly qrCells = Array.from({ length: 81 }, (_, index) => {
+    const row = Math.floor(index / 9);
+    const column = index % 9;
+    const finder =
+      (row < 3 && column < 3)
+      || (row < 3 && column > 5)
+      || (row > 5 && column < 3);
+
+    return finder || ((row * 7 + column * 5 + index) % 4 !== 0);
+  });
   readonly earnActions = [
     { icon: 'restaurant-outline', label: 'Spend', detail: 'RM1 = 1 pt' },
     { icon: 'calendar-clear-outline', label: 'Check in', detail: '+10 pt' },
@@ -101,6 +112,25 @@ export class MyRewardsPage {
     }
   }
 
+  openRewardQr(reward: MyReward): void {
+    this.selectedRewardForQr = reward;
+  }
+
+  closeRewardQr(): void {
+    this.selectedRewardForQr = undefined;
+  }
+
+  confirmUseReward(): void {
+    if (!this.selectedRewardForQr) {
+      return;
+    }
+
+    if (this.rewardsService.useReward(this.selectedRewardForQr)) {
+      this.selectedRewardForQr = undefined;
+      this.rewardView = 'Redeemed';
+    }
+  }
+
   private isClaimedReward(reward: MyReward): boolean {
     return reward.status === 'Claimed' || this.claimedRewards.some((claimedReward) => (
       claimedReward.status === 'Claimed'
@@ -110,6 +140,11 @@ export class MyRewardsPage {
   }
 
   goBack(): void {
+    if (this.route.snapshot.queryParamMap.get('from') === 'home') {
+      this.router.navigateByUrl('/tabs/tab1');
+      return;
+    }
+
     this.router.navigateByUrl('/tabs/tab3');
   }
 

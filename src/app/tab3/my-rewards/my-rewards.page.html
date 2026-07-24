@@ -99,7 +99,17 @@
             <p>{{ reward.detail }}</p>
             <div class="reward-meta" *ngIf="reward.code">
               <em>{{ reward.code }}</em>
-              <span>{{ rewardStatusLabel(reward) }}</span>
+              <button
+                *ngIf="reward.status === 'Claimed'; else usedRewardStatus"
+                class="use-reward-button"
+                type="button"
+                (click)="openRewardQr(reward)"
+              >
+                Use It
+              </button>
+              <ng-template #usedRewardStatus>
+                <span>{{ rewardStatusLabel(reward) }}</span>
+              </ng-template>
             </div>
           </div>
         </article>
@@ -122,4 +132,35 @@
       </div>
     </section>
   </main>
+
+  <div class="reward-qr-backdrop" *ngIf="selectedRewardForQr" (click)="closeRewardQr()">
+    <section
+      class="reward-qr-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="rewardQrTitle"
+      (click)="$event.stopPropagation()"
+    >
+      <button type="button" class="reward-qr-close" aria-label="Close reward QR" (click)="closeRewardQr()">
+        <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+      </button>
+
+      <span class="reward-qr-kicker">Reward QR</span>
+      <h2 id="rewardQrTitle">{{ selectedRewardForQr.title }}</h2>
+      <p>{{ selectedRewardForQr.detail }}</p>
+
+      <div class="reward-qr-card" aria-label="Reward QR code">
+        <div class="reward-qr-grid" aria-hidden="true">
+          <span *ngFor="let isDark of qrCells" [class.dark]="isDark"></span>
+        </div>
+      </div>
+
+      <span class="reward-qr-code-label">Voucher Code</span>
+      <strong class="reward-qr-code">{{ selectedRewardForQr.code }}</strong>
+
+      <button type="button" class="reward-qr-use-button" (click)="closeRewardQr()">
+        Cancel
+      </button>
+    </section>
+  </div>
 </ion-content>
